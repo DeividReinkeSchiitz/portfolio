@@ -1,44 +1,40 @@
 "use client";
-import React from "react";
 import Image from "next/image";
-
-// import Download from public
-import Text from "@/app/components/Text";
 import ReactGA from "react-ga4";
 
-interface DownResumeProps {
-  className?: string;
-}
+import Text from "@/app/components/Text";
+import { RESUME_DOWNLOAD_PATH } from "./constants";
+import type { DownResumeProps } from "./types";
 
-function DownResume({ className, ...rest }: DownResumeProps) {
-  const openDownloadUrl = () => {
+const DownResume = ({ className }: DownResumeProps) => {
+  // Callbacks
+  const handleDownload = () => {
     ReactGA.event({
       category: "Resume",
       action: "Download",
-      label: "Resume Download", // Optional, describes the event
+      label: "Resume Download",
     });
-
-    window.open(
-      "https://raw.githubusercontent.com/DeividReinkeSchiitz/DeividReinkeSchiitz.github.io/refs/heads/master/resume.pdf",
-    );
   };
 
+  // Render
   return (
-    <div
-      className={`flex items-center justify-center ${className} ${rest} 
+    <a
+      className={`flex items-center justify-center ${className ?? ""}
             hover:cursor-pointer hover:underline`}
-      onClick={openDownloadUrl}
+      href={RESUME_DOWNLOAD_PATH}
+      download
+      onClick={handleDownload}
     >
       <Image
-        src={"download.svg"}
+        src="/download.svg"
         alt="Download Resume"
         width={6}
         height={6}
-        className={"w-6 h-6 md:w-7 md:h-7 "}
+        className="w-6 h-6 md:w-7 md:h-7"
       />
-      <Text className={"mt-1.5 ml-2 sm:text-xl "}>Download Resume</Text>
-    </div>
+      <Text className="mt-1.5 ml-2 sm:text-xl">Download Resume</Text>
+    </a>
   );
-}
+};
 
 export default DownResume;
