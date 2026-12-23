@@ -9,6 +9,7 @@ export const DEFAULT_NAMESPACE = "translation";
 export const LOCALIZED_PAGES: readonly LocalizedPage[] = [
   "Home",
   "Projects",
+  "Projects/capela",
   "Timeline",
   "Contact",
 ];

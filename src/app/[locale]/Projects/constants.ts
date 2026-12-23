@@ -25,6 +25,7 @@ const CAPELA_STORE_PHONE_CROP = {
 export const PROJECTS: readonly ProjectMetadata[] = [
   {
     id: "capela",
+    caseStudy: "Projects/capela",
     classification: "professional",
     cover: "/projects/capela-cover.webp",
     icon: "/projects/capela-icon.webp",

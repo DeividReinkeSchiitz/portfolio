@@ -1,10 +1,12 @@
 "use client";
 
 import { ExternalLink, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import ImageWithSkeleton from "@/app/components/ImageWithSkeleton";
 import { getTechnologyTagStyle } from "@/app/technology-colors";
 import { useTranslation } from "@/services/i18n";
+import { getLocalizedPath, normalizeLocale } from "@/services/i18n/utils";
 import { getProjectPlainText } from "../../utils";
 import ProjectImage from "../ProjectImage";
 import { PROJECT_DIALOG_DESCRIPTION_ID, PROJECT_DIALOG_TITLE_ID } from "./constants";
@@ -12,13 +14,14 @@ import type { ProjectDetailsProps } from "./types";
 
 const ProjectDetails = ({ project, onClose }: ProjectDetailsProps) => {
   // Translation
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // State Hooks
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   // Derived/Memoized
+  const locale = normalizeLocale(i18n.resolvedLanguage) ?? "pt";
   const highlightLabel = project.classification === "professional"
     ? t("projects.labels.contribution")
     : t("projects.labels.highlights");
@@ -88,6 +91,14 @@ const ProjectDetails = ({ project, onClose }: ProjectDetailsProps) => {
           <p id={PROJECT_DIALOG_DESCRIPTION_ID} className="text-base leading-6 text-[var(--theme-card-muted)]">
             {getProjectPlainText(project.description)}
           </p>
+          {project.caseStudy && (
+            <Link
+              href={getLocalizedPath(project.caseStudy, locale)}
+              className="portfolio-control inline-flex min-h-12 items-center bg-[var(--theme-accent)] px-4 py-3 text-sm font-bold"
+            >
+              {t("projects.labels.caseStudy")}
+            </Link>
+          )}
         </header>
 
         {project.links.length > 0 && <section aria-label={t("projects.labels.links")} className="flex flex-wrap gap-4">

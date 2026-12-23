@@ -45,6 +45,10 @@
       "title": "Projects",
       "description": "Professional contributions to Capela, IELB+, and INT6, alongside projects built to learn."
     },
+    "Projects/capela": {
+      "title": "Capela · Case study",
+      "description": "Capela’s serverless architecture with NestJS, AWS Lambda, SNS, SQS and EventBridge Scheduler. Reminder rescheduling, configurable pages and iOS performance."
+    },
     "Timeline": {
       "title": "Experience",
       "description": "Deivid Reinke Schiitz's professional experience, education, and journey in software development."

@@ -34,12 +34,13 @@ describe("localized metadata", () => {
     );
   });
 
-  it("lists the eight canonical pages and points robots to the same site", () => {
+  it("lists each canonical page once and points robots to the same site", () => {
     const siteUrl = getSiteUrl();
     const entries = sitemap();
 
-    assert.equal(entries.length, 8);
-    assert.equal(new Set(entries.map(({ url }) => url)).size, 8);
+    const expectedCount = SUPPORTED_LOCALES.length * LOCALIZED_PAGES.length;
+    assert.equal(entries.length, expectedCount);
+    assert.equal(new Set(entries.map(({ url }) => url)).size, expectedCount);
     assert.ok(entries.every(({ url }) => url.startsWith(`${siteUrl}/`)));
     assert.ok(entries.every(({ url }) => !/Websites|Mobiles|Others/.test(url)));
     assert.equal(robots().sitemap, `${siteUrl}/sitemap.xml`);

@@ -30,6 +30,8 @@ Home, Projects, Timeline, and Contact are available under `/pt` and `/en`. The U
 
 Projects renders the full catalog, with professional work before learning projects. The home links to `/{locale}/Projects#professional`. Professional project dialogs can be opened directly at `/{locale}/Projects#{id}`.
 
+The Capela card and its dialog both link to the full case study at `/{locale}/Projects/capela`. Append `#arquitetura` for the AWS chapter or `#scheduled-update` to compare the two scheduled publishing designs. Both anchors work in either language. The copy lives in `src/app/[locale]/Projects/capela/locales/`.
+
 To add an app or project, add its metadata to `PROJECTS` in `src/app/[locale]/Projects/constants.ts` and add its copy under the same ID in both project locale files. Use a unique lowercase ID with hyphens and classify the entry as `professional` or `learning`. Add local images under `public/projects/` when available, and set `images` to an empty array for a project without images. The links are independent, so a professional project can list only its site with `kind: "product"`.
 
 - Typed translation hook: `src/services/i18n/hooks/useTranslation.ts`.

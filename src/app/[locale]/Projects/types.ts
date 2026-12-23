@@ -1,5 +1,5 @@
 import type english from "./locales/en.json";
-import type { Locale } from "@/services/i18n/types";
+import type { Locale, LocalizedPage } from "@/services/i18n/types";
 
 export type ProjectLocale = Locale;
 export type ProjectId = string;
@@ -31,6 +31,7 @@ export interface ProjectImageCrop {
 
 export interface ProjectMetadata {
   id: ProjectId;
+  caseStudy?: LocalizedPage;
   classification: ProjectClassification;
   cover?: string;
   images: string[];

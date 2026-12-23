@@ -4,7 +4,7 @@ import type timeline from "@/app/[locale]/Timeline/locales/pt.json";
 
 export type Locale = "pt" | "en";
 
-export type LocalizedPage = "Home" | "Projects" | "Timeline" | "Contact";
+export type LocalizedPage = "Home" | "Projects" | "Projects/capela" | "Timeline" | "Contact";
 
 export type TranslationTree =
   | string
