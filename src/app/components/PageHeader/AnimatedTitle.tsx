@@ -17,7 +17,7 @@ export default function AnimatedTitle({ html }: AnimatedTitleProps) {
 
   return (
     <motion.h1
-      className="md:text-4xl sm:text-2xl text-xl font-bold text-[var(--text-primary)] flex flex-wrap items-center justify-center gap-x-2"
+      className="flex min-w-0 flex-wrap items-center justify-center gap-x-2 text-3xl leading-tight text-[var(--theme-ink)] [font-family:var(--font-righteous)] sm:text-5xl"
       initial="hidden"
       animate="visible"
       variants={{
@@ -33,7 +33,7 @@ export default function AnimatedTitle({ html }: AnimatedTitleProps) {
       {tokens.map((token, i) => (
         <motion.span
           key={i}
-          className="inline-block [&>span]:text-[var(--blue)] [&>span]:font-bold"
+          className="inline-block [&>span]:underline [&>span]:decoration-[var(--theme-page-accent)] [&>span]:underline-offset-4"
           variants={{
             hidden: { opacity: 0, y: 18, filter: "blur(6px)" },
             visible: {

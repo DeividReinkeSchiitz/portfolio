@@ -1,58 +1,44 @@
 "use client";
-import { useState, useEffect } from "react";
 
-function SquaresBack() {
-  const [hoveredSquareIndex, setHoveredSquareIndex] = useState<number | null>(
-    null,
-  );
+import { useEffect, useRef } from "react";
+import styles from "./styles.module.css";
 
-  const handleMouseMove = (event: MouseEvent) => {
-    const squares = document.querySelectorAll(".square");
-    for (let i = 0; i < squares.length; i++) {
-      const square = squares[i] as HTMLElement;
-      const rect = square.getBoundingClientRect();
-      const isInside =
-        event.clientX >= rect.left &&
-        event.clientX <= rect.right &&
-        event.clientY >= rect.top &&
-        event.clientY <= rect.bottom;
-
-      if (isInside) {
-        setHoveredSquareIndex(i);
-        return;
-      }
-    }
-    setHoveredSquareIndex(null); // Reset if mouse is not over any square
-  };
+const SquaresBack = () => {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const squareRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    window.addEventListener("mousemove", handleMouseMove);
+    const grid = gridRef.current;
+    const square = squareRef.current;
+    const surface = grid?.parentElement;
+    if (!grid || !square || !surface) return;
 
+    const highlightSquare = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+
+      const { left, top } = grid.getBoundingClientRect();
+      const { width: size } = square.getBoundingClientRect();
+      const x = Math.floor((event.clientX - left) / size) * size;
+      const y = Math.floor((event.clientY - top) / size) * size;
+
+      square.style.transform = `translate(${x}px, ${y}px)`;
+      square.classList.add(styles.highlighted);
+    };
+    const clearHighlight = () => square.classList.remove(styles.highlighted);
+
+    surface.addEventListener("pointermove", highlightSquare);
+    surface.addEventListener("pointerleave", clearHighlight);
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
+      surface.removeEventListener("pointermove", highlightSquare);
+      surface.removeEventListener("pointerleave", clearHighlight);
     };
   }, []);
 
-  const squares = [];
-  for (let i = 0; i < 100; i++) {
-    squares.push(
-      <div
-        key={i}
-        id={`black-square-${i}`}
-        className={`square border-b border-r bg-background border-gray-800 border-opacity-50  ${
-          hoveredSquareIndex === i
-            ? "border-t border-l hover:transform bg-[var(--hover-surface)] scale-105 transition-transform duration-300 ease-in-out"
-            : ""
-        }`}
-      />,
-    );
-  }
-
   return (
-    <div className="absolute grid grid-cols-10 w-full h-screen z-0 inset-0 overflow-hidden ">
-      {squares}
+    <div ref={gridRef} className={styles.grid} aria-hidden="true">
+      <div ref={squareRef} className={styles.square} />
     </div>
   );
-}
+};
 
 export default SquaresBack;

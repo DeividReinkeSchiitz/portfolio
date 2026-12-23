@@ -1,0 +1,57 @@
+{
+  "common": {
+    "navigation": {
+      "home": "Home",
+      "projects": "Projects",
+      "experience": "Experience",
+      "contact": "Contact"
+    },
+    "navigationLabel": "Main navigation",
+    "language": "Language",
+    "theme": {
+      "label": "Theme",
+      "light": "Light theme",
+      "dark": "Dark theme"
+    },
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "portuguese": "Português",
+    "english": "English",
+    "resume": {
+      "download": "Download resume"
+    }
+  },
+  "home": {
+    "name": "Deivid Reinke Schiitz",
+    "description": "Building mobile apps, web interfaces, and backends that connect the user experience to the product.",
+    "projectsCta": "View projects",
+    "stackLabel": "Core Stack",
+    "role": "Full Stack Developer",
+    "specialty": "With a focus on mobile apps"
+  },
+  "contact": {
+    "location": "Based in <span>Brazil</span> | Remote <span>Worldwide</span>",
+    "title": "Let's have a chat!",
+    "description": "Let's create something together. <span>Get in touch</span> through LinkedIn, email, or <span>social media</span>. I'll get back to you as soon as I can.",
+    "emailSubject": "Hello, Deivid",
+    "emailBody": "Hello, Deivid! I'd like to discuss an opportunity."
+  },
+  "metadata": {
+    "Home": {
+      "title": "Full Stack Developer",
+      "description": "Deivid Reinke Schiitz's portfolio: full stack development with a mobile focus, professional contributions, and learning projects."
+    },
+    "Projects": {
+      "title": "Projects",
+      "description": "Professional contributions to Capela, IELB+, and INT6, alongside projects built to learn."
+    },
+    "Timeline": {
+      "title": "Experience",
+      "description": "Deivid Reinke Schiitz's professional experience, education, and journey in software development."
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "Get in touch with Deivid Reinke Schiitz about full stack development, mobile apps, and opportunities."
+    }
+  }
+}

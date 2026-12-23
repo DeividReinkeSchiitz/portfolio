@@ -1,0 +1,429 @@
+import assert from "node:assert/strict";
+import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
+import { readFile, readdir } from "node:fs/promises";
+import { extname, resolve } from "node:path";
+import { after, before, test } from "node:test";
+import { getProjectMetadata } from "../src/app/[locale]/Projects/utils";
+import type { Locale } from "../src/services/i18n/types";
+
+const LOCALES = [
+  { locale: "pt", language: "pt-BR", opposite: "en", resume: "/resume/curriculo.pdf" },
+  { locale: "en", language: "en", opposite: "pt", resume: "/resume/resume.pdf" },
+] satisfies { locale: Locale; language: string; opposite: Locale; resume: string }[];
+const PAGES = ["Home", "Projects", "Timeline", "Contact"];
+const PAGE_TITLES = {
+  pt: ["Desenvolvedor Full Stack", "Projetos", "Experiência", "Contato"],
+  en: ["Full Stack Developer", "Projects", "Experience", "Contact"],
+};
+const CANONICAL_PATHS = LOCALES.flatMap(({ locale }) =>
+  PAGES.map((page) => `/${locale}/${page}`),
+);
+const RETIRED_PROJECTS = ["Websites", "Mobiles", "Others"];
+const REMOVED_PATHS = [
+  ...PAGES.map((page) => `/${page}`),
+  ...RETIRED_PROJECTS.map((page) => `/${page}`),
+  ...LOCALES.flatMap(({ locale }) => RETIRED_PROJECTS.map((page) => `/${locale}/${page}`)),
+];
+const SITE_ORIGIN = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://schiitz.com").origin;
+const SERVER_START_TIMEOUT_MS = 15_000;
+const SERVER_EXIT_TIMEOUT_MS = 5_000;
+const REQUEST_TIMEOUT_MS = 10_000;
+const PROJECT_TITLES = {
+  professional: ["Capela", "IELB+", "INT6 · Provisionamento"],
+  learning: {
+    pt: [
+      "Painel administrativo", "Portfólio", "Twitter Clone", "Qacademic", "Pill Dispenser",
+      "Covid Data View", "Código C estruturado", "Comportc", "Template de Firebase Functions",
+      "Template de Postgres e Node.js", "Pacote NPM Window",
+    ],
+    en: [
+      "Administrator Panel", "Portfolio", "Twitter Clone", "Qacademic", "Pill Dispenser",
+      "Covid Data View", "Structured C code", "Comportc", "Firebase Functions Template",
+      "Postgres Node.js Template", "Window NPM Package",
+    ],
+  },
+};
+
+let server: ChildProcessWithoutNullStreams;
+let serverClosed: Promise<void>;
+let serverOrigin: string;
+
+before(async () => {
+  server = spawn(process.execPath, [
+    resolve("node_modules/next/dist/bin/next"), "start", "--hostname", "127.0.0.1", "--port", "0",
+  ], { env: { ...process.env, FORCE_COLOR: "0", NODE_ENV: "production" } });
+  serverClosed = new Promise((resolveClose) => server.once("close", () => resolveClose()));
+
+  serverOrigin = await new Promise<string>((resolveOrigin, rejectStartup) => {
+    let output = "";
+
+    const cleanup = () => {
+      clearTimeout(deadline);
+      server.stdout.off("data", readStartup).resume();
+      server.stderr.off("data", readStartup).resume();
+      server.off("close", onClose);
+      server.off("error", onError);
+    };
+    const onError = (error: Error) => {
+      cleanup();
+      rejectStartup(error);
+    };
+    const onClose = () => onError(new Error(`The production server exited before startup.\n${output}`));
+    const readStartup = (chunk: Buffer) => {
+      output += chunk.toString();
+      const origin = output.match(/Local:\s+(http:\/\/127\.0\.0\.1:\d+)/)?.[1];
+      if (!origin || !output.includes("Ready in")) return;
+      cleanup();
+      resolveOrigin(origin);
+    };
+    const deadline = setTimeout(
+      () => onError(new Error(`Timed out waiting for the production server.\n${output}`)),
+      SERVER_START_TIMEOUT_MS,
+    );
+    server.stdout.on("data", readStartup);
+    server.stderr.on("data", readStartup);
+    server.once("close", onClose);
+    server.once("error", onError);
+  });
+});
+
+after(async () => {
+  if (!server) return;
+  if (server.exitCode === null && server.signalCode === null) server.kill("SIGTERM");
+  const deadline = setTimeout(() => server.kill("SIGKILL"), SERVER_EXIT_TIMEOUT_MS);
+  try {
+    await serverClosed;
+  } finally {
+    clearTimeout(deadline);
+  }
+});
+
+const requestPage = (path: string, headers: Record<string, string> = {}) =>
+  fetch(new URL(path, serverOrigin), {
+    headers: { connection: "close", ...headers },
+    redirect: "manual",
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
+
+const assertRedirect = async (path: string, destination: string, headers?: Record<string, string>) => {
+  const response = await requestPage(path, headers);
+  assert.equal(response.status, 307, path);
+  const location = response.headers.get("location");
+  assert.ok(location, `${path} has a Location header`);
+  assert.equal(new URL(location, serverOrigin).href, new URL(destination, serverOrigin).href, path);
+  await response.body?.cancel();
+};
+
+const getHtml = async (path: string, headers?: Record<string, string>) => {
+  const response = await requestPage(path, headers);
+  assert.equal(response.status, 200, path);
+  return response.text();
+};
+
+const getAttribute = (tag: string, name: string) =>
+  tag.match(new RegExp(`\\s${name}="([^"]*)"`, "i"))?.[1];
+
+const decodeHtml = (value: string) => value
+  .replaceAll("&#x27;", "'")
+  .replaceAll("&quot;", '"')
+  .replaceAll("&lt;", "<")
+  .replaceAll("&gt;", ">")
+  .replaceAll("&amp;", "&");
+
+test("distributable assets exclude the GT Planar trial font", async () => {
+  const digest = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
+  const trialArchive = "4382a3ddd24af95514f72a80a7d697096f4d682468908d4b8f0f0e735fab993e";
+  const trialFont = "f58159ab0ecfb6a869c108b0020d58a56a68ed276223d65cb2954166a0d9728b";
+  const fontFiles = {
+    "Righteous-Regular.ttf": "2ffb3fe5c27d7e6571210b800448c4e234e651b46c6b4426c1bb567e5341348a",
+    "Raleway.ttf": "f04a1ea652e8da037c2480e0e52f439873384d0c9e7f049df553b658235759bb",
+  };
+  for (const [file, expectedHash] of Object.entries(fontFiles)) {
+    assert.equal(digest(await readFile(resolve("src/app/fonts", file))), expectedHash, file);
+  }
+  const approvedFonts = new Set(Object.values(fontFiles));
+  const fontSignatures = new Set(["00010000", "4f54544f", "774f4646", "774f4632", "74746366"]);
+  const isFont = (bytes: Buffer) => fontSignatures.has(bytes.subarray(0, 4).toString("hex"));
+  const inspectedFonts = new Set<string>();
+
+  const checkFont = (bytes: Buffer, file: string) => {
+    const hash = digest(bytes);
+    assert.notEqual(hash, trialFont, file);
+    // Verify bytes to catch fonts renamed or repackaged for distribution.
+    assert.ok(approvedFonts.has(hash), `Unapproved font asset: ${file}`);
+    inspectedFonts.add(hash);
+  };
+
+  for (const directory of ["public", "build/static", "build/server"]) {
+    for (const file of await readdir(directory, { recursive: true, withFileTypes: true })) {
+      if (!file.isFile()) continue;
+      const path = resolve(file.parentPath, file.name);
+      const bytes = await readFile(path);
+      const extension = extname(path).toLowerCase();
+      if (isFont(bytes) || /\.(?:otf|ttf|woff2?|ttc|eot)$/.test(extension)) checkFont(bytes, path);
+      if (bytes.subarray(0, 2).toString() === "PK" || extension === ".zip") {
+        assert.notEqual(digest(bytes), trialArchive, path);
+        assert.ok(!bytes.includes(Buffer.from("GT-Planar-Regular-Trial")), path);
+      }
+      if (!/\.(?:js|css|json|html?|rsc|txt|svg)$/.test(extension)) continue;
+      for (const [, mime, encoded] of bytes.toString("utf8").matchAll(/data:([\w./+-]+);base64,([\w+/=]+)/g)) {
+        const embedded = Buffer.from(encoded, "base64");
+        if (mime.includes("font") || isFont(embedded)) checkFont(embedded, path);
+        assert.notEqual(digest(embedded), trialArchive, path);
+      }
+    }
+  }
+  assert.ok(inspectedFonts.has(fontFiles["Righteous-Regular.ttf"]), "The distributed build includes Righteous");
+});
+
+const assertNotFound = async (path: string) => {
+  const response = await requestPage(path, {
+    cookie: "portfolio-locale=en",
+    "accept-language": "pt-BR",
+  });
+  assert.equal(response.status, 404, path);
+  assert.equal(response.headers.get("location"), null, path);
+  const html = await response.text();
+  assert.match(html, /<h1\b[^>]*>404<\/h1>/, path);
+  assert.match(html, /<h2\b[^>]*>This page could not be found\.<\/h2>/, path);
+};
+
+test("root prioritizes both valid preference cookies", async () => {
+  await assertRedirect("/", "/pt/Home", {
+    cookie: "portfolio-locale=pt",
+    "accept-language": "en-US",
+  });
+  await assertRedirect("/", "/en/Home", {
+    cookie: "portfolio-locale=en",
+    "accept-language": "pt-BR",
+  });
+});
+
+test("root negotiates supported browser languages by quality", async () => {
+  await assertRedirect("/", "/en/Home", { "accept-language": "fr,pt;q=0.4,en-US;q=0.9" });
+  await assertRedirect("/", "/pt/Home", {
+    cookie: "portfolio-locale=invalid",
+    "accept-language": "pt-BR,en;q=0.5",
+  });
+});
+
+test("root falls back to Portuguese when no language is acceptable", async () => {
+  await assertRedirect("/", "/pt/Home");
+  await assertRedirect("/", "/pt/Home", { "accept-language": "es-ES,en;q=0,pt;q=0" });
+});
+
+test("entry redirects preserve the query string", async () => {
+  await assertRedirect("/?ref=portfolio", "/en/Home?ref=portfolio", { cookie: "portfolio-locale=en" });
+  await assertRedirect("/pt?ref=portfolio", "/pt/Home?ref=portfolio", { cookie: "portfolio-locale=en" });
+  await assertRedirect("/en?ref=portfolio", "/en/Home?ref=portfolio", { cookie: "portfolio-locale=pt" });
+  const response = await requestPage("/en/?ref=one%20two&ref=three%2Ffour&empty=&literal=%2B");
+  assert.equal(response.status, 307);
+  const location = response.headers.get("location");
+  assert.ok(location);
+  const destination = new URL(location, serverOrigin);
+  assert.equal(destination.pathname, "/en/Home");
+  assert.deepEqual([...destination.searchParams], [
+    ["ref", "one two"], ["ref", "three/four"], ["empty", ""], ["literal", "+"],
+  ]);
+  await response.body?.cancel();
+});
+
+test("all eight canonical pages send their own HTML language", async () => {
+  for (const { locale, language, opposite } of LOCALES) {
+    for (const [index, page] of PAGES.entries()) {
+      const path = `/${locale}/${page}`;
+      const html = await getHtml(path, {
+        cookie: `portfolio-locale=${opposite}`,
+        "accept-language": opposite === "pt" ? "pt-BR" : "en-US",
+      });
+      const htmlTag = html.match(/<html\b[^>]*>/)?.[0];
+      assert.ok(htmlTag, path);
+      assert.equal(getAttribute(htmlTag, "lang"), language, path);
+      const title = locale === "pt" ? PAGE_TITLES.pt[index] : PAGE_TITLES.en[index];
+      assert.ok(html.includes(`<title>${title} | Deivid Reinke Schiitz</title>`), path);
+      const navigation = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0];
+      assert.ok(navigation, path);
+      for (const destination of PAGES) {
+        assert.ok(navigation.includes(`href="/${locale}/${destination}"`), path);
+      }
+    }
+  }
+});
+
+test("all eight canonical pages are prerendered", async () => {
+  const manifest: { routes: Record<string, object> } = JSON.parse(
+    await readFile("build/prerender-manifest.json", "utf8"),
+  );
+  for (const path of CANONICAL_PATHS) assert.ok(Object.hasOwn(manifest.routes, path), path);
+});
+
+test("direct links leave the existing language preference intact", async () => {
+  for (const { locale, opposite } of LOCALES) {
+    const headers = {
+      cookie: `portfolio-locale=${opposite}`,
+      "sec-fetch-dest": "document",
+    };
+    const path = `/${locale}/Projects`;
+    const response = await requestPage(path, headers);
+    assert.equal(response.status, 200, path);
+    assert.ok(response.headers.getSetCookie().every((cookie) => !cookie.startsWith("portfolio-locale=")), path);
+    await response.body?.cancel();
+    await assertRedirect("/", `/${opposite}/Home`, headers);
+  }
+});
+
+test("all eight pages publish matching canonical and alternate links", async () => {
+  for (const path of CANONICAL_PATHS) {
+    const html = await getHtml(path);
+    const links = html.match(/<link\b[^>]*>/g) ?? [];
+    const canonical = links.filter((tag) => getAttribute(tag, "rel") === "canonical");
+    assert.deepEqual(canonical.map((tag) => getAttribute(tag, "href")), [`${SITE_ORIGIN}${path}`], path);
+
+    const page = path.split("/").at(-1);
+    for (const { locale, language } of LOCALES) {
+      const alternate = links.filter((tag) =>
+        getAttribute(tag, "rel") === "alternate" && getAttribute(tag, "hreflang") === language,
+      );
+      assert.deepEqual(alternate.map((tag) => getAttribute(tag, "href")), [`${SITE_ORIGIN}/${locale}/${page}`], path);
+    }
+  }
+});
+
+test("sitemap and robots expose the localized canonical routes", async () => {
+  const sitemap = await getHtml("/sitemap.xml");
+  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((entry) => entry[1]);
+  assert.deepEqual(locations.sort(), CANONICAL_PATHS.map((path) => `${SITE_ORIGIN}${path}`).sort());
+
+  const robots = await getHtml("/robots.txt");
+  assert.ok(robots.split(/\r?\n/).includes(`Sitemap: ${SITE_ORIGIN}/sitemap.xml`));
+});
+
+test("localized resume links resolve to both public PDFs", async () => {
+  for (const { locale, resume } of LOCALES) {
+    const path = `/${locale}/Home`;
+    const html = await getHtml(path);
+    const links = html.match(/<a\b[^>]*>/g) ?? [];
+    const resumeLinks = links.map((tag) => getAttribute(tag, "href"))
+      .filter((href) => href?.startsWith("/resume/"));
+    assert.deepEqual(resumeLinks, [resume], path);
+    assert.match(links.find((tag) => getAttribute(tag, "href") === resume) ?? "", /\sdownload(?:=|[ >])/);
+
+    const response = await requestPage(resume);
+    assert.equal(response.status, 200, resume);
+    assert.match(response.headers.get("content-type") ?? "", /^application\/pdf(?:$|;)/, resume);
+    const contents = Buffer.from(await response.arrayBuffer());
+    assert.equal(contents.subarray(0, 5).toString(), "%PDF-", resume);
+  }
+});
+
+test("home identifies Deivid and his mobile focus in both languages", async () => {
+  const descriptions = {
+    pt: ["Desenvolvedor Full Stack", "Com foco em aplicativos móveis"],
+    en: ["Full Stack Developer", "With a focus on mobile apps"],
+  };
+  for (const [locale, expected] of Object.entries(descriptions)) {
+    const main = (await getHtml(`/${locale}/Home`)).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+    assert.ok(main, locale);
+    assert.match(main, /<h1\b[^>]*>Deivid Reinke Schiitz<\/h1>/);
+    for (const description of expected) assert.ok(main.includes(description), `${locale}: ${description}`);
+    assert.doesNotMatch(main, /Atuação na Fleye|Work at Fleye|Projetos em destaque|Featured projects|data-featured-project-id/);
+  }
+});
+
+test("home projects action lands on the localized professional section", async () => {
+  for (const { locale } of LOCALES) {
+    const html = await getHtml(`/${locale}/Home`);
+    const links = [...html.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g)];
+    const label = locale === "pt" ? "Ver projetos" : "View projects";
+    const action = links.find(([, , text]) => text.trim() === label);
+    assert.ok(action, locale);
+    assert.equal(getAttribute(action[1], "href"), `/${locale}/Projects#professional`);
+    const projects = await getHtml(`/${locale}/Projects`);
+    assert.match(projects, /<section\b[^>]*\bid="professional"/);
+    assert.doesNotMatch(projects, /<dialog\b[^>]*\bopen(?:[ =>])/);
+  }
+});
+
+test("experience renders the localized page heading", async () => {
+  for (const { locale } of LOCALES) {
+    const html = await getHtml(`/${locale}/Timeline`);
+    const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1];
+    assert.ok(heading, locale);
+    const title = heading.replace(/<[^>]*>/g, " ").trim().replace(/\s+/g, " ");
+    assert.equal(title, locale === "pt" ? "Minha Trajetória" : "My Journey");
+  }
+});
+
+test("contact keeps its public destinations and the localized email message", async () => {
+  for (const { locale } of LOCALES) {
+    const html = await getHtml(`/${locale}/Contact`);
+    const heading = html.match(/<h1\b[^>]*>/)?.[0];
+    assert.ok(heading, locale);
+    const title = getAttribute(heading, "aria-label");
+    assert.ok(title, locale);
+    assert.equal(decodeHtml(title), locale === "pt" ? "Vamos conversar!" : "Let's have a chat!");
+    const hrefs = [...html.matchAll(/<a\b[^>]*>/g)].flatMap(([tag]) => {
+      const href = getAttribute(tag, "href");
+      return href ? [decodeHtml(href)] : [];
+    });
+    assert.ok(hrefs.includes("https://www.linkedin.com/in/deividrs/"));
+    assert.ok(hrefs.includes("https://www.instagram.com/_deivid.rs_/"));
+    assert.ok(hrefs.includes("https://github.com/DeividReinkeSchiitz"));
+    const mailto = hrefs.find((href) => href?.startsWith("mailto:"));
+    assert.ok(mailto, locale);
+    const email = new URL(mailto);
+    assert.equal(email.pathname, "deivid@schiitz.com");
+    assert.equal(email.searchParams.get("subject"), locale === "pt" ? "Olá, Deivid" : "Hello, Deivid");
+    assert.equal(email.searchParams.get("body"), locale === "pt"
+      ? "Olá, Deivid! Gostaria de conversar sobre uma oportunidade."
+      : "Hello, Deivid! I'd like to discuss an opportunity.");
+  }
+});
+
+test("both projects pages render the complete ordered catalog", async () => {
+  const metadata = getProjectMetadata();
+  for (const [locale, learningTitles] of Object.entries(PROJECT_TITLES.learning)) {
+    const path = `/${locale}/Projects`;
+    const html = await getHtml(path);
+    const sections = [...html.matchAll(/(<section\b[^>]*>)([\s\S]*?)<\/section>/g)]
+      .filter((entry) => ["professional", "learning"].includes(getAttribute(entry[1], "id") ?? ""));
+    assert.deepEqual(sections.map((entry) => getAttribute(entry[1], "id")), ["professional", "learning"], path);
+
+    const expectedTitles = {
+      professional: PROJECT_TITLES.professional,
+      learning: learningTitles,
+    };
+    for (const [index, classification] of ["professional", "learning"].entries()) {
+      const section = sections[index];
+      assert.ok(section);
+      const cards = [...section[2].matchAll(/<article\b[^>]*>/g)].map((entry) => getAttribute(entry[0], "data-project-id"));
+      assert.deepEqual(cards, metadata.filter((project) => project.classification === classification).map(({ id }) => id), path);
+      const titles = [...section[2].matchAll(/<h3\b[^>]*>([^<]+)<\/h3>/g)].map((entry) => entry[1]);
+      const preservedTitles = classification === "professional" ? expectedTitles.professional : expectedTitles.learning;
+      assert.deepEqual(titles.filter((title) => preservedTitles.includes(title)), preservedTitles, `${path} ${classification}`);
+    }
+    assert.equal((html.match(/<article\b[^>]*data-project-id=/g) ?? []).length, metadata.length, path);
+  }
+});
+
+test("removed routes return 404 without a redirect", async () => {
+  for (const path of REMOVED_PATHS) {
+    await assertNotFound(path);
+    await assertNotFound(`${path}?source=old`);
+  }
+});
+
+test("missing pages and unsupported locales share the generic 404", async () => {
+  const paths = [
+    "/es/Home", "/en-US/Home", "/pt-BR/Home", "/EN", "/EN/unknown", "/en/home",
+    "/en/unknown", "/pt/unknown/path", "/pt/NoSuchPage/", "/unknown", "/unknown/",
+  ];
+  for (const path of paths) await assertNotFound(path);
+
+  // On case-insensitive volumes Next can serve the existing prerendered file by either spelling.
+  if (!existsSync("build/server/app/EN/Home.html")) await assertNotFound("/EN/Home");
+  const home = await getHtml("/en/Home");
+  assert.ok(home.includes('<html lang="en">'));
+});

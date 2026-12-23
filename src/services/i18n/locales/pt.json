@@ -1,0 +1,57 @@
+{
+  "common": {
+    "navigation": {
+      "home": "Início",
+      "projects": "Projetos",
+      "experience": "Experiência",
+      "contact": "Contato"
+    },
+    "navigationLabel": "Navegação principal",
+    "language": "Idioma",
+    "theme": {
+      "label": "Tema",
+      "light": "Tema claro",
+      "dark": "Tema escuro"
+    },
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "portuguese": "Português",
+    "english": "English",
+    "resume": {
+      "download": "Baixar currículo"
+    }
+  },
+  "home": {
+    "name": "Deivid Reinke Schiitz",
+    "description": "Desenvolvimento de aplicativos móveis, interfaces web e backends que conectam a experiência do usuário ao produto.",
+    "projectsCta": "Ver projetos",
+    "stackLabel": "Stack principal",
+    "role": "Desenvolvedor Full Stack",
+    "specialty": "Com foco em aplicativos móveis"
+  },
+  "contact": {
+    "location": "No <span>Brasil</span> | Remoto para o <span>mundo</span>",
+    "title": "Vamos conversar!",
+    "description": "Vamos criar algo juntos. Entre em <span>contato</span> pelo LinkedIn, email ou pelas <span>redes sociais</span>. Responderei assim que possível.",
+    "emailSubject": "Olá, Deivid",
+    "emailBody": "Olá, Deivid! Gostaria de conversar sobre uma oportunidade."
+  },
+  "metadata": {
+    "Home": {
+      "title": "Desenvolvedor Full Stack",
+      "description": "Portfólio de Deivid Reinke Schiitz: desenvolvimento full stack com foco mobile, projetos profissionais e projetos de aprendizado."
+    },
+    "Projects": {
+      "title": "Projetos",
+      "description": "Contribuições profissionais em Capela, IELB+ e INT6, além de projetos desenvolvidos para aprender."
+    },
+    "Timeline": {
+      "title": "Experiência",
+      "description": "Experiência profissional, formação e trajetória de Deivid Reinke Schiitz no desenvolvimento de software."
+    },
+    "Contact": {
+      "title": "Contato",
+      "description": "Entre em contato com Deivid Reinke Schiitz para conversar sobre desenvolvimento full stack, aplicativos móveis e oportunidades."
+    }
+  }
+}

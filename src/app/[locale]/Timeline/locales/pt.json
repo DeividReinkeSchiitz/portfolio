@@ -1,0 +1,289 @@
+{
+  "page": {
+    "title": "Minha <span>Trajetória</span>",
+    "description": "Uma linha do tempo da minha <span>experiência profissional</span>, formação e principais <span>conquistas</span> ao longo da carreira."
+  },
+  "labels": {
+    "viewDetails": "Ver detalhes",
+    "openDetails": "Ver detalhes: {{title}} em {{company}}",
+    "closeDetails": "Fechar detalhes",
+    "backToTimeline": "Voltar para a experiência",
+    "overview": "Visão geral",
+    "responsibilities": "Principais responsabilidades",
+    "achievements": "Conquistas",
+    "relatedLinks": "Links relacionados",
+    "teamImage": "Equipe da {{company}}",
+    "externalLink": "{{label}} (abre em uma nova aba)",
+    "types": {
+      "work": "Trabalho",
+      "education": "Formação",
+      "project": "Projeto",
+      "achievement": "Conquista"
+    }
+  },
+  "footer": {
+    "invitation": "Quer fazer parte da minha trajetória?",
+    "connect": "Vamos conversar"
+  },
+  "events": {
+    "0": {
+      "year": "2025 - Atual",
+      "title": "Desenvolvedor Full Stack",
+      "company": "Fleye",
+      "description": "Desenvolvimento full stack de produtos digitais, incluindo aplicativos móveis multiplataforma (React Native/Expo), backends NestJS serverless na AWS, arquitetura de monorepo, pipelines de CI/CD e práticas de observabilidade. Contribuí para o desenvolvimento e lançamento do Capela (350K+ usuários), participei amplamente do IELB+ e desenvolvi um sistema de tradução para o aplicativo de provisionamento para técnicos da INT6.",
+      "location": "Remoto / Brasil",
+      "details": {
+        "fullDescription": "Atuação como Desenvolvedor Full Stack na Fleye, um estúdio de produtos digitais especializado em aplicativos voltados a comunidades. O trabalho abrange todo o ciclo de entrega de software: arquitetura e desenvolvimento de aplicativos móveis multiplataforma com React Native e Expo Router, desenvolvimento de backends NestJS seguindo Domain-Driven Design e Clean Architecture e gestão de infraestrutura em nuvem com AWS CDK. Atuação em um monorepo Turborepo, com implantações em múltiplos ambientes (desenvolvimento, homologação e produção) em uma infraestrutura AWS serverless. Os projetos incluem contribuições substanciais para Capela e IELB+, além do desenvolvimento de um sistema de tradução para o aplicativo de provisionamento para técnicos da INT6. O trabalho diário inclui análise de alternativas e suas implicações, revisão de código, testes unitários e de integração com práticas de TDD, configuração de pipelines de CI/CD e monitoramento da saúde da produção com Sentry e PostHog.",
+        "responsibilities": [
+          "Desenvolvimento de aplicativos móveis multiplataforma com React Native, Expo e Expo Router",
+          "Desenvolvimento e manutenção de serviços de backend em NestJS seguindo princípios de DDD e Clean Architecture",
+          "Gestão de infraestrutura AWS como código com AWS CDK — Lambda, Cognito, S3, SNS, SQS e EventBridge",
+          "Definição e evolução de um monorepo Turborepo com limites claros entre pacotes e ferramentas compartilhadas",
+          "Implementação de camadas de dados MongoDB com Mongoose ODM e o padrão Repository",
+          "Escrita de testes unitários, de integração e de ponta a ponta (Jest, Pactum), aplicando conceitos de TDD",
+          "Configuração e manutenção de pipelines de CI/CD com isolamento de testes em Docker e implantações em múltiplos ambientes",
+          "Análise de alternativas e condução de decisões de arquitetura e padrões de projeto",
+          "Revisão de código e aplicação de padrões de qualidade (ESLint, Prettier e TypeScript estrito)",
+          "Integração de ferramentas de observabilidade (Sentry, PostHog) para rastreamento de erros e análise de produto",
+          "Implementação de recursos de internacionalização e acessibilidade em aplicativos móveis",
+          "Desenvolvimento de interfaces administrativas personalizadas para gestão dinâmica de conteúdo sem código"
+        ],
+        "achievements": [
+          "Contribuí para o desenvolvimento e lançamento do Capela, aplicativo de liturgia e vida espiritual com 350K+ usuários",
+          "Contribuí amplamente para o desenvolvimento do IELB+, uma plataforma de streaming que reúne músicas, livros e áudios para a comunidade luterana",
+          "Desenvolvi um sistema de tradução para o aplicativo de provisionamento para técnicos da INT6 pela Fleye",
+          "Dei suporte a sistemas em produção durante milhões de atualizações de documentos",
+          "Reduzi em 56% os erros de encerramento inesperado do aplicativo Capela",
+          "Com as ferramentas de análise de desempenho do Xcode, reduzi em 60% as pequenas travadas, em 64% os congelamentos e em 58% o tempo total de interrupção do Capela, eliminando todas as travadas associadas ao alto uso da GPU do dispositivo",
+          "Melhorei a fluidez, a capacidade de resposta e a estabilidade do Capela, reduzindo pequenas travadas e atrasos percebidos, especialmente durante a rolagem no iOS",
+          "Contribuí para a construção e o desenvolvimento de novos recursos do Capela, incluindo Liturgia, meditações, novena, plano de vida e diversos outros módulos",
+          "Implementei uma estrutura administrativa sem código que permite aos clientes gerenciar o conteúdo dos aplicativos de forma independente",
+          "Estruturei um monorepo escalável com DDD/Clean Architecture que atende múltiplos produtos com lógica de backend e componentes de interface móvel compartilhados",
+          "Estabeleci uma infraestrutura completa de observabilidade (Sentry + PostHog), com rastreamento de erros em tempo real e análise de funis em múltiplas plataformas",
+          "Construí e padronizei pipelines de CI/CD com isolamento de testes em Docker nos ambientes de desenvolvimento, homologação e produção",
+          "Melhorei a arquitetura serverless para atender eventos de uso com alta concorrência sem gargalos de inicialização a frio"
+        ],
+        "linkLabels": [
+          "Fleye",
+          "INT6",
+          "Caso: IELB+",
+          "Caso: Capela"
+        ]
+      }
+    },
+    "1": {
+      "year": "Jul 2024 - Ago 2024",
+      "title": "Santander Coders — Coding Tank",
+      "company": "Ada Tech / Santander",
+      "description": "Selecionado para o programa de profissionalização Back-End Santander Coders, com Java, programação orientada a objetos, padrões de projeto, redes e Git.",
+      "details": {
+        "fullDescription": "Selecionado para participar do programa Santander Coders em parceria com a Ada Tech, uma formação intensiva de profissionalização em desenvolvimento de backend. O programa abordou práticas modernas de desenvolvimento de backend, com foco no ecossistema Java, arquitetura de software e fluxos de desenvolvimento colaborativo.",
+        "responsibilities": [
+          "Formação intensiva em desenvolvimento de backend com Java",
+          "Programação orientada a objetos e padrões de projeto",
+          "Fundamentos de redes e conceitos de sistemas distribuídos",
+          "Versionamento com Git e fluxos de desenvolvimento colaborativo",
+          "Desenvolvimento de projetos de backend aplicando os conceitos aprendidos"
+        ],
+        "achievements": [
+          "Concluí a trilha intensiva de Back-End do Santander Coders",
+          "Fortaleci habilidades de desenvolvimento de backend com Java e programação orientada a objetos",
+          "Apliquei padrões de projeto em exercícios práticos",
+          "Ampliei conhecimentos em redes e arquitetura de sistemas"
+        ]
+      }
+    },
+    "2": {
+      "year": "Jan 2022 - Ago 2026",
+      "title": "Ciência da Computação",
+      "company": "Universidade Federal de Mato Grosso do Sul (UFMS)",
+      "description": "Bacharelado em Ciência da Computação na FACOM. Aprofundei conhecimentos em algoritmos, estruturas de dados, engenharia de software e sistemas distribuídos. Realizei iniciação científica sobre caminhos mínimos com restrições de recursos usando programação dinâmica multifásica, com resumo publicado no SBPO 2026 e apresentações presenciais de pôsteres no SBPO 2026 e no Integra UFMS 2026. A pesquisa e o vínculo institucional terminaram em agosto de 2026.",
+      "location": "Campo Grande, Brasil",
+      "details": {
+        "fullDescription": "Concluí o bacharelado em Ciência da Computação na FACOM — UFMS, uma das principais universidades públicas do Brasil. A formação ofereceu uma base rigorosa em computação teórica e aplicada, de algoritmos e estruturas de dados a programação de sistemas, redes e arquitetura de software. Estudei caminhos mínimos com restrições de recursos. Propus e analisei estratégias para priorização de caminhos parciais e critérios de dominância para poda de estados em programação dinâmica multifásica, sob orientação de Edna Ayako Hoshino. A pesquisa foi concluída em agosto de 2026 com apoio da Fundect (TO 1702/2025). O resumo foi publicado no SBPO 2026, e os pôsteres foram apresentados presencialmente no SBPO 2026 e no Integra UFMS 2026. O vínculo institucional com a UFMS terminou em agosto de 2026.",
+        "responsibilities": [
+          "Disciplinas fundamentais de algoritmos, estruturas de dados, sistemas operacionais e redes de computadores",
+          "Projetos de engenharia de software com aplicação de padrões de projeto e metodologias ágeis",
+          "Programação de sistemas em C/C++, incluindo máquinas virtuais e desenvolvimento de baixo nível",
+          "Modelagem e gestão de bancos de dados com PostgreSQL e Oracle",
+          "Projetos colaborativos de desenvolvimento full stack para web e dispositivos móveis"
+        ],
+        "achievements": [
+          "Alcancei o 1º lugar no vestibular da UFMS e participei do LEXA (Laboratório de Experimentação em Algoritmos)",
+          "Construí um sistema de máquina virtual semelhante ao Unix em C, com documentação e testes completos",
+          "Desenvolvi diversas aplicações full stack em disciplinas e projetos pessoais",
+          "Adquiri experiência prática com plataformas de nuvem, práticas de DevOps e servidores Linux",
+          "Apliquei conhecimentos teóricos a projetos de SaaS e sistemas embarcados",
+          "Publiquei um resumo de iniciação científica sobre caminhos mínimos com restrições de recursos no SBPO 2026 e apresentei pôsteres presencialmente no SBPO 2026 e no Integra UFMS 2026"
+        ],
+        "linkLabels": [
+          "UFMS",
+          "LEXA: Laboratório de Experimentação em Algoritmos",
+          "SBPO 2026: Resumo da pesquisa",
+          "FACOM"
+        ]
+      }
+    },
+    "3": {
+      "year": "Dez 2021 - Ago 2022",
+      "title": "Desenvolvedor de Software Júnior",
+      "company": "Brbyte",
+      "description": "Desenvolvimento full stack de uma plataforma SaaS para web, Android, iOS e serviços de backend. Administração de servidores Linux e infraestrutura de rede (NAS, OLT).",
+      "location": "Remoto / Campo Grande, Brasil",
+      "details": {
+        "fullDescription": "Atuei como Desenvolvedor de Software na Brbyte, empresa especializada em soluções de gestão para provedores de internet. Contribuí para o desenvolvimento full stack da plataforma SaaS, construindo aplicações web e móveis, desenvolvendo serviços de backend e dando suporte à infraestrutura de rede, incluindo sistemas NAS e OLT. Aprofundei a experiência em programação de sistemas, estruturas de dados e administração de servidores Linux.",
+        "responsibilities": [
+          "Desenvolvimento full stack de aplicações web SaaS com React e TypeScript",
+          "Desenvolvimento e manutenção de aplicativos móveis com React Native",
+          "Desenvolvimento de backend com Node.js e PostgreSQL",
+          "Programação de sistemas em C para componentes críticos de desempenho",
+          "Administração de servidores Linux e suporte de redes (NAS, OLT)",
+          "Desenvolvimento e manutenção de APIs REST, pipelines de dados e painéis em tempo real",
+          "Implementação de estruturas de dados para processamento eficiente"
+        ],
+        "achievements": [
+          "Contribuí para a arquitetura full stack da plataforma SaaS da empresa, conectando recursos web, Android, iOS e backend",
+          "Desenvolvi e mantive APIs REST, pipelines de dados e painéis em tempo real usados na gestão de provedores de internet",
+          "Atuei na administração de servidores Linux e no suporte à infraestrutura de rede em ambientes NAS e OLT",
+          "Fortaleci habilidades de programação de sistemas com C e ambientes Linux"
+        ],
+        "linkLabels": [
+          "Brbyte"
+        ]
+      }
+    },
+    "4": {
+      "year": "2022 - 2026",
+      "title": "Trabalho de Conclusão de Curso",
+      "company": "Universidade Federal de Mato Grosso do Sul (UFMS)",
+      "description": "Implementei uma matheurística Large Neighborhood Search em C, integrada ao SCIP e à programação inteira, para alocar disciplinas a professores. A solução é utilizada pela FACOM/UFMS. Avaliei métodos exatos e heurísticos em instâncias sintéticas e reais.",
+      "location": "Campo Grande, Brasil",
+      "details": {
+        "fullDescription": "Desenvolvi um trabalho de conclusão de curso na UFMS sobre otimização combinatória aplicada à alocação de disciplinas. Projetei e implementei uma matheurística Large Neighborhood Search (LNS) em C para alocar disciplinas a professores, integrando SCIP e programação inteira. A solução é utilizada pela FACOM/UFMS. Avaliei o método exato, GRASP (Greedy Randomized Adaptive Search Procedure), LNS e o híbrido GRASP|LNS em instâncias sintéticas e reais.",
+        "responsibilities": [
+          "Projeto e implementação de uma matheurística Large Neighborhood Search (LNS) para alocação de disciplinas a professores",
+          "Desenvolvimento de operadores de destruição e reparação adaptados ao problema de alocação de disciplinas",
+          "Integração de resolução exata à estrutura LNS para melhorar a qualidade das soluções",
+          "Comparação do método exato, GRASP, LNS e GRASP|LNS em instâncias sintéticas e reais de alocação de disciplinas"
+        ],
+        "achievements": [
+          "Implementei uma matheurística LNS em C com SCIP e subproblemas de programação inteira; a solução é utilizada pela FACOM/UFMS",
+          "Apliquei técnicas de otimização combinatória a um problema real de alocação de disciplinas",
+          "Aprofundei conhecimentos em metaheurísticas, programação matemática e projeto de algoritmos"
+        ]
+      }
+    },
+    "5": {
+      "year": "Jan 2020 - Abr 2021",
+      "title": "Desenvolvedor Web",
+      "company": "Azon",
+      "description": "Desenvolvimento web full stack, planejamento de projetos e gestão de hospedagem para empresas locais. Construí e entreguei mais de 10 sites e projetos com React, Node.js, WordPress e Firebase.",
+      "location": "Primavera do Leste, Brasil",
+      "details": {
+        "fullDescription": "Primeira atuação profissional como Desenvolvedor Web na Azon. Assumi a responsabilidade de ponta a ponta pelo planejamento de projetos, desenvolvimento full stack e gestão de hospedagem. Desenvolvi aplicações web com tecnologias JavaScript modernas, gerenciei sites WordPress e cuidei da infraestrutura de servidores com cPanel e Firebase.",
+        "responsibilities": [
+          "Desenvolvimento web full stack com HTML, CSS e JavaScript/TypeScript",
+          "Desenvolvimento de aplicações web interativas com React e Node.js",
+          "Gestão de infraestrutura de hospedagem com cPanel e Firebase",
+          "Design de interfaces e experiência do usuário e prototipação com Figma",
+          "Desenvolvimento em WordPress e gestão de sites",
+          "Planejamento e execução de projetos, da concepção à entrega"
+        ],
+        "achievements": [
+          "Entreguei mais de 10 sites e projetos, do planejamento à produção, para clientes de empresas locais",
+          "Conduzi entregas de ponta a ponta, dos requisitos e planejamento de interfaces à configuração de hospedagem e lançamento",
+          "Construí e gerenciei toda a infraestrutura de hospedagem das aplicações de clientes",
+          "Adquiri experiência prática com bancos de dados NoSQL em tempo real no Firebase",
+          "Desenvolvi habilidades de gestão de projetos e comunicação com clientes"
+        ]
+      }
+    },
+    "10": {
+      "year": "2018 - 2020",
+      "title": "Técnico em Eletromecânica e Ensino Médio",
+      "company": "Instituto Federal de Mato Grosso (IFMT)",
+      "description": "Ensino médio integrado ao curso técnico em Eletromecânica. Atuei como monitor de Robótica e Elementos de Máquinas e alcancei o 2º lugar regional (medalha de prata) na modalidade prática da Olimpíada Brasileira de Robótica (OBR) em 2019. Também recebi duas honras ao mérito na modalidade teórica.",
+      "location": "Mato Grosso, Brasil",
+      "details": {
+        "fullDescription": "Concluí o ensino médio integrado ao curso técnico em Eletromecânica no Instituto Federal de Mato Grosso (IFMT). O programa combinou a formação do ensino médio com treinamento técnico prático em eletromecânica. Atuei como monitor de Robótica e Elementos de Máquinas durante o ensino médio integrado. Alcancei o 2º lugar regional (medalha de prata) na modalidade prática da Olimpíada Brasileira de Robótica (OBR) em 2019. Também recebi duas honras ao mérito na modalidade teórica. Ajudei na organização da JENPEX em 2018 e 2019, ministrando Robótica Básica em 2018 e Robótica LEGO para jovens e adultos em 2019.",
+        "responsibilities": [
+          "Ensino médio integrado com especialização em eletromecânica",
+          "Treinamento prático em sistemas mecânicos e elétricos",
+          "Monitoria de Robótica e Elementos de Máquinas",
+          "Práticas de laboratório em sistemas eletromecânicos",
+          "Desenho técnico e fundamentos de engenharia"
+        ],
+        "achievements": [
+          "Concluí o curso técnico integrado ao ensino médio",
+          "Atuei como monitor de Robótica e Elementos de Máquinas, auxiliando colegas",
+          "Construí uma base sólida em engenharia e resolução de problemas técnicos",
+          "Fui coautor do artigo completo 'Controlador de velocidade de drone multirrotor embarcado em uma plataforma de simulação em hardware' com Deniver Reinke Schutz e Altair de Araújo Franca, publicado nos anais do CONEMI21 (evento: 2021; publicação: 2022)",
+          "Desenvolvi disciplina e ética de trabalho por meio de uma formação técnica rigorosa"
+        ],
+        "linkLabels": [
+          "IFMT",
+          "CONEMI21: Artigo completo"
+        ]
+      }
+    },
+    "11": {
+      "year": "2018 - 2021",
+      "title": "Curso de Inglês Avançado",
+      "company": "Escola de Idiomas Influx",
+      "description": "Concluí o curso de inglês avançado, alcançando proficiência C1. Fortaleci habilidades de comunicação para colaboração internacional.",
+      "location": "Brasil",
+      "details": {
+        "fullDescription": "Cursei e concluí o curso intensivo de Inglês Avançado na Escola de Idiomas Influx, alcançando proficiência C1 (avançado). O programa abordou todas as habilidades do idioma, incluindo conversação, escrita, leitura e compreensão oral, com preparação para comunicação profissional e acadêmica em inglês.",
+        "responsibilities": [
+          "Estudo intensivo de gramática, vocabulário e pronúncia do inglês",
+          "Desenvolvimento de habilidades de escrita e comunicação profissional",
+          "Prática de conversação em inglês em situações do cotidiano",
+          "Preparação para comunicação técnica e profissional em inglês"
+        ],
+        "achievements": [
+          "Alcancei proficiência C1 (avançado) em inglês",
+          "Desenvolvi confiança na comunicação profissional em inglês",
+          "Viabilizei minha participação em comunidades e projetos internacionais de tecnologia"
+        ]
+      }
+    },
+    "12": {
+      "year": "2021",
+      "title": "Engenharia de Controle e Automação (Não Concluída)",
+      "company": "Instituto Federal de Mato Grosso (IFMT)",
+      "description": "Cursei um ano da graduação no campus Primavera do Leste. Interrompi o curso para cursar Ciência da Computação na UFMS. Alcancei o 2º lugar no processo seletivo baseado nas notas do ensino médio.",
+      "location": "Primavera do Leste, Brasil",
+      "details": {
+        "fullDescription": "Cursei Engenharia de Controle e Automação no campus Primavera do Leste do IFMT em 2021. O curso não foi concluído: interrompi a matrícula para cursar o bacharelado em Ciência da Computação na UFMS. Alcancei o 2º lugar no processo seletivo baseado nas notas do ensino médio."
+      }
+    },
+    "13": {
+      "year": "2025",
+      "title": "Matheurísticas para Alocação de Disciplinas",
+      "company": "Universidade Federal de Mato Grosso do Sul (UFMS)",
+      "description": "Realizei pesquisa com o colega Jhonathan Duarte Barreto, sob orientação de Edna Ayako Hoshino. Um resumo foi publicado nos anais do Integra UFMS 2025, página 829, e apresentado presencialmente como pôster.",
+      "location": "Campo Grande, Brasil",
+      "details": {
+        "fullDescription": "Pesquisa sobre uma matheurística Large Neighborhood Search integrada a um solucionador de programação inteira para alocação de disciplinas, realizada em 2025 com Jhonathan Duarte Barreto, sob orientação de Edna Ayako Hoshino. O resumo publicado apresenta uma avaliação computacional e discute as limitações da redução da árvore de busca quando o custo dos subproblemas anula os ganhos de tempo.",
+        "achievements": [
+          "Fui coautor de 'Matheurísticas para o problema da alocação de disciplinas' com Jhonathan Duarte Barreto",
+          "Publiquei no Integra UFMS: anais 2025, página 829, ISSN 2675-5904",
+          "Apresentei o trabalho presencialmente como pôster no Integra UFMS 2025"
+        ],
+        "linkLabels": [
+          "Integra UFMS 2025: Resumo publicado, p. 829"
+        ]
+      }
+    }
+  },
+  "technologyLabels": {
+    "Clean Architecture": "Arquitetura Limpa",
+    "OOP": "POO",
+    "Design Patterns": "Padrões de Projeto",
+    "Networking": "Redes",
+    "Linux Server": "Servidor Linux",
+    "Data Structures": "Estruturas de Dados",
+    "Combinatorial Optimization": "Otimização Combinatória",
+    "Integer Programming": "Programação Inteira"
+  }
+}

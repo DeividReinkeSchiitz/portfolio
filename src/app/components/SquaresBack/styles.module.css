@@ -1,0 +1,36 @@
+.grid {
+  --square-size: clamp(3rem, 7vw, 5.5rem);
+  --grid-line: color-mix(in srgb, var(--theme-muted) 15%, transparent);
+
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--square-size) var(--square-size);
+  mask-image: radial-gradient(ellipse at center, rgb(0 0 0 / 18%) 24%, #000 78%);
+}
+
+.square {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--square-size);
+  height: var(--square-size);
+  background: color-mix(in srgb, var(--theme-accent) 32%, transparent);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+
+.highlighted {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .square {
+    transition: none;
+  }
+}

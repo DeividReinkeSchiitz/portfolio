@@ -3,11 +3,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* change color text inside div */
-p span {
-  @apply text-[var(--blue)];
-}
-
 .typewriter span {
   overflow: hidden; /* Ensures the content is not revealed until the animation */
   border-right: 0.1em solid var(--blue); /* The typwriter cursor */
