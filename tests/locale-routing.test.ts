@@ -13,10 +13,10 @@ const LOCALES = [
   { locale: "en", language: "en", opposite: "pt", resume: "/resume/resume.pdf" },
 ] satisfies { locale: Locale; language: string; opposite: Locale; resume: string }[];
 const NAVIGATION = ["Home", "Projects", "Timeline", "Contact"];
-const PAGES = [...NAVIGATION, "Projects/capela"];
+const PAGES = [...NAVIGATION, "Projects/capela", "Projects/ielb-plus"];
 const PAGE_TITLES = {
-  pt: ["Desenvolvedor Full Stack", "Projetos", "Experiência", "Contato", "Capela · Estudo de caso"],
-  en: ["Full Stack Developer", "Projects", "Experience", "Contact", "Capela · Case study"],
+  pt: ["Desenvolvedor Full Stack", "Projetos", "Experiência", "Contato", "Capela · Estudo de caso", "IELB+ · Estudo de caso"],
+  en: ["Full Stack Developer", "Projects", "Experience", "Contact", "Capela · Case study", "IELB+ · Case study"],
 };
 const CANONICAL_PATHS = LOCALES.flatMap(({ locale }) =>
   PAGES.map((page) => `/${locale}/${page}`),
@@ -344,6 +344,32 @@ test("home projects action lands on the localized professional section", async (
     const projects = await getHtml(`/${locale}/Projects`);
     assert.match(projects, /<section\b[^>]*\bid="professional"/);
     assert.doesNotMatch(projects, /<dialog\b[^>]*\bopen(?:[ =>])/);
+  }
+});
+
+test("IELB+ links the catalog to the PDF previews, AWS paths and dialogue simulator", async () => {
+  for (const { locale } of LOCALES) {
+    const path = `/${locale}/Projects/ielb-plus`;
+    const catalog = await getHtml(`/${locale}/Projects`);
+    const card = catalog.match(/<article\b[^>]*data-project-id="ielb-plus"[\s\S]*?<\/article>/)?.[0];
+    assert.ok(card);
+    assert.ok(card.includes(`href="${path}"`));
+    assert.ok(card.includes('aria-haspopup="dialog"'));
+    const study = await getHtml(path);
+    const main = study.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+    assert.ok(main);
+    const chapters = ["documentos", "arquitetura", "paginacao"];
+    assert.deepEqual([...main.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id), chapters);
+    for (const id of chapters) assert.ok(main.includes(`href="#${id}"`));
+    assert.ok(main.split("</header>")[0].includes('href="#arquitetura"'));
+    assert.ok(main.includes(`href="/${locale}/Projects#professional"`));
+    const labels = locale === "pt"
+      ? ["Congregação", "Gerar PDF", "Abrir PDF", "Falha na renderização", "Falas curtas"]
+      : ["Congregation", "Generate PDF", "Open PDF", "Rendering failure", "Short responses"];
+    for (const label of [...labels, "NestJS", "AWS Lambda", "Chromium", "Amazon S3", "AWS CDK"]) {
+      assert.ok(main.includes(label), label);
+    }
+    assert.ok(main.includes('type="range"'));
   }
 });
 

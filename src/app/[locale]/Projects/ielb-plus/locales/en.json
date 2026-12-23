@@ -1,0 +1,97 @@
+{
+  "back": "Back to projects",
+  "caseStudy": "Case study",
+  "intro": "At Fleye, I helped build IELB+. Our PDF generator on AWS turns one order of service into slides and leaflets for the pastor and the congregation.",
+  "chapters": "In this study",
+  "product": "IELB+ at Fleye",
+  "top": "Back to top",
+  "documents": {
+    "nav": "PDF versions",
+    "title": "One service, four versions",
+    "lead": "The pastor needs to know when to start speaking. People watching the screen only need the cue to stand. How do you prepare both sets of instructions without maintaining duplicate orders of service?",
+    "rule": "The team selects one audience and one format per export in the admin panel. The NestJS API orders the sections and removes pastor-only notes before sending the content to AWS. The same rule applies to the screen and the printed page.",
+    "preview": {
+      "title": "Who is reading?",
+      "pastor": "Pastor",
+      "congregation": "Congregation",
+      "pastorResult": "The pastor gets both instructions and the dialogue.",
+      "congregationResult": "Both formats omit the note about the prelude and keep the instruction for everyone.",
+      "slides": "Projection",
+      "leaflet": "Leaflet",
+      "service": "Sunday service",
+      "opening": "Opening",
+      "dialogue": "Greeting",
+      "private": "Pastor only",
+      "privateText": "Wait for the prelude to end.",
+      "shared": "Everyone",
+      "sharedText": "Please stand.",
+      "greeting": "Peace be with you.",
+      "reply": "And also with you.",
+      "slide": "Slide",
+      "pages": "Browse the opening slides",
+      "note": "Illustrative example. Switch audiences to compare both formats and select a thumbnail to browse the slides."
+    }
+  },
+  "architecture": {
+    "nav": "AWS architecture",
+    "cta": "Explore the AWS architecture",
+    "title": "From the admin panel to a PDF on AWS",
+    "lead": "The API understands the rules of the service. To turn its content into pages, we need a browser with the right fonts and page dimensions. We isolated that step in a dedicated AWS Lambda function.",
+    "diagram": {
+      "title": "The document’s path",
+      "label": "Export scenario",
+      "panel": "Admin panel",
+      "choose": "Requests a format and audience",
+      "prepare": "Filters and orders the content",
+      "render": "Chromium converts HTML to PDF",
+      "store": "Stores the PDF",
+      "browser": "Browser",
+      "open": "Opens the returned link",
+      "cdn": "Serves the requested URL",
+      "origin": "Provides the original file",
+      "error": "Chromium fails to generate the PDF",
+      "skip": "No file uploaded",
+      "generate": {
+        "label": "Generate PDF",
+        "title": "The panel receives a link",
+        "body": "The function returns the URL and the S3 object key. The API checks both fields, records when the source order of service was last updated and then responds to the panel."
+      },
+      "read": {
+        "label": "Open PDF",
+        "title": "The browser reads an existing file",
+        "body": "With CloudFront configured, the browser requests the PDF from the CDN, which fetches it from S3 as needed. Otherwise the function returns an S3 URL. Opening the link never runs Chromium again."
+      },
+      "failure": {
+        "label": "Rendering failure",
+        "title": "The export stops before upload",
+        "body": "If Chromium fails to print the page, the function closes the browser and reports the error. The API records no new export and never returns a link to an incomplete document."
+      }
+    },
+    "isolationTitle": "Where should Chromium run?",
+    "isolation": "With AWS CDK, we allocated 2,048 MB of memory to the Lambda function, packaged the fonts with it and put Chromium in a separate layer. Puppeteer controls the browser there, outside the API process.",
+    "waitTitle": "How long does the panel wait?",
+    "wait": "The call is synchronous. The panel can open the PDF as soon as the API responds, but it has to wait for rendering and the S3 upload. Lambda has a 30-second execution limit to complete these steps."
+  },
+  "pagination": {
+    "nav": "Pagination",
+    "title": "When the dialogue won’t fit",
+    "lead": "Text flows across two columns on the A5 leaflet. On screen, each slide is 1,920 × 1,080 pixels. If a response extends beyond the usable space, the audience may miss the last line.",
+    "lab": {
+      "title": "Try a slide break",
+      "label": "Short responses",
+      "less": "Remove a response",
+      "more": "Add a response",
+      "font": "Font size",
+      "slide": "Slide",
+      "lines": "Responses",
+      "empty": "Everything fits on the first slide",
+      "fit": "The responses fit at the maximum size of 72 px.",
+      "shrink": "The font shrinks in 2 px steps to keep the responses together.",
+      "split": "At the 56 px minimum, the rest of the dialogue moves to a second slide.",
+      "note": "This simulates the initial estimate for single-line responses. Each bar represents a response. The browser also measures the final layout before printing."
+    },
+    "measureTitle": "Checking the estimate against the page",
+    "measure": "The generator estimates line breaks and tests font sizes in a 1,664 × 732 pixel area. Even so, two sentences with the same number of letters can take up different amounts of space.",
+    "check": "Before printing the PDF, Chromium measures the rendered content. When it exceeds the slide height, the generator moves the last block to the start of the next slide to preserve reading order. If a single response is too long, the generator splits it into smaller parts."
+  }
+}

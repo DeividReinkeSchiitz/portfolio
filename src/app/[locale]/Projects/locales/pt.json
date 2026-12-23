@@ -387,15 +387,15 @@
       "context": "A plataforma reúne músicas, livros, audiobooks e materiais da IELB e da Editora Concórdia. Seu ecossistema também inclui um painel web de administração autenticado.",
       "fullDescription": "",
       "highlights": [
-        "Contribuí amplamente para o desenvolvimento do aplicativo e de suas funcionalidades."
+        "Na equipe do IELB+, desenvolvemos a exportação de liturgias em PDF com orientações específicas para o pastor e conteúdo compartilhado com a congregação."
       ],
       "features": [],
       "challenges": [],
       "learnings": [],
       "stackDescriptions": [],
       "name": "IELB+",
-      "tagline": "Contribuições em funcionalidades para a comunidade luterana",
-      "description": "Pela Fleye, contribuí amplamente para o desenvolvimento do IELB+, aplicativo oficial da Igreja Evangélica Luterana do Brasil."
+      "tagline": "Geração de documentos na AWS para o IELB+",
+      "description": "Na Fleye, trabalhei no IELB+, aplicativo oficial da Igreja Evangélica Luterana do Brasil. Uma mesma liturgia pode virar slides para projeção ou um folheto para impressão."
     },
     "int6": {
       "imageDescriptions": {

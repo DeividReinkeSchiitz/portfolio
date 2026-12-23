@@ -1,0 +1,112 @@
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getPageMetadata } from "@/services/i18n/metadata/utils";
+import type { LocaleRouteProps } from "@/services/i18n/types";
+import { getLocalizedPath, isLocale } from "@/services/i18n/utils";
+import { getLocalizedProjects } from "../utils";
+import Architecture from "./Components/Architecture";
+import Cover from "./Components/Cover";
+import Documents from "./Components/Documents";
+import Pagination from "./Components/Pagination";
+import english from "./locales/en.json";
+import portuguese from "./locales/pt.json";
+import styles from "./styles.module.css";
+
+export const generateMetadata = async ({ params }: LocaleRouteProps) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  return getPageMetadata(locale, "Projects/ielb-plus");
+};
+
+const IelbPlus = async ({ params }: LocaleRouteProps) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const project = getLocalizedProjects(locale).find(({ id }) => id === "ielb-plus");
+  if (!project) notFound();
+
+  const copy = locale === "pt" ? portuguese : english;
+  const { documents, architecture, pagination } = copy;
+  const back = getLocalizedPath("Projects#professional", locale);
+  const story = project.links.find(({ kind }) => kind === "product");
+  const chapters = [
+    { id: "documentos", label: documents.nav },
+    { id: "arquitetura", label: architecture.nav },
+    { id: "paginacao", label: pagination.nav },
+  ];
+
+  return (
+    <main className={styles.case} id="ielb-plus">
+      <div className={styles.breadcrumb}>
+        <Link href={back}><ArrowLeft size={18} aria-hidden />{copy.back}</Link>
+        <span>{copy.caseStudy}</span>
+      </div>
+      <article>
+        <header className={styles.hero}>
+          <div className={styles.intro}>
+            <div className={styles.brand}>
+              {project.icon && <Image src={project.icon} width={40} height={40} unoptimized alt="" />}
+              Igreja Evangélica Luterana do Brasil
+            </div>
+            <h1>{project.name}</h1>
+            <p>{copy.intro}</p>
+            <strong>{project.role}</strong>
+            <a href="#arquitetura">{architecture.cta}<ArrowDown size={18} aria-hidden /></a>
+          </div>
+          <Cover service={documents.preview.service} opening={documents.preview.opening} />
+        </header>
+        <nav aria-label={copy.chapters} className={styles.toc}>
+          {chapters.map(({ id, label }, index) => (
+            <a href={`#${id}`} key={id}>
+              <span>0{index + 1}</span>{label}<ArrowDown size={18} aria-hidden />
+            </a>
+          ))}
+        </nav>
+
+        <section className={styles.chapter} id="documentos">
+          <h2><span>01</span>{documents.title}</h2>
+          <p>{documents.lead}</p>
+          <Documents copy={documents.preview} />
+          <p>{documents.rule}</p>
+        </section>
+
+        <section className={styles.chapter} id="arquitetura">
+          <h2><span>02</span>{architecture.title}</h2>
+          <p>{architecture.lead}</p>
+          <Architecture copy={architecture.diagram} />
+          <div className={styles.notes}>
+            <div>
+              <h3>{architecture.isolationTitle}</h3>
+              <p>{architecture.isolation}</p>
+            </div>
+            <div>
+              <h3>{architecture.waitTitle}</h3>
+              <p>{architecture.wait}</p>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.chapter} id="paginacao">
+          <h2><span>03</span>{pagination.title}</h2>
+          <p>{pagination.lead}</p>
+          <Pagination copy={pagination.lab} />
+          <h3>{pagination.measureTitle}</h3>
+          <p>{pagination.measure}</p>
+          <p>{pagination.check}</p>
+        </section>
+      </article>
+      <footer className={styles.end}>
+        <Link href={back}><ArrowLeft size={18} aria-hidden />{copy.back}</Link>
+        {story && (
+          <a href={story.url} target="_blank" rel="noopener noreferrer">
+            {copy.product}<ArrowUpRight size={18} aria-hidden />
+          </a>
+        )}
+        <a href="#ielb-plus">{copy.top}<ArrowUp size={18} aria-hidden /></a>
+      </footer>
+    </main>
+  );
+};
+
+export default IelbPlus;
