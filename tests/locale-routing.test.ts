@@ -347,7 +347,7 @@ test("home projects action lands on the localized professional section", async (
   }
 });
 
-test("Capela opens from the catalog with three ordered chapters in each language", async () => {
+test("Capela opens from the catalog with ordered chapters and direct access to the AWS design", async () => {
   for (const { locale } of LOCALES) {
     const path = `/${locale}/Projects/capela`;
     const catalog = await getHtml(`/${locale}/Projects`);
@@ -359,10 +359,20 @@ test("Capela opens from the catalog with three ordered chapters in each language
     const main = study.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
     assert.ok(main);
     assert.ok(main.includes(locale === "pt" ? "Performance e estabilidade mobile" : "Mobile performance and stability"));
-    assert.deepEqual([...main.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id),
-      ["performance", "paginas", "plano"]);
-    for (const id of ["performance", "paginas", "plano"]) assert.ok(main.includes(`href="#${id}"`));
-    assert.equal((main.match(/<figure\b/g) ?? []).length, 4);
+    const chapters = ["performance", "arquitetura", "plano", "paginas"];
+    assert.deepEqual([...main.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id), chapters);
+    for (const id of chapters) assert.ok(main.includes(`href="#${id}"`));
+    assert.ok(main.split("</header>")[0].includes('href="#arquitetura"'));
+    const architecture = main.match(/<section\b[^>]*id="arquitetura"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(architecture);
+    for (const service of ["API Gateway", "AWS Lambda", "MongoDB Atlas", "Amazon SNS", "Amazon SQS", "EventBridge Scheduler", "AWS CDK"]) {
+      assert.ok(architecture.includes(service), service);
+    }
+    const scenarios = locale === "pt"
+      ? ["Envio normal", "Prática concluída", "Falha persistente"]
+      : ["Normal delivery", "Already completed", "Persistent failure"];
+    for (const label of scenarios) assert.ok(architecture.includes(label), label);
+    assert.equal((main.match(/<figure\b/g) ?? []).length, 5);
     assert.ok(main.includes(`href="/${locale}/Projects#professional"`));
     for (const image of ["prayers", "novenas", "liturgy", "life-plan"]) {
       assert.ok(main.includes(`/projects/capela-${image}.webp`), image);

@@ -1,11 +1,11 @@
 {
   "back": "Back to projects",
   "caseStudy": "Case study",
-  "intro": "I reduced iOS hangs by 64% in Capela, a prayer app used by more than 350,000 people. I also built configurable pages and recurring reminders.",
+  "intro": "In Capela, a prayer app used by more than 350,000 people, I reduced iOS hangs by 64% and implemented reminder rescheduling on AWS.",
   "chapters": "In this case study",
   "role": "I worked on Capela from the first product discussions at Fleye. During refinement, I helped the team decide which parts of our existing codebase we could reuse and what we needed to adapt for Minha Biblioteca Católica.",
   "performance": {
-    "nav": "Performance and stability",
+    "nav": "Mobile performance",
     "title": "Mobile performance and stability",
     "lead": "While scrolling on an iPhone, an animation could skip frames or the app could stop responding. I used Xcode’s profiling tools to tell these symptoms apart and investigate scrolling in React Native.",
     "metrics": {
@@ -47,6 +47,58 @@
     },
     "release": "See the scrolling improvements in version 1.14.0"
   },
+  "architecture": {
+    "nav": "AWS architecture",
+    "cta": "Explore the AWS architecture",
+    "title": "Serverless architecture on AWS",
+    "intro": "I helped design Capela’s Life Plan backend and implemented reminder rescheduling. People needed to edit a whole series without waiting for every schedule to be updated.",
+    "map": {
+      "title": "How a reminder travels through Capela",
+      "label": "Simulate a Life Plan scenario",
+      "send": {
+        "label": "Normal delivery",
+        "title": "Morning prayer scheduled for 8 a.m.",
+        "text": "The series moved from 7 to 8 a.m. At the scheduled time, the backend checks the day and forwards the reminder to the push service."
+      },
+      "done": {
+        "label": "Already completed",
+        "title": "No reminder today",
+        "text": "The user has already completed today’s prayer. The function finds the exception and stops delivery. Tomorrow’s schedule remains in place."
+      },
+      "failure": {
+        "label": "Persistent failure",
+        "title": "The edit was saved, but rescheduling failed",
+        "text": "If the function keeps failing, SQS moves the event to a dead-letter queue (DLQ) after three receives. The team can investigate the failure there."
+      },
+      "app": "Mobile app",
+      "change": "Edits the series",
+      "endpoint": "Receives request",
+      "api": "NestJS API",
+      "storage": "Series and exceptions",
+      "published": "The API publishes the edit",
+      "event": "Activity event",
+      "activityQueue": "Activity queue",
+      "read": "Reads latest state",
+      "error": "Processing failed",
+      "scheduler": "EventBridge Scheduler",
+      "time": "Schedules 8 a.m.",
+      "retry": "After 3 receives",
+      "trigger": "At 8 a.m., Scheduler triggers validation",
+      "check": "Checks exceptions",
+      "stop": "Already completed",
+      "route": "Routes by channel",
+      "pushQueue": "Push queue",
+      "push": "Sends to Expo",
+      "sync": "Direct call",
+      "async": "Event or queue",
+      "off": "Step skipped",
+      "caption": "A simplified recurring reminder. This example shows Scheduler invoking Lambda directly. The backend also supports an SQS queue at this step."
+    },
+    "handoffTitle": "What does “saved” mean?",
+    "handoff": "The API writes the edit to MongoDB and publishes an event to SNS. SQS lets rescheduling happen in the background. While the event is waiting in the queue, the user can edit the activity again. That’s why Lambda reads its latest state before updating the schedule.",
+    "capacityTitle": "How do we handle peaks in demand?",
+    "capacity": "We used AWS CDK to configure batches of up to 10 messages and a ceiling of 50 concurrent Lambda invocations for the push queue. Messages can wait longer during a spike, but the number of functions looking up devices stays bounded."
+  },
   "pages": {
     "nav": "Configurable pages",
     "title": "Pages the editorial team can change",
@@ -84,7 +136,7 @@
     "title": "Today’s reminder and tomorrow’s routine",
     "lead": "Someone moves their morning prayer from 7 to 8 a.m. and then marks it as done for today. Tomorrow they want a reminder at 8. Today that same notification would be a mistake.",
     "seriesTitle": "Editing “this and following”",
-    "series": "I helped define the recurrence rules with the team. I implemented recurring series edits and reminder rescheduling while preserving completed activities.",
+    "series": "I helped define the recurrence rules. When implementing series edits, I split the history from upcoming activities to preserve everything the user had already completed.",
     "rule": "We store the rule and its exceptions, then calculate occurrences for the requested period. When splitting a series, the system carries completed activities over to the new segment with their original completion timestamps.",
     "past": "Yesterday",
     "today": "Today",

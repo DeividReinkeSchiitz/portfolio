@@ -47,7 +47,7 @@
     },
     "Projects/capela": {
       "title": "Capela · Case study",
-      "description": "How I investigated iOS hangs, built configurable pages and preserved activity history when rescheduling reminders in Capela."
+      "description": "Capela’s serverless architecture with NestJS, AWS Lambda, SNS, SQS and EventBridge Scheduler. Reminder rescheduling, configurable pages and iOS performance."
     },
     "Timeline": {
       "title": "Experience",

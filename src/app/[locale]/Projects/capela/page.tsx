@@ -10,6 +10,7 @@ import type { LocaleRouteProps } from "@/services/i18n/types";
 import { getLocalizedPath, isLocale } from "@/services/i18n/utils";
 import ProjectImage from "../Components/ProjectImage";
 import { getLocalizedProjects } from "../utils";
+import Architecture from "./Components/Architecture";
 import { Dismissal, Liturgy, Notifications, PagePreview } from "./Components/Diagrams";
 import Halo from "./Components/Halo";
 import { FLEYE_NOTIFICATIONS, FLEYE_STORY, MOBILE_RESULTS } from "./constants";
@@ -31,7 +32,7 @@ const Capela = async ({ params }: LocaleRouteProps) => {
   if (!project) notFound();
 
   const copy = locale === "pt" ? portuguese : english;
-  const { performance, pages, plan } = copy;
+  const { performance, architecture, pages, plan } = copy;
   const descriptions = project.imageDescriptions ?? {};
   const back = getLocalizedPath("Projects#professional", locale);
   const product = project.links.find(({ kind }) => kind === "product");
@@ -39,8 +40,9 @@ const Capela = async ({ params }: LocaleRouteProps) => {
   const lifePlan = "/projects/capela-life-plan.webp";
   const chapters = [
     { id: "performance", label: performance.nav },
-    { id: "paginas", label: pages.nav },
+    { id: "arquitetura", label: architecture.nav },
     { id: "plano", label: plan.nav },
+    { id: "paginas", label: pages.nav },
   ];
 
   return (
@@ -59,6 +61,9 @@ const Capela = async ({ params }: LocaleRouteProps) => {
             <h1>{project.name}</h1>
             <p>{copy.intro}</p>
             <strong>{project.role}</strong>
+            <a href="#arquitetura" className={styles.architectureLink}>
+              {architecture.cta}<ArrowDown size={18} aria-hidden />
+            </a>
           </div>
           <div className={styles.phones}>
             <Halo />
@@ -107,29 +112,27 @@ const Capela = async ({ params }: LocaleRouteProps) => {
           {appStore && <a className={styles.source} href={appStore.url}>{performance.release}<ArrowUpRight aria-hidden /></a>}
         </section>
 
-        <section id="paginas" className={styles.chapter}>
-          <h2><span>02</span>{pages.title}</h2>
-          <p className={styles.lead}>{pages.lead}</p>
-          <p className={styles.context}>{copy.role}</p>
-          <div className={styles.prose}>
-            <h3>{pages.gridTitle}</h3>
-            <p>{pages.grid}</p>
+        <section id="arquitetura" className={styles.chapter}>
+          <h2><span>02</span>{architecture.title}</h2>
+          <div className={styles.architectureIntro}>
+            <p className={styles.lead}>{architecture.intro}</p>
+            <aside className={styles.volume}>
+              <strong>{plan.over} <span>{plan.volume}</span></strong>
+              <p>{plan.scale}</p>
+              <a href={FLEYE_NOTIFICATIONS}>{plan.source}<ArrowUpRight size={16} aria-hidden /></a>
+            </aside>
           </div>
-          <PagePreview copy={pages.preview} />
-          <h3 className={styles.publish}>{pages.publish}</h3>
-          <ol className={styles.steps}>
-            {pages.steps.map(({ title, detail }, index) => {
-              const Icon = [FilePenLine, Archive, CalendarClock][index];
-              return (
-                <li key={title}>
-                  <Icon size={30} aria-hidden />
-                  <h4>{title}</h4>
-                  <p>{detail}</p>
-                </li>
-              );
-            })}
-          </ol>
-          <a className={styles.source} href={FLEYE_STORY}>{pages.source}<ArrowUpRight aria-hidden /></a>
+          <Architecture copy={architecture.map} />
+          <div className={styles.decisions}>
+            <div className={styles.prose}>
+              <h3>{architecture.handoffTitle}</h3>
+              <p>{architecture.handoff}</p>
+            </div>
+            <div className={styles.prose}>
+              <h3>{architecture.capacityTitle}</h3>
+              <p>{architecture.capacity}</p>
+            </div>
+          </div>
         </section>
 
         <section id="plano" className={styles.chapter}>
@@ -157,13 +160,31 @@ const Capela = async ({ params }: LocaleRouteProps) => {
           </div>
           <Notifications copy={plan.queue} />
           <p className={styles.resolution}>{plan.resolution}</p>
-          <aside className={styles.scale}>
-            <strong>{plan.over} <span>{plan.volume}</span></strong>
-            <div>
-              <p>{plan.scale}</p>
-              <a href={FLEYE_NOTIFICATIONS}>{plan.source}<ArrowUpRight size={18} aria-hidden /></a>
-            </div>
-          </aside>
+        </section>
+
+        <section id="paginas" className={styles.chapter}>
+          <h2><span>04</span>{pages.title}</h2>
+          <p className={styles.lead}>{pages.lead}</p>
+          <p className={styles.context}>{copy.role}</p>
+          <div className={styles.prose}>
+            <h3>{pages.gridTitle}</h3>
+            <p>{pages.grid}</p>
+          </div>
+          <PagePreview copy={pages.preview} />
+          <h3 className={styles.publish}>{pages.publish}</h3>
+          <ol className={styles.steps}>
+            {pages.steps.map(({ title, detail }, index) => {
+              const Icon = [FilePenLine, Archive, CalendarClock][index];
+              return (
+                <li key={title}>
+                  <Icon size={30} aria-hidden />
+                  <h4>{title}</h4>
+                  <p>{detail}</p>
+                </li>
+              );
+            })}
+          </ol>
+          <a className={styles.source} href={FLEYE_STORY}>{pages.source}<ArrowUpRight aria-hidden /></a>
         </section>
       </article>
 

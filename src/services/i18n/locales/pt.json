@@ -47,7 +47,7 @@
     },
     "Projects/capela": {
       "title": "Capela · Estudo de caso",
-      "description": "Como investiguei travamentos no iOS, desenvolvi páginas configuráveis e preservei o histórico de práticas ao reagendar lembretes no Capela."
+      "description": "Arquitetura serverless do Capela com NestJS, AWS Lambda, SNS, SQS e EventBridge Scheduler. Reagendamento de lembretes, páginas configuráveis e performance no iOS."
     },
     "Timeline": {
       "title": "Experiência",

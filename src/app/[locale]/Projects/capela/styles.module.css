@@ -59,7 +59,7 @@
 }
 
 .intro {
-  padding: clamp(40px, 5vw, 64px) 0 clamp(40px, 5vw, 64px) clamp(36px, 5vw, 68px);
+  padding: clamp(36px, 4vw, 48px) 12px clamp(36px, 4vw, 48px) clamp(36px, 5vw, 68px);
   z-index: 1;
 }
 
@@ -80,8 +80,20 @@
 }
 
 .intro p { font-size: clamp(1.1rem, 1.65vw, 1.3rem); line-height: 1.55; font-weight: 500; text-wrap: pretty; }
-.intro strong { margin-top: 28px; color: var(--gold); }
+.intro strong { margin-top: 20px; color: var(--gold); }
 .intro strong::before { content: ""; width: 32px; height: 1px; background: currentColor; }
+.architectureLink {
+  margin-top: 24px;
+  background: var(--gold);
+  color: #152e31;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: .9625rem;
+  font-weight: 750;
+  --focus-color: var(--ivory);
+}
+
+.architectureLink:hover { background: #ffdaac; }
 .phones { position: relative; align-self: stretch; min-height: clamp(404px, 40vw, 492px); }
 .phones > svg, .planImage > svg {
   position: absolute;
@@ -111,14 +123,14 @@
 
 .toc {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1.12fr 1fr .88fr 1.12fr;
   margin-top: 24px;
   padding: 0 0 16px;
   border-bottom: 1px solid var(--rule);
 }
 
 .toc a {
-  padding: 0 clamp(12px, 2vw, 32px);
+  padding: 0 12px;
   justify-content: center;
   gap: 12px;
   font-size: 1rem;
@@ -214,7 +226,7 @@
 }
 
 .split .prose, .series .prose { margin: 0; }
-.source, .scale a { margin-top: 24px; font-weight: 700; color: var(--theme-page-accent); text-decoration: underline; }
+.source { margin-top: 24px; font-weight: 700; color: var(--theme-page-accent); text-decoration: underline; }
 .source svg { width: 18px; }
 .context {
   max-width: 780px;
@@ -256,22 +268,17 @@
 
 .days li { display: grid; gap: 8px; align-content: start; justify-items: center; }
 .days svg { color: var(--theme-page-accent); }
-.scale {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(24px, 5vw, 72px);
-  border-radius: 20px;
-  background: var(--forest);
-  color: var(--ivory);
-  padding: 36px 40px;
-  margin: 44px 0;
-}
-
-.scale strong { font-size: 1.125rem; font-weight: 600; }
-.scale strong span { display: block; font: 400 clamp(2.5rem, 5vw, 3.75rem)/1.1 var(--display); color: var(--gold); }
-.scale p { font-size: 1.25rem; line-height: 1.4; font-weight: 550; max-width: 380px; }
-.scale a { margin-top: 8px; color: var(--gold); --focus-color: var(--ivory); }
+.architectureIntro, .decisions { display: grid; align-items: center; gap: clamp(24px, 4vw, 56px); }
+.architectureIntro { grid-template-columns: 2fr 1fr; margin-top: 28px; }
+.architectureIntro .lead, .decisions .prose { margin: 0; }
+.volume { border-left: 1px solid var(--rule); padding-left: 32px; }
+.volume strong { font-weight: 700; font-size: 1.0625rem; }
+.volume strong span { color: var(--theme-page-accent); font: 400 2rem/1.2 var(--display); white-space: nowrap; }
+.volume p { margin-top: 4px; color: var(--theme-muted); line-height: 1.45; font-weight: 500; }
+.volume a { color: var(--theme-page-accent); font-size: .9rem; font-weight: 700; text-decoration: underline; }
+.decisions { grid-template-columns: 1fr 1fr; align-items: start; margin-top: 40px; }
+.decisions h3 { font-size: clamp(1.375rem, 2vw, 1.6rem); }
+.decisions p { font-size: 1.0625rem; }
 .end { margin: 0 var(--inset); padding-top: 16px; border-top: 1px solid var(--rule); }
 
 @media (max-width: 940px) {
@@ -284,8 +291,10 @@
   .split { grid-template-columns: 1fr; }
   .steps { gap: 20px; }
   .series { gap: 24px; }
-  .scale { padding: 32px 24px; }
-  .scale strong { flex: none; }
+  .architectureIntro { grid-template-columns: 3fr 2fr; }
+  .volume { padding-left: 20px; }
+  .toc a { gap: 8px; }
+
 }
 
 @media (max-width: 740px) {
@@ -330,8 +339,11 @@
   .planImage > div { inset: 16px 0 -100px; }
   .planImage > svg { width: min(135%, 500px); }
   .days { font-size: .8125rem; }
-  .scale { margin: 32px 0; padding: 24px; display: block; }
-  .scale p { font-size: 1.1rem; margin-top: 8px; }
+  .architectureLink { padding: 10px 16px; margin-top: 20px; font-size: .875rem; }
+  .architectureIntro, .decisions { grid-template-columns: 1fr; gap: 24px; }
+  .architectureIntro { margin-top: 20px; }
+  .decisions { margin-top: 32px; }
+  .volume { padding: 12px 0 0; border: 0; border-top: 1px solid var(--rule); }
   .end { font-size: .875rem; }
 }
 

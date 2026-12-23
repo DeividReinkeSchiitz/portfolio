@@ -371,7 +371,7 @@
       "learnings": [],
       "stackDescriptions": [],
       "name": "Capela",
-      "tagline": "How I reduced iOS hangs by 64% and worked on daily reminders for a prayer app.",
+      "tagline": "How I implemented reminder rescheduling on AWS and reduced iOS hangs by 64%.",
       "description": "Through Fleye, contributed to the development and release of Capela, serving 350K+ users, with work on features, responsiveness and stability on iOS."
     },
     "ielb-plus": {
