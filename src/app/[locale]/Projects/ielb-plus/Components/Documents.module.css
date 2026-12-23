@@ -1,6 +1,3 @@
-.preview {
-  background: radial-gradient(ellipse at 80% 8%, #41409d, transparent 65%), var(--night);
-}
 .comparison {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -69,11 +66,15 @@
 .thumbnails button:hover { background: #383581; }
 .thumbnails button[aria-pressed="true"] { border-color: var(--sun); background: #403c90; }
 .thumbnails span {
+  display: grid;
+  align-items: center;
   width: min(8cqw, 32px);
   aspect-ratio: 16/10;
   border-radius: 2px;
-  background: linear-gradient(#eeedfa 25%, #fff 25% 45%, var(--highlight) 45% 80%, #fff 80%);
+  border-top: 4px solid #eeedfa;
+  background: white;
 }
+.thumbnails span::after { content: ""; height: 50%; background: var(--highlight); }
 
 .leaflet {
   position: relative;
@@ -83,8 +84,8 @@
 .leaflet::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 42%, #3e3a7718 50%, #3e3a7709 50.6%, transparent 62%);
+  inset: 0 auto 0 50%;
+  border-left: 1px solid #dbdbea;
   pointer-events: none;
 }
 .masthead {

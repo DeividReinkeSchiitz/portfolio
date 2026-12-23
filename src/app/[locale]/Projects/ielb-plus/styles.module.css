@@ -2,7 +2,7 @@
   --rule: color-mix(in srgb, var(--theme-ink) 30%, transparent);
   --display: var(--font-righteous), sans-serif;
   --inset: clamp(8px, 4vw, 56px);
-  --night: #1c1a55;
+  --night: #1e2452;
   --paper: #fffbf1;
   --sun: #ffce82;
   position: relative;
@@ -38,7 +38,7 @@
   display: grid;
   grid-template-columns: 48% 52%;
   align-items: center;
-  background: radial-gradient(ellipse at 83% 20%, #5352d0, transparent 65%), linear-gradient(125deg, #202061, #302f9d);
+  background: var(--night);
   color: var(--paper);
   border: 1px solid var(--theme-border);
   border-radius: 24px;

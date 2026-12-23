@@ -27,7 +27,7 @@ const Documents = ({ copy }: { copy: Preview }) => {
   const current = slides[index];
 
   return (
-    <figure className={`${common.figure} ${styles.preview}`}>
+    <figure className={common.figure}>
       <figcaption className={common.caption}>
         <h3>{copy.title}</h3>
         <div className={common.options} role="group" aria-label={copy.title}>

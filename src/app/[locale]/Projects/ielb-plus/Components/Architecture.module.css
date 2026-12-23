@@ -13,7 +13,6 @@
   list-style: none;
   margin: 12px 0;
   padding: 20px 0 28px;
-  background: radial-gradient(#d5d5f2 .85px, transparent 1px) center / 16px 16px;
 }
 .path li {
   position: relative;

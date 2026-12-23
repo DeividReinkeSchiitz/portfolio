@@ -1,18 +1,6 @@
 const Cover = ({ service, opening }: { service: string; opening: string }) => (
   <svg viewBox="0 0 580 504" fill="none" aria-hidden="true">
     <defs>
-      <linearGradient id="sky" x2=".35" y2="1">
-        <stop stopColor="#6961d9" />
-        <stop offset=".65" stopColor="#f6a687" />
-        <stop offset="1" stopColor="#ffe29f" />
-      </linearGradient>
-      <linearGradient id="fold">
-        <stop stopColor="#fff9ec" />
-        <stop offset=".45" stopColor="#fffdfa" />
-        <stop offset=".5" stopColor="#d9cfc6" />
-        <stop offset=".505" stopColor="#f2e8d9" />
-        <stop offset=".66" stopColor="#fff9ec" />
-      </linearGradient>
       <path id="spark" d="M0-17Q2-2 14 0Q2 2 0 17Q-2 2-14 0Q-2-2 0-17" fill="#ffdc8e" />
       <clipPath id="projection"><rect width="432" height="243" rx="9" /></clipPath>
     </defs>
@@ -28,7 +16,7 @@ const Cover = ({ service, opening }: { service: string; opening: string }) => (
       <rect x="-12" y="-12" width="456" height="267" rx="19" fill="#e3e3ff" />
       <rect x="-12" y="-12" width="456" height="261" rx="19" fill="#fffaf1" />
       <g clipPath="url(#projection)">
-        <rect width="432" height="243" fill="url(#sky)" />
+        <rect width="432" height="243" fill="#f6a687" />
         <circle cx="292" cy="119" r="61" fill="#ffe291" />
         <g stroke="#ffe8bd" opacity=".6">
           <circle cx="292" cy="119" r="72" />
@@ -54,7 +42,8 @@ const Cover = ({ service, opening }: { service: string; opening: string }) => (
     <g transform="translate(214 250) rotate(10 140 100)">
       <rect x="9" y="14" width="292" height="205" rx="5" fill="#11104d" opacity=".46" />
       <rect x="4" y="6" width="292" height="205" rx="4" fill="#c9c4ec" />
-      <rect width="292" height="205" rx="4" fill="url(#fold)" />
+      <rect width="292" height="205" rx="4" fill="#fff9ec" />
+      <path d="M146 0v205" stroke="#d9cfc6" strokeWidth="2" />
       <path d="M17 55H275M17 187H275" stroke="#c6bac8" />
       <path stroke="#343299" strokeWidth="4" d="M27 17v26M17 25h20" />
       <text x="48" y="36" fill="#201e62" fontSize="15" fontWeight="700">{service}</text>

@@ -42,7 +42,7 @@ const Pagination = ({ copy }: { copy: Lab }) => {
   const { first, rest, font, state } = estimateDialogue(responses);
 
   return (
-    <figure className={`${common.figure} ${styles.lab}`}>
+    <figure className={common.figure}>
       <figcaption className={common.caption}>
         <h3>{copy.title}</h3>
         <div className={styles.font}>{copy.font} <b>{font} px</b></div>
