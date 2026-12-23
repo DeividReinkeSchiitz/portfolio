@@ -1,0 +1,260 @@
+{
+  "back": "Back to projects",
+  "caseStudy": "Case study",
+  "intro": "At Fleye, I built batch imports and reading plan enrollment for IELB+. The platform also generates PDF slides and leaflets for church services on AWS.",
+  "chapters": "In this study",
+  "product": "IELB+ at Fleye",
+  "top": "Back to top",
+  "documents": {
+    "nav": "PDF versions",
+    "title": "One service, four versions",
+    "lead": "The pastor needs to know when to start speaking. People watching the screen only need the cue to stand. How do you prepare both sets of instructions without maintaining duplicate orders of service?",
+    "rule": "The team selects one audience and one format per export in the admin panel. The NestJS API orders the sections and removes pastor-only notes before sending the content to AWS. The same rule applies to the screen and the printed page.",
+    "preview": {
+      "title": "Who is reading?",
+      "pastor": "Pastor",
+      "congregation": "Congregation",
+      "pastorResult": "The pastor gets both instructions and the dialogue.",
+      "congregationResult": "Both formats omit the note about the prelude and keep the instruction for everyone.",
+      "slides": "Projection",
+      "leaflet": "Leaflet",
+      "service": "Sunday service",
+      "opening": "Opening",
+      "dialogue": "Greeting",
+      "private": "Pastor only",
+      "privateText": "Wait for the prelude to end.",
+      "shared": "Everyone",
+      "sharedText": "Please stand.",
+      "greeting": "Peace be with you.",
+      "reply": "And also with you.",
+      "slide": "Slide",
+      "pages": "Browse the opening slides",
+      "note": "Illustrative example. Switch audiences to compare both formats and select a thumbnail to browse the slides."
+    }
+  },
+  "architecture": {
+    "nav": "AWS architecture",
+    "cta": "Explore the AWS architecture",
+    "title": "From the admin panel to a PDF on AWS",
+    "lead": "The API understands the rules of the service. To turn its content into pages, we need a browser with the right fonts and page dimensions. We isolated that step in a dedicated AWS Lambda function.",
+    "diagram": {
+      "title": "The document’s path",
+      "label": "Export scenario",
+      "panel": "Admin panel",
+      "choose": "Requests a format and audience",
+      "prepare": "Filters and orders the content",
+      "render": "Chromium converts HTML to PDF",
+      "store": "Stores the PDF",
+      "browser": "Browser",
+      "open": "Opens the returned link",
+      "cdn": "Serves the requested URL",
+      "origin": "Provides the original file",
+      "error": "Chromium fails to generate the PDF",
+      "skip": "No file uploaded",
+      "generate": {
+        "label": "Generate PDF",
+        "title": "The panel receives a link",
+        "body": "The function returns the URL and the S3 object key. The API checks both fields, records when the source order of service was last updated and then responds to the panel."
+      },
+      "read": {
+        "label": "Open PDF",
+        "title": "The browser reads an existing file",
+        "body": "With CloudFront configured, the browser requests the PDF from the CDN, which fetches it from S3 as needed. Otherwise the function returns an S3 URL. Opening the link never runs Chromium again."
+      },
+      "failure": {
+        "label": "Rendering failure",
+        "title": "The export stops before upload",
+        "body": "If Chromium fails to print the page, the function closes the browser and reports the error. The API records no new export and never returns a link to an incomplete document."
+      }
+    },
+    "isolationTitle": "Where should Chromium run?",
+    "isolation": "With AWS CDK, we allocated 2,048 MB of memory to the Lambda function, packaged the fonts with it and put Chromium in a separate layer. Puppeteer controls the browser there, outside the API process.",
+    "waitTitle": "How long does the panel wait?",
+    "wait": "The call is synchronous. The panel can open the PDF as soon as the API responds, but it has to wait for rendering and the S3 upload. Lambda has a 30-second execution limit to complete these steps."
+  },
+  "pagination": {
+    "nav": "Pagination",
+    "title": "When the dialogue won’t fit",
+    "lead": "Text flows across two columns on the A5 leaflet. On screen, each slide is 1,920 × 1,080 pixels. If a response extends beyond the usable space, the audience may miss the last line.",
+    "lab": {
+      "title": "Try a slide break",
+      "label": "Short responses",
+      "less": "Remove a response",
+      "more": "Add a response",
+      "font": "Font size",
+      "slide": "Slide",
+      "lines": "Responses",
+      "empty": "Everything fits on the first slide",
+      "fit": "The responses fit at the maximum size of 72 px.",
+      "shrink": "The font shrinks in 2 px steps to keep the responses together.",
+      "split": "At the 56 px minimum, the rest of the dialogue moves to a second slide.",
+      "note": "This simulates the initial estimate for single-line responses. Each bar represents a response. The browser also measures the final layout before printing."
+    },
+    "measureTitle": "Checking the estimate against the page",
+    "measure": "The generator estimates line breaks and tests font sizes in a 1,664 × 732 pixel area. Even so, two sentences with the same number of letters can take up different amounts of space.",
+    "check": "Before printing the PDF, Chromium measures the rendered content. When it exceeds the slide height, the generator moves the last block to the start of the next slide to preserve reading order. If a single response is too long, the generator splits it into smaller parts."
+  },
+  "batches": {
+    "nav": "Batch imports",
+    "title": "Batch processing",
+    "lead": "The same prayer can appear in many services. To help editors reuse it, I built a NestJS command that turns CSV rows into section templates. Before creating drafts, the importer needs to find out which templates already exist.",
+    "lookups": {
+      "title": "How many MongoDB queries?",
+      "presets": "Sample name counts",
+      "name": "Name in CSV",
+      "names": "Names in CSV",
+      "query": "Query",
+      "queries": "Queries",
+      "range": "Number of distinct names",
+      "last": "Last batch",
+      "unit": "names",
+      "single": "name",
+      "key": "Each dot represents a name. Each square holds up to 100.",
+      "note": "Compare 100 and 101 names. The importer test checks that 2,000 distinct names require 20 queries. The count only covers lookups for existing templates."
+    },
+    "readTitle": "How I bounded the queries",
+    "read": "I collected distinct categories and limited concurrent category lookups to five. For templates, I used the MongoDB $in operator with up to 100 names per query. The command reads one batch at a time and requests only the fields needed for comparison.",
+    "writeTitle": "Why write one at a time?",
+    "write": "If a write fails, I need to know how far the command got. I log the outcome of each row to a JSONL file before moving on. Between two creations, the command waits for a configurable interval that defaults to 100 ms.",
+    "resumeTitle": "The database saved the draft, but the reply got lost",
+    "resume": "A connection can fail after MongoDB saves a draft. Blindly repeating the write could create a duplicate. I reproduced this scenario in a test and separated the comparison step from the writes.",
+    "recovery": {
+      "title": "Resuming an import",
+      "label": "Import scenarios",
+      "command": "NestJS command",
+      "template": "Template",
+      "database": "Database",
+      "action": "Importer",
+      "opening": "Opening",
+      "greeting": "Greeting",
+      "prayer": "Prayer",
+      "statuses": {
+        "absent": "Absent",
+        "saved": "Saved",
+        "different": "Different",
+        "planned": "Planned",
+        "confirmed": "Confirmed",
+        "unknown": "Unconfirmed",
+        "pending": "Pending",
+        "skipped": "Skipped",
+        "created": "Created",
+        "conflict": "Conflict",
+        "blocked": "Blocked"
+      },
+      "preview": {
+        "label": "Dry run",
+        "request": "Look up 3 names",
+        "response": "No matches",
+        "title": "Three drafts planned",
+        "body": "With --dry-run, the command validates the file, author and categories. All three templates are new in this example. The run ends without writing any drafts."
+      },
+      "lost": {
+        "label": "Failure",
+        "request": "Save Greeting",
+        "response": "Reply lost",
+        "title": "Two saved, one confirmed",
+        "body": "The database saved the Greeting, but the reply got lost. The command records the failure and stops before the Prayer. The Opening was already confirmed."
+      },
+      "resume": {
+        "label": "Resume",
+        "request": "Check the same CSV",
+        "response": "Two matches",
+        "title": "Only the Prayer needs to be created",
+        "body": "Running the same file again finds the Opening and Greeting with matching data. The command leaves both intact and creates only the missing draft."
+      },
+      "conflict": {
+        "label": "Conflict",
+        "request": "Check edited CSV",
+        "response": "Greeting differs",
+        "title": "No new writes",
+        "body": "If the Greeting changed in the CSV after the failure, the same name now refers to different content. The check stops the whole import before creating the Prayer or overwriting a template."
+      }
+    },
+    "result": "An operator restarts the import manually. The log helps diagnose the failure, while a fresh database comparison determines what to do. I check the author, content and other imported fields. Reordering categories still counts as a match. Changing a category creates a conflict."
+  },
+  "plans": {
+    "title": "Reading plans",
+    "lead": "What happens if the app asks to start the same plan four times? I wrote an end-to-end test that sends four concurrent requests for a single reader. All four succeed, yet the database stores just one enrollment.",
+    "participation": {
+      "title": "One reader, one plan",
+      "label": "Enrollment scenario",
+      "record": "1 enrollment",
+      "active": "Active",
+      "inactive": "Inactive",
+      "count": "Plan counter",
+      "recount": "Recount active readers",
+      "repeat": "Simulate failure again",
+      "join": {
+        "label": "Start",
+        "requests": "4 requests",
+        "action": "Start the plan",
+        "title": "Four HTTP 201 responses, one increment",
+        "body": "The requests compete for the same reader and plan pair. One insert succeeds. On a duplicate key, the API fetches the enrollment that already exists and returns it without incrementing the counter again."
+      },
+      "retry": {
+        "label": "Retry",
+        "requests": "1 retry",
+        "action": "Start again",
+        "title": "The reader is already enrolled",
+        "body": "If the app repeats the request, the API returns the active enrollment. The participant count and activation date stay the same."
+      },
+      "leave": {
+        "label": "Leave",
+        "requests": "2 requests",
+        "action": "Leave the plan",
+        "title": "Only the first request subtracts a reader",
+        "body": "Only an active enrollment can be deactivated. The second request finds an inactive record and leaves the counter at zero."
+      },
+      "resume": {
+        "label": "Resume",
+        "requests": "1 request",
+        "action": "Resume the plan",
+        "title": "The same record becomes active again",
+        "body": "The API reactivates the existing enrollment and updates its activation date. The reader counts again and keeps the reference to the last devotional opened."
+      },
+      "failure": {
+        "label": "Failure",
+        "requests": "1 request",
+        "action": "Leave the plan",
+        "title": "The reader left, but the counter still shows one",
+        "body": "In this test scenario, the database saved the departure but the counter update failed. The API logs the error and keeps the enrollment inactive. Compare the count with the active records."
+      },
+      "repaired": {
+        "requests": "1 recount",
+        "action": "Check active records",
+        "title": "The recount finds zero active readers",
+        "body": "A separate reconciliation routine compares the stored count with active records and corrects the mismatch. If the values already agree, the routine leaves the counter unchanged."
+      }
+    },
+    "uniqueTitle": "How I prevented duplicates",
+    "unique": "I created a unique MongoDB index on the reader and plan pair. Leaving or rejoining requires the expected prior state. The API only attempts to change the count on a real transition. That makes repeated requests idempotent.",
+    "countTitle": "Why store a count?",
+    "count": "The app can show the number of readers without recounting enrollments on every request. Since the record and the counter are written separately, I built a reconciliation routine that checks a single plan or scans plans in batches of 100.",
+    "resumeTitle": "Where should the app reopen?",
+    "resume": "Editors set the order of devotionals in the admin panel. In the API, I filter for available items and restore that order before pagination. When readers come back, the app looks for the last devotional they opened in that sequence.",
+    "sequence": {
+      "title": "Try editing the plan",
+      "reset": "Reset example",
+      "caption": "In this example, the reader finished items 2 and 5 and last opened item 3. Switch item 3 to draft and see where reading resumes.",
+      "editor": "Editorial order",
+      "preview": "Reader view",
+      "published": "Published",
+      "draft": "Draft",
+      "names": {
+        "promise": "The promise",
+        "path": "The path",
+        "rest": "Rest",
+        "seed": "The seed",
+        "light": "The light"
+      },
+      "continue": "Continue with",
+      "empty": "No readings available",
+      "progress": "Completed",
+      "complete": "Plan complete",
+      "last": "The last devotional opened is still available.",
+      "fallback": "The last devotional is no longer listed. The app opens the first available item, even if the reader has finished it.",
+      "none": "Without available devotionals, the list stays empty and the plan remains incomplete."
+    },
+    "completion": "Opening a devotional saves the reader’s place. To determine whether a plan is complete, I compare the full list of available content with the reader’s completed activities. At least one devotional must be available and all available devotionals must be complete."
+  }
+}

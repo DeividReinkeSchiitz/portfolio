@@ -49,6 +49,10 @@
       "title": "Capela · Case study",
       "description": "Capela’s serverless architecture with NestJS, AWS Lambda, SNS, SQS and EventBridge Scheduler. Reminder rescheduling, configurable pages and iOS performance."
     },
+    "Projects/ielb-plus": {
+      "title": "IELB+ · Case study",
+      "description": "Explore PDF generation on AWS and batch imports in IELB+. Simulate concurrent enrollments in MongoDB and see how readers resume a reading plan."
+    },
     "Timeline": {
       "title": "Experience",
       "description": "Deivid Reinke Schiitz's professional experience, education, and journey in software development."

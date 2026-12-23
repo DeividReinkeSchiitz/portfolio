@@ -387,15 +387,17 @@
       "context": "The platform brings together music, books, audiobooks and materials from IELB and Editora Concórdia. Its product ecosystem also includes an authenticated web administration panel.",
       "fullDescription": "",
       "highlights": [
-        "Contributed extensively to the development of the app and its features."
+        "Our team built a PDF export for orders of service that separates instructions for the pastor from content shared with the congregation.",
+        "I built the CSV importer for section templates, batching MongoDB lookups and checking saved records when an import resumes.",
+        "For reading plans, I handled concurrent requests to prevent duplicate enrollments and enabled readers to resume from the last devotional they opened."
       ],
       "features": [],
       "challenges": [],
       "learnings": [],
       "stackDescriptions": [],
       "name": "IELB+",
-      "tagline": "Feature contributions for the Lutheran community",
-      "description": "Through Fleye, contributed extensively to the development of IELB+, the official app of the Evangelical Lutheran Church of Brazil."
+      "tagline": "PDF generation on AWS, batch imports and reading plans",
+      "description": "At Fleye, I worked on IELB+, the official app of the Evangelical Lutheran Church of Brazil. A single order of service can become slides for projection or a printed leaflet."
     },
     "int6": {
       "imageDescriptions": {

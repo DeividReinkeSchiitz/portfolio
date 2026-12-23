@@ -10,6 +10,7 @@ export const LOCALIZED_PAGES: readonly LocalizedPage[] = [
   "Home",
   "Projects",
   "Projects/capela",
+  "Projects/ielb-plus",
   "Timeline",
   "Contact",
 ];

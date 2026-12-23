@@ -62,6 +62,7 @@ export const PROJECTS: readonly ProjectMetadata[] = [
   },
   {
     id: "ielb-plus",
+    caseStudy: "Projects/ielb-plus",
     classification: "professional",
     cover: "/projects/ielb-plus-cover.webp",
     icon: "/projects/ielb-plus-icon.webp",

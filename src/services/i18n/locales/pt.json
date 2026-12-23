@@ -49,6 +49,10 @@
       "title": "Capela · Estudo de caso",
       "description": "Arquitetura serverless do Capela com NestJS, AWS Lambda, SNS, SQS e EventBridge Scheduler. Reagendamento de lembretes, páginas configuráveis e performance no iOS."
     },
+    "Projects/ielb-plus": {
+      "title": "IELB+ · Estudo de caso",
+      "description": "Explore a geração de PDFs na AWS e a importação em lotes do IELB+. Simule pedidos simultâneos no MongoDB e a retomada de um plano de leitura."
+    },
     "Timeline": {
       "title": "Experiência",
       "description": "Experiência profissional, formação e trajetória de Deivid Reinke Schiitz no desenvolvimento de software."

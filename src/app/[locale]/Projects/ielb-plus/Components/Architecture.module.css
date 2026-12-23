@@ -1,0 +1,51 @@
+.architecture[data-scenario="failure"] { --outcome-icon: #ffbc94; }
+.path {
+  display: flex;
+  list-style: none;
+  margin: 12px 0;
+  padding: 20px 0 28px;
+}
+.path li {
+  position: relative;
+  flex: 1 1 0;
+  text-align: center;
+  font-size: .9625rem;
+  line-height: 1.45;
+  font-weight: 550;
+  text-wrap: balance;
+}
+.path li > svg { width: min(72%, 146px); margin: 0 auto 12px; }
+.path li > div { max-width: 186px; margin: auto; padding-inline: 5px; }
+.path b { display: block; font-size: 1.125rem; font-weight: 800; margin-bottom: 4px; }
+.connection {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: -14%;
+  width: 28%;
+  top: min(5.5vw, 57px);
+  color: #5753b8;
+  transform: translateY(-50%);
+}
+.connection::before { content: ""; flex: 1; border-bottom: 2px solid currentColor; }
+.connection svg { margin-left: -6px; }
+.architecture[data-scenario="read"] [data-service="storage"] .connection::before { border-bottom-style: dashed; }
+.architecture[data-scenario="failure"] [data-service="storage"] > svg { filter: grayscale(1); opacity: .48; }
+.architecture[data-scenario="failure"] [data-service="storage"] .connection { justify-content: center; color: #a93728; }
+.architecture[data-scenario="failure"] [data-service="storage"] .connection::before { display: none; }
+.architecture[data-scenario="failure"] [data-service="lambda"] b { color: #a93728; }
+
+@media (max-width: 820px) {
+  .path { flex-direction: column; gap: 34px; padding: 12px 0; margin: 10px auto 20px; max-width: 420px; }
+  .path li { display: flex; align-items: center; gap: 14px; text-align: left; font-size: .9rem; }
+  .path li > svg { width: 85px; margin: 0; flex: none; }
+  .path li > div { max-width: none; padding: 0; margin: 0; }
+  .path b { font-size: 1.0625rem; }
+  .connection { left: 42px; top: -17px; width: auto; transform: translate(-50%, -50%) rotate(90deg); }
+  .connection svg { margin: 0; }
+  .connection::before { display: none; }
+}
+@media (max-width: 540px) {
+  .architecture figcaption > div { display: grid; grid-template-columns: 1fr 1fr; }
+  .architecture button:last-child { grid-column: 1/-1; }
+}

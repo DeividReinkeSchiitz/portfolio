@@ -32,6 +32,12 @@ Projects renders the full catalog, with professional work before learning projec
 
 The Capela card and its dialog both link to the full case study at `/{locale}/Projects/capela`. Append `#arquitetura` for the AWS chapter or `#scheduled-update` to compare the two scheduled publishing designs. Both anchors work in either language. The copy lives in `src/app/[locale]/Projects/capela/locales/`.
 
+The IELB+ case study at `/{locale}/Projects/ielb-plus` uses fictional examples that run in the browser. Both languages live in `src/app/[locale]/Projects/ielb-plus/locales/`.
+
+- Compare PDF audiences in `#documentos`, explore the AWS request paths in `#arquitetura` or simulate a slide break in `#paginacao`.
+- In `#lotes`, compare 100 and 101 names to see the lookup boundary. Use `#retomada` to explore a lost acknowledgement and the next CSV import.
+- In `#planos`, compare concurrent joins, retries and a failed counter update. Use `#continuar` to toggle published devotionals and check how the reading position and completion change.
+
 To add an app or project, add its metadata to `PROJECTS` in `src/app/[locale]/Projects/constants.ts` and add its copy under the same ID in both project locale files. Use a unique lowercase ID with hyphens and classify the entry as `professional` or `learning`. Add local images under `public/projects/` when available, and set `images` to an empty array for a project without images. The links are independent, so a professional project can list only its site with `kind: "product"`.
 
 - Typed translation hook: `src/services/i18n/hooks/useTranslation.ts`.

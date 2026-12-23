@@ -1,0 +1,78 @@
+.flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 32px auto;
+  text-align: center;
+  font-weight: 550;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.flow > div { position: relative; }
+.flow > div > svg, .counter {
+  display: flex;
+  width: min(92%, 208px);
+  aspect-ratio: 196/144;
+  margin: 0 auto 18px;
+}
+.flow b { display: block; font-size: 1.125rem; font-weight: 800; margin-bottom: 6px; }
+.record::after {
+  content: "";
+  position: absolute;
+  top: min(36%, 76px);
+  left: 97%;
+  width: 14%;
+  border-top: 2px dashed #6861bf;
+}
+.counter {
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.1vw, 16px);
+  font: 400 clamp(2.5rem, 4.5vw, 4rem)/1 var(--display);
+  color: #65608d;
+}
+.counter strong {
+  border: 2px solid var(--night);
+  background: var(--night);
+  color: var(--sun);
+  font-weight: 400;
+  border-radius: 14px;
+  padding: .2em .34em;
+  box-shadow: 3px 4px 0 #a8a8db;
+}
+.delta { color: #105b55; font-size: 1.1rem; font-weight: 800; }
+.figure[data-scenario="failure"] { --outcome-icon: var(--sun); }
+.figure[data-scenario="failure"] .counter strong { background: #ffd4be; color: #8b2e23; }
+.recount {
+  --focus-color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 16px;
+  margin-top: 14px;
+  background: var(--sun);
+  color: var(--night);
+  border-radius: 10px;
+  font-weight: 750;
+}
+.recount:hover { background: #ffdfa8; }
+.figure .recount svg { color: currentColor; margin: 0; }
+
+@media (max-width: 900px) {
+  .flow { margin: 24px auto; font-size: .9rem; }
+  .flow b { font-size: 1rem; }
+  .record::after { display: none; }
+}
+@media (max-width: 620px) {
+  .figure figcaption > div { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .figure figcaption button { grid-column: span 2; padding-inline: 3px; }
+  .figure figcaption button:nth-last-child(-n+2) { grid-column: span 3; }
+  .flow { gap: 4px; font-size: .8125rem; }
+  .flow b { font-size: .875rem; }
+  .flow > div > svg, .counter { width: 100%; margin-bottom: 12px; }
+  .counter { gap: 5px; font-size: clamp(1.25rem, 6vw, 2rem); }
+  .counter svg { width: 16px; }
+  .counter strong { padding: .14em .27em; border-radius: 7px; box-shadow: 2px 2px 0 #a8a8db; }
+  .recount { font-size: .875rem; padding-inline: 10px; }
+}
