@@ -11,7 +11,7 @@ import { getLocalizedPath, isLocale } from "@/services/i18n/utils";
 import ProjectImage from "../Components/ProjectImage";
 import { getLocalizedProjects } from "../utils";
 import Architecture from "./Components/Architecture";
-import { Dismissal, Liturgy, Notifications, PagePreview } from "./Components/Diagrams";
+import { Dismissal, Liturgy, Notifications, PagePreview, ScheduledUpdate } from "./Components/Diagrams";
 import Halo from "./Components/Halo";
 import { FLEYE_NOTIFICATIONS, FLEYE_STORY, MOBILE_RESULTS } from "./constants";
 import english from "./locales/en.json";
@@ -33,6 +33,7 @@ const Capela = async ({ params }: LocaleRouteProps) => {
 
   const copy = locale === "pt" ? portuguese : english;
   const { performance, architecture, pages, plan } = copy;
+  const { publication } = architecture;
   const descriptions = project.imageDescriptions ?? {};
   const back = getLocalizedPath("Projects#professional", locale);
   const product = project.links.find(({ kind }) => kind === "product");
@@ -115,7 +116,12 @@ const Capela = async ({ params }: LocaleRouteProps) => {
         <section id="arquitetura" className={styles.chapter}>
           <h2><span>02</span>{architecture.title}</h2>
           <div className={styles.architectureIntro}>
-            <p className={styles.lead}>{architecture.intro}</p>
+            <div>
+              <p className={styles.lead}>{architecture.intro}</p>
+              <a href="#scheduled-update" className={styles.publicationLink}>
+                {publication.link}<ArrowDown size={16} aria-hidden />
+              </a>
+            </div>
             <aside className={styles.volume}>
               <strong>{plan.over} <span>{plan.volume}</span></strong>
               <p>{plan.scale}</p>
@@ -132,6 +138,15 @@ const Capela = async ({ params }: LocaleRouteProps) => {
               <h3>{architecture.capacityTitle}</h3>
               <p>{architecture.capacity}</p>
             </div>
+          </div>
+          <div id="scheduled-update" className={styles.publication}>
+            <div className={styles.prose}>
+              <h3>{publication.title}</h3>
+              <p>{publication.example}</p>
+              <p>{publication.answer}</p>
+            </div>
+            <ScheduledUpdate copy={publication.flow} />
+            <p className={styles.resolution}>{publication.conflict}</p>
           </div>
         </section>
 
@@ -173,13 +188,18 @@ const Capela = async ({ params }: LocaleRouteProps) => {
           <PagePreview copy={pages.preview} />
           <h3 className={styles.publish}>{pages.publish}</h3>
           <ol className={styles.steps}>
-            {pages.steps.map(({ title, detail }, index) => {
+            {pages.steps.map(({ title, detail, link }, index) => {
               const Icon = [FilePenLine, Archive, CalendarClock][index];
               return (
                 <li key={title}>
                   <Icon size={30} aria-hidden />
                   <h4>{title}</h4>
                   <p>{detail}</p>
+                  {link && (
+                    <a href="#scheduled-update" className={styles.publicationLink}>
+                      {link}<ArrowUp size={16} aria-hidden />
+                    </a>
+                  )}
                 </li>
               );
             })}

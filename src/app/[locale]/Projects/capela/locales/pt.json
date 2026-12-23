@@ -97,7 +97,32 @@
     "handoffTitle": "O que significa “salvo”?",
     "handoff": "A API grava a edição no MongoDB e publica um evento no SNS. O SQS permite que o reagendamento aconteça em segundo plano. Enquanto o evento aguarda na fila, a pessoa pode editar a prática outra vez. Por isso, a Lambda relê o estado atual antes de alterar a agenda.",
     "capacityTitle": "Como controlar os picos de envio?",
-    "capacity": "Na fila de push, configuramos no AWS CDK lotes de até 10 mensagens e um limite de 50 execuções simultâneas da Lambda para essa fila. Nos picos, as mensagens podem esperar mais, mas o número de execuções que consultam os dispositivos permanece limitado."
+    "capacity": "Na fila de push, configuramos no AWS CDK lotes de até 10 mensagens e um limite de 50 execuções simultâneas da Lambda para essa fila. Nos picos, as mensagens podem esperar mais, mas o número de execuções que consultam os dispositivos permanece limitado.",
+    "publication": {
+      "link": "Ver a arquitetura da publicação agendada",
+      "title": "Publicar na hora marcada sem perder edições",
+      "example": "Imagine que, na sexta-feira, uma editora agende a publicação da página da Semana Santa para domingo às 8h. No sábado, ela corrige o título. Qual versão vai ao ar?",
+      "answer": "A versão corrigida. No MongoDB, guardei o ID da página e a mudança de status a aplicar. Na hora marcada, a Lambda lê o agendamento e verifica se a operação altera só o status. O título e os demais campos ficam intactos.",
+      "flow": {
+        "label": "Como funciona o scheduled-update",
+        "first": "Antes",
+        "second": "Depois",
+        "trigger": "Envia o ID do agendamento",
+        "worker": "Lambda de agendamento",
+        "read": "Consulta o MongoDB",
+        "api": "Lambda da API",
+        "rules": "Aplica as regras do painel",
+        "dedicated": "Lambda com NestJS",
+        "execute": "Consulta o MongoDB e executa o serviço editorial",
+        "published": "Página publicada",
+        "result": "Às 8h, com o título corrigido",
+        "beforeTitle": "Chamada síncrona",
+        "before": "Para reutilizar as regras do painel, o processador invocava a Lambda da API e esperava a resposta. Se essa chamada falhasse, a publicação também falhava.",
+        "afterTitle": "Injeção de dependência",
+        "after": "Injetei o serviço editorial do NestJS na própria Lambda de agendamento. Eliminei uma chamada síncrona entre Lambdas e mantive as mesmas regras da publicação manual."
+      },
+      "conflict": "Se outra página já estiver publicada no mesmo endereço, o serviço bloqueia a operação e o processador registra o motivo da falha no agendamento."
+    }
   },
   "pages": {
     "nav": "Páginas configuráveis",
@@ -123,11 +148,11 @@
       "old": "A versão 1.11.0 ignora a grade que ainda não conhece. O banner e as orações continuam acessíveis.",
       "current": "A versão 1.12.0 exibe os três grupos na ordem do painel, com os dois atalhos entre o banner e as orações."
     },
-    "publish": "Como publicar sem perder edições",
+    "publish": "Do rascunho à publicação",
     "steps": [
       { "title": "Preparar a página", "detail": "O editor duplica a página em um rascunho com o mesmo endereço e referências. Pode reordenar o conteúdo sem afetar a versão pública." },
       { "title": "Proteger o endereço", "detail": "Antes de publicar a nova versão, é preciso arquivar a anterior. Um índice único parcial no MongoDB impede que duas páginas ativas sejam publicadas no mesmo endereço." },
-      { "title": "Agendar a publicação", "detail": "Na hora marcada, o EventBridge Scheduler aciona uma função Lambda que altera só o estado da página. Assim, edições feitas depois do agendamento são preservadas." }
+      { "title": "Agendar a publicação", "detail": "O editor escolhe o dia e a hora no painel. Pode continuar revisando a página até a publicação, sem precisar refazer o agendamento.", "link": "Ver o fluxo na AWS" }
     ],
     "source": "Conhecer o projeto no site da Fleye"
   },

@@ -372,11 +372,31 @@ test("Capela opens from the catalog with ordered chapters and direct access to t
       ? ["Envio normal", "Prática concluída", "Falha persistente"]
       : ["Normal delivery", "Already completed", "Persistent failure"];
     for (const label of scenarios) assert.ok(architecture.includes(label), label);
-    assert.equal((main.match(/<figure\b/g) ?? []).length, 5);
+    assert.equal((main.match(/<figure\b/g) ?? []).length, 6);
     assert.ok(main.includes(`href="/${locale}/Projects#professional"`));
     for (const image of ["prayers", "novenas", "liturgy", "life-plan"]) {
       assert.ok(main.includes(`/projects/capela-${image}.webp`), image);
     }
+  }
+});
+
+test("Capela links the editorial workflow to the current scheduled publishing design within AWS", async () => {
+  for (const { locale } of LOCALES) {
+    const study = await getHtml(`/${locale}/Projects/capela`);
+    const aws = study.match(/<section\b[^>]*id="arquitetura"[\s\S]*?<\/section>/)?.[0];
+    const pages = study.match(/<section\b[^>]*id="paginas"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(aws?.includes('href="#scheduled-update"'));
+    assert.ok(pages?.includes('href="#scheduled-update"'));
+    const flow = aws?.match(/id="scheduled-update"[\s\S]*?<figure\b([\s\S]*?)<\/figure>/)?.[1];
+    assert.ok(flow);
+    const [before, after, title] = locale === "pt"
+      ? ["Antes", "Depois", "Injeção de dependência"]
+      : ["Before", "After", "Dependency injection"];
+    assert.match(flow, new RegExp(`<button[^>]*aria-pressed="false"[^>]*>${before}</button>`));
+    assert.match(flow, new RegExp(`<button[^>]*aria-pressed="true"[^>]*>${after}</button>`));
+    assert.ok(flow.includes(title));
+    assert.match(flow, /EventBridge Scheduler[\s\S]*NestJS[\s\S]*MongoDB/);
+    assert.equal((flow.match(/<li\b/g) ?? []).length, 3);
   }
 });
 

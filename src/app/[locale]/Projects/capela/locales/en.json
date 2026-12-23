@@ -97,7 +97,32 @@
     "handoffTitle": "What does “saved” mean?",
     "handoff": "The API writes the edit to MongoDB and publishes an event to SNS. SQS lets rescheduling happen in the background. While the event is waiting in the queue, the user can edit the activity again. That’s why Lambda reads its latest state before updating the schedule.",
     "capacityTitle": "How do we handle peaks in demand?",
-    "capacity": "We used AWS CDK to configure batches of up to 10 messages and a ceiling of 50 concurrent Lambda invocations for the push queue. Messages can wait longer during a spike, but the number of functions looking up devices stays bounded."
+    "capacity": "We used AWS CDK to configure batches of up to 10 messages and a ceiling of 50 concurrent Lambda invocations for the push queue. Messages can wait longer during a spike, but the number of functions looking up devices stays bounded.",
+    "publication": {
+      "link": "Explore the scheduled publishing architecture",
+      "title": "Publishing on schedule without losing edits",
+      "example": "Imagine an editor schedules the Holy Week page on Friday to go live at 8 a.m. on Sunday. On Saturday, she corrects the title. Which version goes live?",
+      "answer": "The corrected one. I stored the page ID and the requested status change in MongoDB. At the scheduled time, the Lambda function reads the schedule and checks that the operation changes only the status. The title and all other fields stay intact.",
+      "flow": {
+        "label": "How scheduled-update works",
+        "first": "Before",
+        "second": "After",
+        "trigger": "Sends the schedule ID",
+        "worker": "Scheduling Lambda",
+        "read": "Reads from MongoDB",
+        "api": "API Lambda",
+        "rules": "Applies the dashboard’s rules",
+        "dedicated": "Lambda with NestJS",
+        "execute": "Reads from MongoDB and runs the publishing service",
+        "published": "Page goes live",
+        "result": "At 8 a.m. with the corrected title",
+        "beforeTitle": "Synchronous call",
+        "before": "To reuse the dashboard’s publishing rules, the processor invoked the API Lambda and waited for a response. If that call failed, publication failed too.",
+        "afterTitle": "Dependency injection",
+        "after": "I injected the NestJS publishing service into the scheduling Lambda. This removed a synchronous call between functions while keeping the same rules as manual publishing."
+      },
+      "conflict": "If another page is already live at the same URL, the service blocks publication and the processor records the reason for the failure in the schedule."
+    }
   },
   "pages": {
     "nav": "Configurable pages",
@@ -123,11 +148,11 @@
       "old": "Version 1.11.0 skips the unsupported grid. The banner and the prayers are still available.",
       "current": "Version 1.12.0 displays all three groups in the dashboard order, with both shortcuts between the banner and the prayers."
     },
-    "publish": "Publishing without losing edits",
+    "publish": "From draft to publication",
     "steps": [
       { "title": "Prepare a draft", "detail": "An editor duplicates the page, keeping its URL and references. They can rearrange the content without changing the live page." },
       { "title": "Keep the URL unique", "detail": "The previous version must be archived first. A partial unique index in MongoDB prevents two active pages from being published at the same URL." },
-      { "title": "Schedule publication", "detail": "At the scheduled time, EventBridge Scheduler invokes a Lambda function that updates only the publication status. Any edits made after scheduling are preserved." }
+      { "title": "Schedule publication", "detail": "Editors choose a date and time in the dashboard. They can keep revising the page until it goes live without having to reschedule it.", "link": "See the AWS workflow" }
     ],
     "source": "Explore Fleye’s project story"
   },

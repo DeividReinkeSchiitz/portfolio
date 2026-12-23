@@ -279,6 +279,14 @@
 .decisions { grid-template-columns: 1fr 1fr; align-items: start; margin-top: 40px; }
 .decisions h3 { font-size: clamp(1.375rem, 2vw, 1.6rem); }
 .decisions p { font-size: 1.0625rem; }
+.publication { margin-top: 48px; border-top: 1px solid var(--rule); scroll-margin-top: 64px; }
+.publicationLink {
+  margin-top: 8px;
+  color: var(--theme-page-accent);
+  font-size: .9375rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
 .end { margin: 0 var(--inset); padding-top: 16px; border-top: 1px solid var(--rule); }
 
 @media (max-width: 940px) {
@@ -334,7 +342,7 @@
   .steps { margin-top: 20px; }
   .steps li { display: grid; grid-template-columns: 28px 1fr; column-gap: 16px; padding-top: 20px; }
   .steps h4 { margin: 0 0 8px; font-size: 1.125rem; }
-  .steps p { grid-column: 2; }
+  .steps p, .steps a { grid-column: 2; }
   .planImage { min-height: 336px; }
   .planImage > div { inset: 16px 0 -100px; }
   .planImage > svg { width: min(135%, 500px); }
@@ -343,6 +351,7 @@
   .architectureIntro, .decisions { grid-template-columns: 1fr; gap: 24px; }
   .architectureIntro { margin-top: 20px; }
   .decisions { margin-top: 32px; }
+  .publication { margin-top: 36px; scroll-margin-top: 72px; }
   .volume { padding: 12px 0 0; border: 0; border-top: 1px solid var(--rule); }
   .end { font-size: .875rem; }
 }

@@ -6,7 +6,8 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
-import type { ComparisonProps, DismissCopy, PreviewCopy, QueryCopy, QueueCopy } from "./types";
+import { Api, Calendar, Processor, PublishedPage } from "./PublishingArt";
+import type { ComparisonProps, DismissCopy, PreviewCopy, PublicationCopy, QueryCopy, QueueCopy } from "./types";
 import styles from "./styles.module.css";
 
 const Comparison = ({ labels, children, defaultSecond = true }: ComparisonProps) => {
@@ -116,6 +117,42 @@ export const PagePreview = ({ copy }: { copy: PreviewCopy }) => (
           </div>
         </div>
         <p aria-live="polite"><strong>{copy.example}</strong>{current ? copy.current : copy.old}</p>
+      </div>
+    )}
+  </Comparison>
+);
+
+export const ScheduledUpdate = ({ copy }: { copy: PublicationCopy }) => (
+  <Comparison labels={copy}>
+    {(after) => (
+      <div className={styles.editor} aria-live="polite" aria-atomic="true">
+        <ol className={styles.publishing}>
+          <li>
+            <Calendar />
+            <div><b>EventBridge Scheduler</b><span>{copy.trigger}</span></div>
+          </li>
+          <li>
+            <Processor localService={after} />
+            <div>
+              <b>{after ? copy.dedicated : copy.worker}</b>
+              <span>{after ? copy.execute : copy.read}</span>
+            </div>
+          </li>
+          {!after && (
+            <li>
+              <Api />
+              <div><b>{copy.api}</b><span>{copy.rules}</span></div>
+            </li>
+          )}
+          <li>
+            <PublishedPage />
+            <div><b>{copy.published}</b><span>{copy.result}</span></div>
+          </li>
+        </ol>
+        <p>
+          <strong>{after ? copy.afterTitle : copy.beforeTitle}</strong>
+          {after ? copy.after : copy.before}
+        </p>
       </div>
     )}
   </Comparison>
