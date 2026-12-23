@@ -1,38 +1,37 @@
 "use client";
-import Image from "next/image";
-import ReactGA from "react-ga4";
 
-import Text from "@/app/components/Text";
-import { RESUME_DOWNLOAD_PATH } from "./constants";
+import { Download } from "lucide-react";
+import ReactGA from "react-ga4";
+import { useTranslation } from "@/services/i18n";
+import { normalizeLocale } from "@/services/i18n/utils";
+import { RESUME_DOWNLOAD_PATHS } from "./constants";
 import type { DownResumeProps } from "./types";
 
 const DownResume = ({ className }: DownResumeProps) => {
+  // Translation
+  const { t, i18n } = useTranslation();
+
+  // Derived/Memoized
+  const locale = normalizeLocale(i18n.resolvedLanguage) ?? "pt";
+
   // Callbacks
   const handleDownload = () => {
-    ReactGA.event({
-      category: "Resume",
-      action: "Download",
-      label: "Resume Download",
-    });
+    if (process.env.NODE_ENV !== "production") return;
+    ReactGA.event({ category: "Resume", action: "Download", label: `Resume Download (${locale})` });
   };
 
   // Render
   return (
     <a
-      className={`flex items-center justify-center ${className ?? ""}
-            hover:cursor-pointer hover:underline`}
-      href={RESUME_DOWNLOAD_PATH}
+      className={`portfolio-pressable portfolio-primary inline-flex ${className ?? ""}`}
+      href={RESUME_DOWNLOAD_PATHS[locale]}
       download
       onClick={handleDownload}
     >
-      <Image
-        src="/download.svg"
-        alt="Download Resume"
-        width={6}
-        height={6}
-        className="w-6 h-6 md:w-7 md:h-7"
-      />
-      <Text className="mt-1.5 ml-2 sm:text-xl">Download Resume</Text>
+      <span className="portfolio-pressable-face portfolio-primary-face flex min-h-12 flex-1 items-center justify-center gap-2 px-4 py-3 font-semibold">
+        <Download aria-hidden="true" size={20} className="shrink-0" />
+        {t("common.resume.download")}
+      </span>
     </a>
   );
 };

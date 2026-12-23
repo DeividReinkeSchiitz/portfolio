@@ -17,8 +17,8 @@ const technologyColors = {};
 const uiColors = {};
 
 Object.entries(colors).forEach(([name, color]) => {
-  // UI colors are those with hyphens in their names
-  if (name.includes("-")) {
+  // UI colors use lowercase kebab-case names.
+  if (name.includes("-") && name === name.toLowerCase()) {
     uiColors[name] = color;
   } else {
     technologyColors[name] = color;
@@ -29,7 +29,7 @@ Object.entries(colors).forEach(([name, color]) => {
 const techCssVars = Object.entries(technologyColors)
   .map(([name, color]) => {
     const varName = name.toLowerCase().replace(/\s+/g, "-").replace(/\./g, "-");
-    return `  --color-${varName}: ${color};`;
+    return `  --color-${varName}: ${color.toLowerCase()};`;
   })
   .join("\n");
 
@@ -49,16 +49,16 @@ console.log(`Generated ${uiCssVars.split("\n").length} UI CSS variables`);
 let globalsContent = fs.readFileSync(globalsPath, "utf-8");
 
 // Replace technology colors section
-const techMarker = "/* Technology Colors - Auto-generated from colors.js */";
-const techStartMarker = `  ${techMarker}`;
+const techStartMarker = "  /* Technology Colors - Auto-generated from colors.js */";
 const techEndMarker = "  /* End Technology Colors */";
 
-if (globalsContent.includes(techMarker)) {
-  const regex = new RegExp(`${techStartMarker}[\\s\\S]*?${techEndMarker}`, "m");
-  globalsContent = globalsContent.replace(
-    regex,
-    `${techStartMarker}\n${techCssVars}\n${techEndMarker}`,
-  );
+const techStart = globalsContent.indexOf(techStartMarker);
+const techEnd = globalsContent.indexOf(techEndMarker, techStart + techStartMarker.length);
+if (techStart !== -1 && techEnd !== -1) {
+  globalsContent =
+    globalsContent.slice(0, techStart) +
+    `${techStartMarker}\n${techCssVars}\n` +
+    globalsContent.slice(techEnd);
 }
 
 // Write back to globals.css

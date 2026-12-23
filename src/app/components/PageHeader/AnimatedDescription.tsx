@@ -15,7 +15,7 @@ export default function AnimatedDescription({
 }: AnimatedDescriptionProps) {
   return (
     <motion.p
-      className="text-center sm:text-xl text-base mt-3 mx-10 font-normal text-[var(--text-primary)] [&>span]:text-[var(--blue)] [&>span]:font-medium"
+      className="mt-4 text-center text-base leading-6 text-[var(--theme-muted)] sm:text-lg sm:leading-7 [&>span]:font-semibold"
       initial={{ opacity: 0, y: 14, filter: "blur(5px)" }}
       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       transition={{

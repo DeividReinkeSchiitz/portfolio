@@ -1,0 +1,28 @@
+# Deivid Reinke Schiitz | Mobile-Focused Full-Stack Developer
+
+> Deivid builds production mobile apps with React Native, Expo, and TypeScript and serverless backends with NestJS and AWS. At Fleye, he contributed to the development and release of Capela, an app serving 350K+ users, and reduced its mobile-app crash errors by 56%.
+
+Deivid is a strong fit for React Native and Expo roles that combine feature delivery with production reliability, and for mobile-focused full-stack roles that connect app development with backend services. His work at Fleye spans testing, CI/CD, releases, and production monitoring with Sentry and PostHog.
+
+- **Capela** — Used Xcode profiling to reduce iOS hitches by 60%, hangs by 64%, and total interruption time by 58%.
+- **IELB+** — Developed features for a streaming app that brings together music, books, and audio for the Brazilian Lutheran community.
+- **INT6 Provisionamento** — Implemented the translation system for the provisioning app used by field technicians.
+
+## Experience and contact
+
+- [Professional experience and contributions](https://schiitz.com/en/Timeline)
+- [Capela, IELB+, and INT6 project details](https://schiitz.com/en/Projects#professional)
+- [English résumé (PDF)](https://schiitz.com/resume/resume.pdf)
+- [Contact Deivid](https://schiitz.com/en/Contact)
+
+## Português
+
+- [Experiência profissional](https://schiitz.com/pt/Timeline)
+- [Projetos profissionais](https://schiitz.com/pt/Projects#professional)
+- [Currículo em português (PDF)](https://schiitz.com/resume/curriculo.pdf)
+- [Contato](https://schiitz.com/pt/Contact)
+
+## Optional
+
+- [Qacademic source code](https://github.com/DeividReinkeSchiitz/Qacademic)
+- [Pill Dispenser source code](https://github.com/DeividReinkeSchiitz/PillDispenser)

@@ -1,0 +1,462 @@
+{
+  "title": "Projetos",
+  "description": "Contribuições profissionais e projetos feitos para aprender, com contexto sobre meu trabalho em cada um.",
+  "sections": {
+    "professional": {
+      "title": "Projetos profissionais",
+      "description": "Contribuições em produtos e links públicos para conhecer cada projeto."
+    },
+    "learning": {
+      "title": "Projetos de aprendizado",
+      "description": "Todos os projetos abaixo foram feitos para aprendizado e exploração em web, mobile, backend e hardware."
+    }
+  },
+  "classification": {
+    "professional": "Profissional",
+    "learning": "Aprendizado"
+  },
+  "labels": {
+    "details": "Ver detalhes",
+    "detailsFor": "Ver detalhes de {{name}}",
+    "close": "Fechar detalhes",
+    "escape": "Pressione Escape para fechar",
+    "context": "Contexto do produto",
+    "contribution": "Minha contribuição",
+    "description": "Sobre o projeto",
+    "role": "Atuação",
+    "highlights": "Destaques",
+    "features": "Funcionalidades",
+    "challenges": "Desafios",
+    "learnings": "O que aprendi",
+    "technologies": "Tecnologias",
+    "links": "Links",
+    "screenshots": "Imagens do projeto",
+    "imageAlt": "Imagem do projeto {{name}}",
+    "restricted": "Acesso restrito · autenticação necessária"
+  },
+  "actions": {
+    "product": "Página oficial do produto",
+    "appStore": "App Store",
+    "github": "GitHub",
+    "live": "Ver projeto",
+    "admin": "Painel de administração"
+  },
+  "entries": {
+    "admin-panel": {
+      "name": "Painel administrativo",
+      "tagline": "Painel de clientes para relatórios semanais e artes",
+      "description": "Modelo de painel administrativo desenvolvido para <span>atender à necessidade</span> de salvar relatórios semanais e artes de cada cliente. Inclui um painel organizado com tabelas, envio de arquivos, autenticação e controle de acesso por função, com backend Firebase, sincronização de dados em tempo real e integração com armazenamento em nuvem.",
+      "role": "Desenvolvedor Front-End",
+      "context": "",
+      "fullDescription": "",
+      "highlights": [
+        "Construí um painel CRUD completo para gerenciar relatórios de clientes e arquivos de artes",
+        "Implementei Firebase Auth com acesso por função para administradores e visualizadores",
+        "Sincronização de dados em tempo real com listeners do Firestore",
+        "Sistema de design Material UI para uma interface consistente e refinada",
+        "Fluxo de envio de arquivos com Firebase Storage para gerenciar artes"
+      ],
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "stackDescriptions": [
+        "Ferramenta de backend",
+        "Biblioteca JavaScript",
+        "Framework de interface React",
+        "CSS em JS",
+        "Superset de JavaScript"
+      ]
+    },
+    "portfolio": {
+      "name": "Portfólio",
+      "tagline": "Portfólio pessoal de desenvolvedor com animações",
+      "description": "Meu portfólio pessoal de desenvolvedor, criado para apresentar meus <span>projetos</span> e as tecnologias em que me <span>especializo</span>. Construído com Next.js e hospedado na Oracle Cloud, com transições suaves entre páginas, design responsivo, fundos animados e uma interface cuidadosamente elaborada para representar meu trabalho e minha personalidade como desenvolvedor.",
+      "role": "Desenvolvedor Full-Stack",
+      "context": "",
+      "fullDescription": "",
+      "highlights": [
+        "Renderização no servidor com Next.js para desempenho e SEO",
+        "Fundo animado personalizado com Three.js e React Three Fiber",
+        "Transições entre páginas e microinterações com Framer Motion",
+        "Hospedagem própria na Oracle Cloud com domínio personalizado e pipeline de CI/CD",
+        "Design totalmente responsivo, de celulares a telas ultrawide"
+      ],
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "stackDescriptions": [
+        "Biblioteca JavaScript",
+        "Superset de JavaScript",
+        "CSS com classes utilitárias",
+        "Framework React",
+        "Serviço de nuvem"
+      ]
+    },
+    "twitter-clone": {
+      "name": "Twitter Clone",
+      "tagline": "Clone de rede social para aprender padrões modernos de desenvolvimento web",
+      "description": "Projeto de clone do Twitter criado para aprender novas tecnologias, bibliotecas e estrutura de projetos. Implementa a experiência central do Twitter: feed, criação de tweets, curtidas, retweets, perfis de usuários e um layout responsivo que reproduz a plataforma original, usando React e Styled-Components para dominar arquitetura de componentes em escala.",
+      "role": "Desenvolvedor Front-End",
+      "context": "",
+      "fullDescription": "",
+      "highlights": [
+        "Reproduzi a interface central do Twitter: feed, criação de tweets, perfis, curtidas e retweets",
+        "Arquitetura orientada a componentes React reutilizáveis e componíveis",
+        "Styled-Components para CSS isolado com suporte a temas",
+        "Layout responsivo seguindo os breakpoints do Twitter original",
+        "Publicado na Netlify com implantação contínua pelo GitHub"
+      ],
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "stackDescriptions": [
+        "Biblioteca JavaScript",
+        "CSS em JS",
+        "Superset de JavaScript"
+      ]
+    },
+    "qacademic": {
+      "name": "Qacademic",
+      "tagline": "Consulta de notas e download de materiais para estudantes",
+      "description": "<span>Aplicativo mobile</span> para estudantes do ensino médio de um Instituto Federal no Brasil consultarem notas e baixarem materiais de aula. O <span>servidor</span> foi construído com <span>Web Scraping</span> do site oficial da instituição, expondo uma API REST consumida pelo aplicativo. Estudantes podem consultar notas, faltas e baixar PDFs diretamente pelo celular, substituindo um portal limitado ao computador por uma experiência mobile rápida e com suporte offline.",
+      "role": "Desenvolvedor Full-Stack",
+      "context": "",
+      "fullDescription": "",
+      "highlights": [
+        "Construí um servidor de web scraping em Node.js para extrair notas e materiais do portal da instituição",
+        "Projetei uma arquitetura offline-first para consultar notas sem conexão",
+        "Implementei autenticação seguindo o login por sessão da instituição",
+        "Implementei download de PDFs e cache local de materiais de aula",
+        "Utilizado por estudantes de um Instituto Federal brasileiro"
+      ],
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "stackDescriptions": [
+        "Framework mobile",
+        "Superset de JavaScript",
+        "Ambiente de execução de backend",
+        "Extração de dados",
+        "Criar | Ler | Atualizar | Excluir"
+      ]
+    },
+    "pill-dispenser": {
+      "name": "Pill Dispenser",
+      "tagline": "Gerenciamento de medicamentos com IoT e integração com hardware",
+      "description": "O aplicativo Pill Dispenser é um projeto <span>mobile</span> com backend em <span>Firebase Functions</span>. Foi projetado para integrar dispensadores físicos com <span>hardware</span> baseado em ESP32, Arduino ou processadores ARM, para um gerenciamento de medicamentos <span>eficiente</span> e confiável. O app gerencia horários, notificações push, acompanhamento de doses e sincronização em tempo real com os dispensadores, conectando software e sistemas embarcados.",
+      "role": "Desenvolvedor Full-Stack e IoT",
+      "context": "",
+      "fullDescription": "",
+      "highlights": [
+        "Integrei dispensadores ESP32 / Arduino pelo banco de dados em tempo real do Firebase",
+        "Construí um backend serverless com Firebase Functions para agendamentos e notificações push",
+        "Implementei gerenciamento de horários de medicamentos com doses recorrentes",
+        "Sincronização em tempo real entre o app e o dispensador físico",
+        "Projetei uma interface intuitiva com histórico de medicamentos e acompanhamento da adesão",
+        "Desenvolvimento com Expo para iterações rápidas e atualizações OTA"
+      ],
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "stackDescriptions": [
+        "Framework mobile",
+        "Backend e banco de dados em tempo real",
+        "Superset de JavaScript",
+        "Funções serverless",
+        "Ecossistema de ferramentas",
+        "CSS em JS",
+        "Criar | Ler | Atualizar | Excluir"
+      ]
+    },
+    "covid-data-view": {
+      "name": "Covid Data View",
+      "tagline": "Acompanhamento de estatísticas da pandemia em tempo real",
+      "description": "Aplicativo não oficial criado durante a quarentena para acompanhar <span>estatísticas</span> da Covid em tempo real. Construído sobre uma interface <span>open source</span> da Rapid API, consulta dados de casos, mortes, recuperações e progresso da vacinação em diversos países. Inclui gráficos interativos, comparação entre países e visualização histórica, em um projeto de aprendizado que se tornou uma ferramenta útil durante a pandemia.",
+      "role": "Desenvolvedor Mobile",
+      "context": "",
+      "fullDescription": "",
+      "highlights": [
+        "Consumi uma API REST pública com dados mundiais da pandemia em tempo real",
+        "Construí visualizações interativas com gráficos e comparação entre países",
+        "Implementei busca e filtros em mais de 200 países",
+        "Criado durante a quarentena de COVID-19 como um projeto prático de aprendizado",
+        "Baseado em Expo para publicação rápida e suporte multiplataforma"
+      ],
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "stackDescriptions": [
+        "Framework mobile",
+        "Superset de JavaScript",
+        "Ecossistema de ferramentas",
+        "Integração com API REST"
+      ]
+    },
+    "structured-c-code": {
+      "name": "Código C estruturado",
+      "tagline": "",
+      "description": "A base é essencial. Criação de um projeto C bem estruturado seguindo o <span>estilo Unix</span>. Logs, testes, tratamento de erros, scripts Bash, executáveis, bibliotecas estáticas e dinâmicas, Makefiles e <span>estruturas de dados</span>.",
+      "role": "",
+      "context": "",
+      "fullDescription": "Um projeto C abrangente que demonstra práticas profissionais de engenharia de software com arquitetura no estilo Unix. Apresenta estrutura de projeto, frameworks de teste, ferramentas de depuração e gerenciamento de bibliotecas.",
+      "highlights": [],
+      "features": [
+        "Estrutura de projeto organizada no estilo Unix",
+        "Implementações de bibliotecas estáticas e dinâmicas",
+        "Sistema abrangente de logs",
+        "Integração com Google Test para testes unitários",
+        "Mecanismos personalizados de tratamento de erros",
+        "Automação do processo de compilação com Makefile",
+        "Scripts Bash para fluxos de desenvolvimento",
+        "Detecção de vazamentos de memória com Valgrind",
+        "Depuração avançada com GDB"
+      ],
+      "challenges": [
+        "Implementar tratamento robusto de erros em C",
+        "Gerenciar memória com eficiência e sem vazamentos",
+        "Criar bibliotecas estáticas e dinâmicas reutilizáveis",
+        "Escrever uma cobertura de testes abrangente"
+      ],
+      "learnings": [
+        "Compreensão aprofundada de gerenciamento de memória em C",
+        "Práticas de programação de sistemas Unix",
+        "Organização e estrutura profissional de código",
+        "Técnicas avançadas de depuração"
+      ],
+      "stackDescriptions": []
+    },
+    "comportc": {
+      "name": "Comportc",
+      "tagline": "",
+      "description": "Este software usa <span>Electron</span> e uma biblioteca C++ com addons nativos do Node.js. Permite ler e escrever em uma porta serial COM, de forma semelhante ao monitor da <span>Arduino IDE</span>, mas sem estar integrado a ela. É útil para testar software em dispositivos ARM, Arduino e ESP.",
+      "role": "",
+      "context": "",
+      "fullDescription": "Um aplicativo desktop que combina Electron com addons nativos C++ do Node.js para fornecer comunicação serial no desenvolvimento de hardware. Adequado para depurar e testar projetos com microcontroladores.",
+      "highlights": [],
+      "features": [
+        "Comunicação com portas seriais COM",
+        "Aplicativo desktop multiplataforma com Electron",
+        "Desempenho nativo de C++ por addons do Node.js",
+        "Monitoramento de dados em tempo real",
+        "Suporte a dispositivos ARM, Arduino e ESP",
+        "Interface simples para depuração de hardware"
+      ],
+      "challenges": [
+        "Conectar código C++ nativo ao Node.js",
+        "Gerenciar comunicação serial com confiabilidade",
+        "Criar uma interface Electron responsiva",
+        "Lidar com diferentes protocolos de hardware"
+      ],
+      "learnings": [
+        "Desenvolvimento de addons nativos do Node.js",
+        "Arquitetura de aplicativos desktop com Electron",
+        "Protocolos de comunicação serial",
+        "Cuidados com compatibilidade multiplataforma"
+      ],
+      "stackDescriptions": []
+    },
+    "firebase-functions-template": {
+      "name": "Template de Firebase Functions",
+      "tagline": "",
+      "description": "Template de Firebase Functions com a configuração necessária para escrever, publicar e testar <span>funções serverless</span>. Usa o SDK Cloud Functions for Firebase para tratar eventos disparados por <span>serviços do Firebase</span>.",
+      "role": "",
+      "context": "",
+      "fullDescription": "Um template de Firebase Cloud Functions preparado para produção, que oferece uma base sólida para aplicações backend serverless. Inclui autenticação, operações CRUD e estrutura de projeto.",
+      "highlights": [],
+      "features": [
+        "Configuração prévia de Firebase Functions",
+        "Middleware de autenticação",
+        "Modelos de operações CRUD",
+        "Arquitetura baseada em controllers",
+        "Gerenciamento de configuração por ambiente",
+        "Padrões de tratamento de erros",
+        "Configuração de testes"
+      ],
+      "challenges": [
+        "Projetar uma arquitetura serverless escalável",
+        "Implementar estratégias eficientes para cold starts",
+        "Gerenciar integrações com serviços Firebase"
+      ],
+      "learnings": [
+        "Padrões de arquitetura serverless",
+        "Integração com o ecossistema Firebase",
+        "Otimização de funções em nuvem"
+      ],
+      "stackDescriptions": []
+    },
+    "postgres-nodejs-template": {
+      "name": "Template de Postgres e Node.js",
+      "tagline": "",
+      "description": "Este template oferece uma estrutura para uma <span>aplicação Node.js</span> conectada ao PostgreSQL com a biblioteca pg. Inclui <span>operações CRUD</span> básicas, configuração de ambiente e uma estrutura leve para escalabilidade.",
+      "role": "",
+      "context": "",
+      "fullDescription": "Um template Node.js abrangente para aplicações com PostgreSQL. Inclui configuração de servidor Express, gerenciamento de conexões, operações CRUD e integração com o ORM Sequelize para desenvolvimento de backend escalável.",
+      "highlights": [],
+      "features": [
+        "Conexão com PostgreSQL pela biblioteca pg",
+        "Configuração de servidor Express.js",
+        "Integração com o ORM Sequelize",
+        "Exemplos completos de operações CRUD",
+        "Gerenciamento de variáveis de ambiente",
+        "Suporte a migrações de banco de dados",
+        "Estrutura de API RESTful"
+      ],
+      "challenges": [
+        "Projetar esquemas de banco de dados eficientes",
+        "Implementar pooling de conexões",
+        "Gerenciar migrações de banco de dados"
+      ],
+      "learnings": [
+        "Recursos avançados do PostgreSQL",
+        "Padrões de ORM e boas práticas",
+        "Otimização de desempenho de banco de dados"
+      ],
+      "stackDescriptions": []
+    },
+    "window-npm-package": {
+      "name": "Pacote NPM Window",
+      "tagline": "",
+      "description": "Um pacote NPM com um <span>addon do Node.js</span> escrito em C++ que integra funções da API do Windows (windows.h). Fornece ferramentas para <span>manipulação avançada do Windows</span>, incluindo envio de mensagens, escrita de valores na memória, capturas de tela, movimentação do mouse, ativação de janelas e outros recursos.",
+      "role": "",
+      "context": "",
+      "fullDescription": "Um pacote NPM que conecta Node.js à API do Windows por addons nativos C++, permitindo manipulação avançada e automação do sistema diretamente em aplicações JavaScript/TypeScript.",
+      "highlights": [],
+      "features": [
+        "Integração com a API do Windows por addons C++",
+        "Manipulação de janelas: primeiro plano, posição e tamanho",
+        "Automação de mouse e teclado",
+        "Recursos de leitura e escrita de memória",
+        "Captura de tela",
+        "Envio de mensagens para o Windows",
+        "Publicado no NPM para facilitar a instalação"
+      ],
+      "challenges": [
+        "Integrar a API do Windows com Node.js de forma segura",
+        "Gerenciar memória na comunicação entre JavaScript e C++",
+        "Garantir compatibilidade entre versões do Windows",
+        "Lidar com permissões e cuidados de segurança"
+      ],
+      "learnings": [
+        "Programação com a API do Windows",
+        "Integração avançada entre C++ e Node.js",
+        "Desenvolvimento e publicação de pacotes NPM",
+        "Conceitos de programação de sistemas"
+      ],
+      "stackDescriptions": []
+    },
+    "capela": {
+      "imageDescriptions": {
+        "/projects/capela-cover.webp": "Celular em perspectiva com a biblioteca de orações do Capela",
+        "/projects/capela.webp": "Tela inicial do Capela, com atalhos e destaques de oração",
+        "/projects/capela-liturgy.webp": "Liturgia diária, com calendário e leitura do dia",
+        "/projects/capela-prayers.webp": "Biblioteca de orações organizada por temas e devoções",
+        "/projects/capela-novenas.webp": "Catálogo de novenas, com destaque para a Novena das Rosas",
+        "/projects/capela-life-plan.webp": "Plano de Vida, com práticas de oração distribuídas ao longo do dia",
+        "/projects/capela-bible.webp": "Bíblia Sagrada, com busca e lista de livros do Novo Testamento",
+        "/projects/capela-confession.webp": "Seção Confissão, com exame de consciência e orientações",
+        "/projects/capela-notes.webp": "Seção Anotações, com abas para registros públicos e privados"
+      },
+      "role": "Desenvolvedor Full-Stack · Fleye",
+      "context": "O Capela reúne liturgia diária, Bíblia, orações, novenas e plano de vida espiritual. Seu ecossistema também inclui um painel web de administração autenticado.",
+      "fullDescription": "",
+      "highlights": [
+        "Contribuí para o desenvolvimento e lançamento do app e de funcionalidades como Liturgia, meditações, novenas e Plano de Vida.",
+        "Reduzi em 56% os erros de crash do aplicativo Capela.",
+        "Melhorei a fluidez e a responsividade, especialmente durante a rolagem no iOS, com as ferramentas de profiling do Xcode."
+      ],
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "stackDescriptions": [],
+      "name": "Capela",
+      "tagline": "Desenvolvimento, lançamento e estabilidade no iOS para um app de oração católica",
+      "description": "Pela Fleye, contribuí para o desenvolvimento e lançamento do Capela, que atende mais de 350 mil usuários, com atuação em funcionalidades, responsividade e estabilidade no iOS."
+    },
+    "ielb-plus": {
+      "imageDescriptions": {
+        "/projects/ielb-plus-cover.webp": "Celular em perspectiva com o player do Hinário Luterano no IELB+",
+        "/projects/ielb-plus-home.webp": "Tela inicial do IELB+ com listas de hinos e livros",
+        "/projects/ielb-plus-library.webp": "Três telas do IELB+ com o catálogo, o player de hinos e os capítulos de um livro",
+        "/projects/ielb-plus-audio-player.webp": "Player de áudio do IELB+ no modo escuro, com capa, controles de reprodução e letra da música",
+        "/projects/ielb-plus-reader.webp": "Leitor de livros do IELB+ nos modos claro e escuro, com ajustes de fonte e tamanho do texto",
+        "/projects/ielb-plus.webp": "Imagem da App Store com a tela inicial do IELB+ em um celular inclinado"
+      },
+      "role": "Desenvolvedor Full-Stack · Fleye",
+      "context": "A plataforma reúne músicas, livros, audiobooks e materiais da IELB e da Editora Concórdia. Seu ecossistema também inclui um painel web de administração autenticado.",
+      "fullDescription": "",
+      "highlights": [
+        "Contribuí amplamente para o desenvolvimento do aplicativo e de suas funcionalidades."
+      ],
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "stackDescriptions": [],
+      "name": "IELB+",
+      "tagline": "Contribuições em funcionalidades para a comunidade luterana",
+      "description": "Pela Fleye, contribuí amplamente para o desenvolvimento do IELB+, aplicativo oficial da Igreja Evangélica Luterana do Brasil."
+    },
+    "int6": {
+      "imageDescriptions": {
+        "/projects/int6-cover.webp": "Celular em perspectiva com a tela de apresentação do provisionamento Wi-Fi no INT6"
+      },
+      "role": "Desenvolvedor Full-Stack · Fleye",
+      "context": "O Int6 - Provisionamento integra-se ao AutoISP para apoiar instalações GPON e L3 e o provisionamento de conexões em campo.",
+      "fullDescription": "",
+      "highlights": [
+        "Implementei o sistema de tradução do aplicativo de provisionamento para técnicos."
+      ],
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "stackDescriptions": [],
+      "name": "INT6 · Provisionamento",
+      "tagline": "Sistema de tradução para um app de técnicos de campo",
+      "description": "Pela Fleye, implementei o sistema de tradução do aplicativo de provisionamento da INT6, utilizado por técnicos de campo."
+    }
+  },
+  "technologyLabels": {
+    "C": "C",
+    "Unix": "Unix",
+    "Backend": "Backend",
+    "Makefile": "Makefile",
+    "Bash": "Bash",
+    "Data Structures": "Estruturas de dados",
+    "Static Libraries": "Bibliotecas estáticas",
+    "Dynamic Libraries": "Bibliotecas dinâmicas",
+    "Logs": "Logs",
+    "Google Test": "Google Test",
+    "Error Handler": "Tratamento de erros",
+    "Valgrind": "Valgrind",
+    "GDB": "GDB",
+    "C++": "C++",
+    "Node.js": "Node.js",
+    "Electron": "Electron",
+    "Node Addons": "Addons do Node.js",
+    "Windows": "Windows",
+    "Hardware": "Hardware",
+    "Npm Package": "Pacote NPM",
+    "Firebase": "Firebase",
+    "Javascript": "JavaScript",
+    "Controller": "Controller",
+    "Authentication": "Autenticação",
+    "CRUD": "CRUD",
+    "Postgres": "Postgres",
+    "PG": "PG",
+    "Express": "Express",
+    "Environment": "Ambiente",
+    "Sequelize": "Sequelize",
+    "NPM Package": "Pacote NPM",
+    "Memory": "Memória",
+    "Window Manipulation": "Manipulação de janelas",
+    "React": "React",
+    "Material UI": "Material UI",
+    "Styled-Components": "Styled-Components",
+    "TypeScript": "TypeScript",
+    "Tailwind CSS": "Tailwind CSS",
+    "Next.js": "Next.js",
+    "Oracle Cloud": "Oracle Cloud",
+    "React Native": "React Native",
+    "Web Scraping": "Web Scraping",
+    "Expo": "Expo"
+  }
+}

@@ -1,26 +1,32 @@
 "use client";
 
+import Image, { type ImageProps } from "next/image";
 import { useState } from "react";
-import Image, { ImageProps } from "next/image";
 
-export default function ImageWithSkeleton(props: ImageProps) {
-  const [loaded, setLoaded] = useState(false);
+const ImageWithSkeleton = ({ alt, onLoad, onError, ...imageProps }: ImageProps) => {
+  // State Hooks
+  const [isLoading, setIsLoading] = useState(true);
 
+  // Callbacks
+  const handleLoad: NonNullable<ImageProps["onLoad"]> = (event) => {
+    setIsLoading(false);
+    onLoad?.(event);
+  };
+
+  const handleError: NonNullable<ImageProps["onError"]> = (event) => {
+    setIsLoading(false);
+    onError?.(event);
+  };
+
+  // Render
   return (
     <>
-      {!loaded && (
-        <div className="absolute inset-0 bg-white/[0.04] animate-pulse" />
+      {isLoading && (
+        <div aria-hidden="true" className="absolute inset-0 bg-[var(--theme-card-muted)] opacity-10 motion-safe:animate-pulse" />
       )}
-      <Image
-        {...props}
-        onLoad={(e) => {
-          setLoaded(true);
-          if (typeof props.onLoad === "function") {
-            props.onLoad(e);
-          }
-        }}
-        preload={true}
-      />
+      <Image {...imageProps} alt={alt} onLoad={handleLoad} onError={handleError} />
     </>
   );
-}
+};
+
+export default ImageWithSkeleton;

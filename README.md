@@ -14,7 +14,36 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3001](http://localhost:3001) with your browser to see the result.
+
+To run the private typography preview, extract GT Planar Regular Trial outside the repository and start the server on loopback with the extracted font path.
+
+```bash
+PORTFOLIO_PREVIEW_FONT_PATH="/absolute/path/to/GT-Planar-Regular-Trial.otf" npm run dev -- --hostname 127.0.0.1
+```
+
+Righteous is bundled locally and its license is available in `public/fonts/Righteous-OFL.txt`. The private preview uses the trial for supported ASCII glyphs and Arial for the accented glyphs the trial omits. The distributable build uses Raleway for body text.
+
+## Projects and languages
+
+Home, Projects, Timeline, and Contact are available under `/pt` and `/en`. The URL determines the language of each page. At `/`, the site uses the preference saved by the language selector, then the browser language, with Portuguese as the fallback. Unrecognized page paths return 404.
+
+Projects renders the full catalog, with professional work before learning projects. The home links to `/{locale}/Projects#professional`. Professional project dialogs can be opened directly at `/{locale}/Projects#{id}`.
+
+To add an app or project, add its metadata to `PROJECTS` in `src/app/[locale]/Projects/constants.ts` and add its copy under the same ID in both project locale files. Use a unique lowercase ID with hyphens and classify the entry as `professional` or `learning`. Add local images under `public/projects/` when available, and set `images` to an empty array for a project without images. The links are independent, so a professional project can list only its site with `kind: "product"`.
+
+- Typed translation hook: `src/services/i18n/hooks/useTranslation.ts`.
+- Shared UI copy: `src/services/i18n/locales/{pt,en}.json`.
+- Project copy: `src/app/[locale]/Projects/locales/{pt,en}.json`.
+- Experience copy: `src/app/[locale]/Timeline/locales/{pt,en}.json`, keyed by stable event IDs.
+- Language negotiation for `/`: `src/proxy.ts` and `src/services/i18n/utils.ts`.
+- HTML language and static locale generation: `src/app/[locale]/layout.tsx`.
+
+The resume download follows the active language. Public professional facts remain subject to `AGENTS.md`; local edits do not publish changes to LinkedIn.
+
+## Verification
+
+Run `npm run typecheck` and `npm test` for TypeScript and focused locale, metadata, catalog, and translation-preservation checks. Run `npm run test:routing` after a production build to check route statuses, rendered languages, and static generation. `npm run lint` uses ESLint's flat configuration.
 
 ## Resume
 
@@ -25,7 +54,3 @@ npm run resume:build
 ```
 
 Docker is the only LaTeX runtime dependency on the host. The `.tex` sources stay locally under `resume/`, are Git-ignored because this repository is public, and are not served by the Next.js application.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

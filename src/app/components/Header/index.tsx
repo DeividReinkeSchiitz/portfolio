@@ -1,106 +1,64 @@
 "use client";
 
-import React, { useState } from "react";
-import {
-  motion,
-  useScroll,
-  useMotionValueEvent,
-  LayoutGroup,
-} from "framer-motion";
+import { useState } from "react";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { usePathname } from "next/navigation";
-import NavItem from "./NavItem";
-import MobileMenu from "./MobileMenu";
+import { useTranslation } from "@/services/i18n";
+import { getLocalizedPath, normalizeLocale } from "@/services/i18n/utils";
+import NavItem from "./Components/NavItem";
+import MobileMenu from "./Components/MobileMenu";
+import LanguageSelector from "./Components/LanguageSelector";
+import ThemeSelector from "./Components/ThemeSelector";
 import { NAV_LINKS } from "./constants";
+import type { HeaderProps, NavigationItem } from "./types";
 
-interface HeaderProps {
-  className?: string;
-  style?: React.CSSProperties;
-}
+const Header = ({ className, style }: HeaderProps) => {
+  // Translation
+  const { t, i18n } = useTranslation();
 
-function Header({ className, style }: HeaderProps) {
+  // Navigation
   const currentPath = usePathname();
-  const { scrollY } = useScroll();
-  const [scrolled, setScrolled] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 32);
+  // State Hooks
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Custom Hooks
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (latest) => setIsScrolled(latest > 32));
+
+  // Derived/Memoized
+  const locale = normalizeLocale(i18n.resolvedLanguage) ?? "pt";
+  const items: NavigationItem[] = NAV_LINKS.map((link) => {
+    const href = getLocalizedPath(link.href, locale);
+    return { href, label: t(link.labelKey), isActive: currentPath === href };
   });
 
-  /* Entrance: whole bar drops in + fades */
-  const barVariants = {
-    hidden: { opacity: 0, y: -20, filter: "blur(6px)" },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] as const },
-    },
-  };
-
+  // Render
   return (
     <motion.header
-      variants={barVariants}
-      initial="hidden"
-      animate="visible"
-      className={`fixed top-0 left-0 w-full z-50 p-3 sm:p-5 ${className ?? ""}`}
+      initial={{ opacity: 0, y: -16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className={`fixed left-0 top-0 z-50 w-full p-4 ${className ?? ""}`}
       style={style}
     >
-      <LayoutGroup>
-        <motion.nav
-          layout
-          className={`
-            relative flex w-full mx-auto max-w-2xl items-center justify-between sm:justify-evenly
-            rounded-2xl px-3 py-2 sm:px-2 sm:py-2.5
-            transition-all duration-500 ease-out
-            ${
-              scrolled
-                ? "bg-black/20 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,199,255,0.04)]"
-                : "bg-white/[0.02] backdrop-blur-xl"
-            }
-          `}
-          transition={{ layout: { duration: 0.3 } }}
-        >
-          {/* Accent top-edge glow — visible only when scrolled */}
-          <motion.span
-            aria-hidden
-            className="pointer-events-none absolute -top-px left-1/2 -translate-x-1/2 h-[1px] rounded-full bg-gradient-to-r from-transparent via-[var(--blue)] to-transparent"
-            initial={{ width: "0%" }}
-            animate={{
-              width: scrolled ? "60%" : "0%",
-              opacity: scrolled ? 0.5 : 0,
-            }}
-            transition={{ duration: 0.6, ease: "easeInOut" }}
-          />
-
-          {/* Desktop nav items */}
-          <div className="hidden sm:flex items-center gap-1">
-            {NAV_LINKS.map((link, i) => (
-              <NavItem
-                key={link.href}
-                href={link.href}
-                label={link.label}
-                isActive={currentPath === link.href}
-                index={i}
-              />
-            ))}
-          </div>
-
-          {/* Mobile: brand hint + hamburger */}
-          <MobileMenu>
-            {NAV_LINKS.map((link, i) => (
-              <NavItem
-                key={link.href}
-                href={link.href}
-                label={link.label}
-                isActive={currentPath === link.href}
-                index={i}
-              />
-            ))}
-          </MobileMenu>
-        </motion.nav>
-      </LayoutGroup>
+      <nav
+        aria-label={t("common.navigationLabel")}
+        className={`relative mx-auto flex w-full max-w-3xl items-center justify-between gap-2 rounded-2xl border border-[var(--theme-muted)] bg-[var(--theme-page)] px-3 py-2 text-[var(--theme-ink)] transition-shadow sm:gap-4 sm:px-4 ${
+          isScrolled ? "shadow-md" : ""
+        }`}
+      >
+        <div className="hidden items-center gap-1 sm:flex">
+          {items.map((item, index) => <NavItem key={item.href} {...item} index={index} />)}
+        </div>
+        <MobileMenu key={currentPath} items={items} />
+        <div className="flex items-center gap-2">
+          <ThemeSelector />
+          <LanguageSelector />
+        </div>
+      </nav>
     </motion.header>
   );
-}
+};
 
 export default Header;

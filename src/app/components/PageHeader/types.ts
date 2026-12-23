@@ -1,11 +1,14 @@
 export interface IconConfig {
   src: string;
-  alt: string;
   className: string;
+}
+
+export interface FloatingIconsProps {
+  icons: readonly IconConfig[];
 }
 
 export interface PageHeaderProps {
   description: string;
   title: string;
-  icons?: IconConfig[];
+  icons?: readonly IconConfig[];
 }
