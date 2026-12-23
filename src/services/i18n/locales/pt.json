@@ -51,7 +51,7 @@
     },
     "Projects/ielb-plus": {
       "title": "IELB+ · Estudo de caso",
-      "description": "Explore o gerador de PDFs do IELB+ na AWS e o importador em NestJS. Simule consultas por lote no MongoDB e a retomada de um CSV após uma falha."
+      "description": "Explore a geração de PDFs na AWS e a importação em lotes do IELB+. Simule pedidos simultâneos no MongoDB e a retomada de um plano de leitura."
     },
     "Timeline": {
       "title": "Experiência",

@@ -347,7 +347,7 @@ test("home projects action lands on the localized professional section", async (
   }
 });
 
-test("IELB+ links the catalog to the PDF previews, AWS paths, pagination and batch imports", async () => {
+test("IELB+ links the catalog to PDF generation, batch imports and reading plans", async () => {
   for (const { locale } of LOCALES) {
     const path = `/${locale}/Projects/ielb-plus`;
     const catalog = await getHtml(`/${locale}/Projects`);
@@ -358,7 +358,7 @@ test("IELB+ links the catalog to the PDF previews, AWS paths, pagination and bat
     const study = await getHtml(path);
     const main = study.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
     assert.ok(main);
-    const chapters = ["documentos", "arquitetura", "paginacao", "lotes"];
+    const chapters = ["documentos", "arquitetura", "paginacao", "lotes", "planos"];
     assert.deepEqual([...main.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id), chapters);
     for (const id of chapters) assert.ok(main.includes(`href="#${id}"`));
     assert.ok(main.split("</header>")[0].includes('href="#arquitetura"'));
@@ -378,6 +378,16 @@ test("IELB+ links the catalog to the PDF previews, AWS paths, pagination and bat
     for (const label of [...controls, "MongoDB", "CSV", "JSONL", "$in"]) assert.ok(imports.includes(label), label);
     assert.ok(imports.includes('max="2000"'));
     assert.equal((main.match(/type="range"/g) ?? []).length, 2);
+
+    const plans = main.match(/<section\b[^>]*id="planos"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(plans);
+    assert.ok(plans.includes('id="continuar"'));
+    const planLabels = locale === "pt"
+      ? ["Planos de leitura", "4 pedidos", "Reenvio", "Saída", "Retorno", "Falha", "Restaurar exemplo", "O descanso"]
+      : ["Reading plans", "4 requests", "Retry", "Leave", "Resume", "Failure", "Reset example", "Rest"];
+    for (const label of [...planLabels, "HTTP 201", "MongoDB"]) assert.ok(plans.includes(label), label);
+    assert.equal((plans.match(/role="switch"/g) ?? []).length, 5);
+    assert.equal((plans.match(/aria-checked="true"/g) ?? []).length, 3);
   }
 });
 

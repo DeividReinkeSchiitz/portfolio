@@ -388,14 +388,15 @@
       "fullDescription": "",
       "highlights": [
         "Na equipe do IELB+, desenvolvemos a exportação de liturgias em PDF com orientações específicas para o pastor e conteúdo compartilhado com a congregação.",
-        "Implementei a importação de modelos de seção por CSV, com consultas em lotes no MongoDB e verificação dos registros já salvos ao retomar a execução."
+        "Implementei a importação de modelos de seção por CSV, com consultas em lotes no MongoDB e verificação dos registros já salvos ao retomar a execução.",
+        "Nos planos de leitura, tratei pedidos simultâneos para evitar participações duplicadas e implementei a retomada pelo último devocional aberto."
       ],
       "features": [],
       "challenges": [],
       "learnings": [],
       "stackDescriptions": [],
       "name": "IELB+",
-      "tagline": "PDFs na AWS e importação em lotes no MongoDB",
+      "tagline": "PDFs na AWS, importação em lotes e planos de leitura",
       "description": "Na Fleye, trabalhei no IELB+, aplicativo oficial da Igreja Evangélica Luterana do Brasil. Uma mesma liturgia pode virar slides para projeção ou um folheto para impressão."
     },
     "int6": {

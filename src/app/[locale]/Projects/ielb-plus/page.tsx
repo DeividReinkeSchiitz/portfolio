@@ -12,6 +12,8 @@ import Cover from "./Components/Cover";
 import Documents from "./Components/Documents";
 import ImportRecovery from "./Components/ImportRecovery";
 import Pagination from "./Components/Pagination";
+import PlanParticipation from "./Components/PlanParticipation";
+import ReadingSequence from "./Components/ReadingSequence";
 import english from "./locales/en.json";
 import portuguese from "./locales/pt.json";
 import styles from "./styles.module.css";
@@ -29,7 +31,7 @@ const IelbPlus = async ({ params }: LocaleRouteProps) => {
   if (!project) notFound();
 
   const copy = locale === "pt" ? portuguese : english;
-  const { documents, architecture, pagination, batches } = copy;
+  const { documents, architecture, pagination, batches, plans } = copy;
   const back = getLocalizedPath("Projects#professional", locale);
   const story = project.links.find(({ kind }) => kind === "product");
   const chapters = [
@@ -37,6 +39,7 @@ const IelbPlus = async ({ params }: LocaleRouteProps) => {
     { id: "arquitetura", label: architecture.nav },
     { id: "paginacao", label: pagination.nav },
     { id: "lotes", label: batches.nav },
+    { id: "planos", label: plans.title },
   ];
 
   return (
@@ -113,10 +116,30 @@ const IelbPlus = async ({ params }: LocaleRouteProps) => {
               <p>{batches.write}</p>
             </div>
           </div>
-          <h3 id="retomada" className={styles.recovery}>{batches.resumeTitle}</h3>
+          <h3 id="retomada" className={styles.subheading}>{batches.resumeTitle}</h3>
           <p>{batches.resume}</p>
           <ImportRecovery copy={batches.recovery} />
           <p>{batches.result}</p>
+        </section>
+
+        <section className={styles.chapter} id="planos">
+          <h2><span>05</span>{plans.title}</h2>
+          <p>{plans.lead}</p>
+          <PlanParticipation copy={plans.participation} />
+          <div className={styles.notes}>
+            <div>
+              <h3>{plans.uniqueTitle}</h3>
+              <p>{plans.unique}</p>
+            </div>
+            <div>
+              <h3>{plans.countTitle}</h3>
+              <p>{plans.count}</p>
+            </div>
+          </div>
+          <h3 id="continuar" className={styles.subheading}>{plans.resumeTitle}</h3>
+          <p>{plans.resume}</p>
+          <ReadingSequence copy={plans.sequence} />
+          <p>{plans.completion}</p>
         </section>
       </article>
       <footer className={styles.end}>

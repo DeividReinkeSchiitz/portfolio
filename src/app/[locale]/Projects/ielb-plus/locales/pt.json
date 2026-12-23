@@ -1,7 +1,7 @@
 {
   "back": "Voltar aos projetos",
   "caseStudy": "Estudo de caso",
-  "intro": "Na Fleye, desenvolvi o importador de modelos de seção do IELB+. Com esses modelos, a equipe monta liturgias e pode gerar slides e folhetos em PDF na AWS.",
+  "intro": "Na Fleye, desenvolvi o importador em lotes e as regras de participação nos planos de leitura do IELB+. A plataforma também gera slides e folhetos de culto em PDF na AWS.",
   "chapters": "Neste estudo",
   "product": "IELB+ na Fleye",
   "top": "Voltar ao topo",
@@ -171,5 +171,90 @@
       }
     },
     "result": "A retomada é manual. O registro de progresso ajuda a investigar a falha, mas é a comparação com o banco que decide o que fazer. Confiro o autor, o conteúdo e os demais campos importados. Trocar a ordem das categorias mantém a correspondência. Mudar uma categoria gera conflito."
+  },
+  "plans": {
+    "title": "Planos de leitura",
+    "lead": "O que acontece se o app pedir quatro vezes para iniciar o mesmo plano? Escrevi um teste de ponta a ponta que envia os quatro pedidos ao mesmo tempo para um único leitor. Todos recebem uma resposta de sucesso, mas apenas uma participação é criada.",
+    "participation": {
+      "title": "Um leitor, um plano",
+      "label": "Cenário de participação",
+      "record": "1 participação",
+      "active": "Ativa",
+      "inactive": "Inativa",
+      "count": "Contador do plano",
+      "recount": "Recontar ativos",
+      "repeat": "Simular falha de novo",
+      "join": {
+        "label": "Início",
+        "requests": "4 pedidos",
+        "action": "Iniciar o plano",
+        "title": "Quatro respostas HTTP 201, um único incremento",
+        "body": "Os pedidos disputam o mesmo par de leitor e plano. Uma criação vence. Ao detectar uma chave duplicada, a API busca a participação que já foi criada e a devolve sem somar de novo."
+      },
+      "retry": {
+        "label": "Reenvio",
+        "requests": "1 reenvio",
+        "action": "Iniciar de novo",
+        "title": "O leitor já participa",
+        "body": "Se o app repetir o pedido, a API devolve a participação ativa. O total e a data de ativação permanecem iguais."
+      },
+      "leave": {
+        "label": "Saída",
+        "requests": "2 pedidos",
+        "action": "Sair do plano",
+        "title": "Só a primeira saída desconta um leitor",
+        "body": "A atualização só altera uma participação ativa. O segundo pedido encontra o registro inativo e mantém o contador em zero."
+      },
+      "resume": {
+        "label": "Retorno",
+        "requests": "1 pedido",
+        "action": "Retomar o plano",
+        "title": "O mesmo registro volta a ficar ativo",
+        "body": "A API reativa a participação existente e atualiza a data de ativação. O leitor volta à contagem sem perder a referência ao último devocional aberto."
+      },
+      "failure": {
+        "label": "Falha",
+        "requests": "1 pedido",
+        "action": "Sair do plano",
+        "title": "O leitor saiu, mas o contador ainda mostra um",
+        "body": "Neste cenário de teste, a gravação da saída funcionou e a atualização do total falhou. A API registra o erro e mantém a saída. Compare o contador com as participações ativas."
+      },
+      "repaired": {
+        "requests": "1 recontagem",
+        "action": "Conferir ativos",
+        "title": "A recontagem encontra zero participantes ativos",
+        "body": "A rotina separada de reconciliação compara o total salvo com os registros ativos e corrige a divergência. Se os valores já coincidirem, mantém o contador como está."
+      }
+    },
+    "uniqueTitle": "Como evitei duplicatas",
+    "unique": "Criei um índice único no MongoDB para o par leitor e plano. Para sair ou voltar, a atualização exige o estado anterior esperado. A API só tenta alterar o contador quando a participação muda de estado. Isso torna os pedidos repetidos idempotentes.",
+    "countTitle": "Por que guardar o total?",
+    "count": "O app pode mostrar quantas pessoas participam sem recontar os registros a cada consulta. Como a participação e o contador são gravados separadamente, implementei uma rotina que confere um plano específico ou percorre os planos em lotes de 100.",
+    "resumeTitle": "Em qual leitura o app deve abrir?",
+    "resume": "A equipe editorial define a ordem dos devocionais no painel. Na API, filtro os que estão disponíveis e recupero a ordem definida antes de paginar. Quando o leitor volta, o app procura o último devocional aberto nessa sequência.",
+    "sequence": {
+      "title": "Simule uma mudança no plano",
+      "reset": "Restaurar exemplo",
+      "caption": "Neste exemplo, o leitor concluiu os itens 2 e 5 e abriu o 3 por último. Mude o item 3 para rascunho e veja onde a leitura recomeça.",
+      "editor": "Ordem no painel",
+      "preview": "Visão do leitor",
+      "published": "Publicado",
+      "draft": "Rascunho",
+      "names": {
+        "promise": "A promessa",
+        "path": "O caminho",
+        "rest": "O descanso",
+        "seed": "A semente",
+        "light": "A luz"
+      },
+      "continue": "Continuar em",
+      "empty": "Sem leituras disponíveis",
+      "progress": "Concluídos",
+      "complete": "Plano concluído",
+      "last": "O último devocional aberto continua disponível.",
+      "fallback": "O último devocional saiu da lista. O app abre o primeiro disponível, mesmo que já tenha sido lido.",
+      "none": "Sem devocionais disponíveis, a lista fica vazia e o plano continua incompleto."
+    },
+    "completion": "Abrir um devocional salva a posição de leitura. Para decidir se o plano terminou, cruzo a lista completa de conteúdos disponíveis com as atividades concluídas pelo leitor. O plano precisa ter pelo menos um devocional disponível e todos precisam estar concluídos."
   }
 }

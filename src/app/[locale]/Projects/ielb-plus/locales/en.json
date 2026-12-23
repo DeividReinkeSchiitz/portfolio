@@ -1,7 +1,7 @@
 {
   "back": "Back to projects",
   "caseStudy": "Case study",
-  "intro": "At Fleye, I built the section template importer for IELB+. Editors use these templates to assemble services and can generate PDF slides and leaflets on AWS.",
+  "intro": "At Fleye, I built batch imports and reading plan enrollment for IELB+. The platform also generates PDF slides and leaflets for church services on AWS.",
   "chapters": "In this study",
   "product": "IELB+ at Fleye",
   "top": "Back to top",
@@ -171,5 +171,90 @@
       }
     },
     "result": "An operator restarts the import manually. The log helps diagnose the failure, while a fresh database comparison determines what to do. I check the author, content and other imported fields. Reordering categories still counts as a match. Changing a category creates a conflict."
+  },
+  "plans": {
+    "title": "Reading plans",
+    "lead": "What happens if the app asks to start the same plan four times? I wrote an end-to-end test that sends four concurrent requests for a single reader. All four succeed, yet the database stores just one enrollment.",
+    "participation": {
+      "title": "One reader, one plan",
+      "label": "Enrollment scenario",
+      "record": "1 enrollment",
+      "active": "Active",
+      "inactive": "Inactive",
+      "count": "Plan counter",
+      "recount": "Recount active readers",
+      "repeat": "Simulate failure again",
+      "join": {
+        "label": "Start",
+        "requests": "4 requests",
+        "action": "Start the plan",
+        "title": "Four HTTP 201 responses, one increment",
+        "body": "The requests compete for the same reader and plan pair. One insert succeeds. On a duplicate key, the API fetches the enrollment that already exists and returns it without incrementing the counter again."
+      },
+      "retry": {
+        "label": "Retry",
+        "requests": "1 retry",
+        "action": "Start again",
+        "title": "The reader is already enrolled",
+        "body": "If the app repeats the request, the API returns the active enrollment. The participant count and activation date stay the same."
+      },
+      "leave": {
+        "label": "Leave",
+        "requests": "2 requests",
+        "action": "Leave the plan",
+        "title": "Only the first request subtracts a reader",
+        "body": "Only an active enrollment can be deactivated. The second request finds an inactive record and leaves the counter at zero."
+      },
+      "resume": {
+        "label": "Resume",
+        "requests": "1 request",
+        "action": "Resume the plan",
+        "title": "The same record becomes active again",
+        "body": "The API reactivates the existing enrollment and updates its activation date. The reader counts again and keeps the reference to the last devotional opened."
+      },
+      "failure": {
+        "label": "Failure",
+        "requests": "1 request",
+        "action": "Leave the plan",
+        "title": "The reader left, but the counter still shows one",
+        "body": "In this test scenario, the database saved the departure but the counter update failed. The API logs the error and keeps the enrollment inactive. Compare the count with the active records."
+      },
+      "repaired": {
+        "requests": "1 recount",
+        "action": "Check active records",
+        "title": "The recount finds zero active readers",
+        "body": "A separate reconciliation routine compares the stored count with active records and corrects the mismatch. If the values already agree, the routine leaves the counter unchanged."
+      }
+    },
+    "uniqueTitle": "How I prevented duplicates",
+    "unique": "I created a unique MongoDB index on the reader and plan pair. Leaving or rejoining requires the expected prior state. The API only attempts to change the count on a real transition. That makes repeated requests idempotent.",
+    "countTitle": "Why store a count?",
+    "count": "The app can show the number of readers without recounting enrollments on every request. Since the record and the counter are written separately, I built a reconciliation routine that checks a single plan or scans plans in batches of 100.",
+    "resumeTitle": "Where should the app reopen?",
+    "resume": "Editors set the order of devotionals in the admin panel. In the API, I filter for available items and restore that order before pagination. When readers come back, the app looks for the last devotional they opened in that sequence.",
+    "sequence": {
+      "title": "Try editing the plan",
+      "reset": "Reset example",
+      "caption": "In this example, the reader finished items 2 and 5 and last opened item 3. Switch item 3 to draft and see where reading resumes.",
+      "editor": "Editorial order",
+      "preview": "Reader view",
+      "published": "Published",
+      "draft": "Draft",
+      "names": {
+        "promise": "The promise",
+        "path": "The path",
+        "rest": "Rest",
+        "seed": "The seed",
+        "light": "The light"
+      },
+      "continue": "Continue with",
+      "empty": "No readings available",
+      "progress": "Completed",
+      "complete": "Plan complete",
+      "last": "The last devotional opened is still available.",
+      "fallback": "The last devotional is no longer listed. The app opens the first available item, even if the reader has finished it.",
+      "none": "Without available devotionals, the list stays empty and the plan remains incomplete."
+    },
+    "completion": "Opening a devotional saves the reader’s place. To determine whether a plan is complete, I compare the full list of available content with the reader’s completed activities. At least one devotional must be available and all available devotionals must be complete."
   }
 }

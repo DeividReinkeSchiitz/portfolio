@@ -51,7 +51,7 @@
     },
     "Projects/ielb-plus": {
       "title": "IELB+ · Case study",
-      "description": "Explore PDF generation on AWS and the NestJS importer for IELB+. Simulate batched MongoDB lookups and see how a CSV import resumes after a failed acknowledgement."
+      "description": "Explore PDF generation on AWS and batch imports in IELB+. Simulate concurrent enrollments in MongoDB and see how readers resume a reading plan."
     },
     "Timeline": {
       "title": "Experience",
