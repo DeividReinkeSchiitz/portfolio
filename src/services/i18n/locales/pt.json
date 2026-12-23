@@ -51,7 +51,7 @@
     },
     "Projects/ielb-plus": {
       "title": "IELB+ · Estudo de caso",
-      "description": "Como o IELB+ gera slides e folhetos em PDF para o pastor e a congregação. Explore a arquitetura com NestJS, AWS Lambda e Chromium e simule a paginação dos diálogos."
+      "description": "Explore o gerador de PDFs do IELB+ na AWS e o importador em NestJS. Simule consultas por lote no MongoDB e a retomada de um CSV após uma falha."
     },
     "Timeline": {
       "title": "Experiência",

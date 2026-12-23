@@ -1,7 +1,7 @@
 {
   "back": "Voltar aos projetos",
   "caseStudy": "Estudo de caso",
-  "intro": "Na Fleye, participei do desenvolvimento do IELB+. Nosso gerador de PDFs na AWS transforma uma liturgia em slides e folhetos para o pastor e a congregação.",
+  "intro": "Na Fleye, desenvolvi o importador de modelos de seção do IELB+. Com esses modelos, a equipe monta liturgias e pode gerar slides e folhetos em PDF na AWS.",
   "chapters": "Neste estudo",
   "product": "IELB+ na Fleye",
   "top": "Voltar ao topo",
@@ -93,5 +93,83 @@
     "measureTitle": "A estimativa e a página real",
     "measure": "O gerador estima as quebras de linha e testa os tamanhos de fonte na área disponível de 1.664 × 732 pixels. Mesmo assim, duas frases com o mesmo número de letras podem ocupar larguras diferentes.",
     "check": "Antes de imprimir o PDF, o Chromium mede o conteúdo renderizado. Se ele ultrapassa a altura do slide, o gerador move o último bloco para o início do próximo, mantendo a ordem de leitura. Se uma fala sozinha for grande demais, ele a divide em trechos."
+  },
+  "batches": {
+    "nav": "Importação em lotes",
+    "title": "Processamento em lotes",
+    "lead": "Uma oração pode fazer parte de muitos cultos. Para que a equipe editorial pudesse reutilizá-la, desenvolvi um comando em NestJS que converte cada linha de um CSV em um modelo de seção. Antes de criar os rascunhos, o importador precisa descobrir quais modelos já existem.",
+    "lookups": {
+      "title": "Quantas consultas ao MongoDB?",
+      "presets": "Exemplos de quantidade de nomes",
+      "name": "Nome no CSV",
+      "names": "Nomes no CSV",
+      "query": "Consulta",
+      "queries": "Consultas",
+      "range": "Quantidade de nomes distintos",
+      "last": "Último lote",
+      "unit": "nomes",
+      "single": "nome",
+      "key": "Cada ponto representa um nome. Cada quadrado agrupa até 100.",
+      "note": "Compare 100 e 101 nomes. O teste do importador verifica 20 consultas para 2.000 nomes distintos. A contagem inclui apenas a busca dos modelos existentes."
+    },
+    "readTitle": "Como limitei as consultas",
+    "read": "Reuni as categorias distintas e consultei até cinco delas em paralelo. Para os modelos, usei o operador $in do MongoDB com até 100 nomes por consulta. O comando lê um lote por vez e solicita apenas os campos usados na comparação.",
+    "writeTitle": "Por que gravar um por vez?",
+    "write": "Se uma gravação falhar, preciso saber até onde o comando chegou. Por isso, registro o resultado de cada linha em um arquivo JSONL antes de avançar. Entre duas criações, o comando aguarda 100 ms por padrão. Esse intervalo é configurável.",
+    "resumeTitle": "O banco salvou, mas a resposta se perdeu",
+    "resume": "Um erro de conexão pode ocorrer depois que o MongoDB salvou o rascunho. Nesse caso, repetir a gravação às cegas pode duplicá-lo. Modelei esse cenário em um teste e separei a conferência dos registros da etapa de escrita.",
+    "recovery": {
+      "title": "Retomada da importação",
+      "label": "Cenários de importação",
+      "command": "Comando NestJS",
+      "template": "Modelo",
+      "database": "No banco",
+      "action": "No importador",
+      "opening": "Abertura",
+      "greeting": "Saudação",
+      "prayer": "Oração",
+      "statuses": {
+        "absent": "Ausente",
+        "saved": "Salvo",
+        "different": "Diferente",
+        "planned": "A criar",
+        "confirmed": "Confirmado",
+        "unknown": "Sem confirmação",
+        "pending": "Pendente",
+        "skipped": "Ignorado",
+        "created": "Criado",
+        "conflict": "Conflito",
+        "blocked": "Bloqueado"
+      },
+      "preview": {
+        "label": "Prévia",
+        "request": "Consultar 3 nomes",
+        "response": "Nenhum existente",
+        "title": "Três rascunhos previstos",
+        "body": "No modo --dry-run, o comando valida o arquivo, o autor e as categorias. Neste exemplo, os três modelos são novos. A execução termina sem gravar."
+      },
+      "lost": {
+        "label": "Falha",
+        "request": "Gravar Saudação",
+        "response": "Confirmação perdida",
+        "title": "Dois salvos, um confirmado",
+        "body": "O banco salvou a Saudação, mas a resposta se perdeu. O comando registra a falha e para antes da Oração. A Abertura já estava confirmada."
+      },
+      "resume": {
+        "label": "Retomada",
+        "request": "Conferir o mesmo CSV",
+        "response": "Dois modelos iguais",
+        "title": "Só a Oração precisa ser criada",
+        "body": "Ao executar o arquivo de novo, o comando encontra a Abertura e a Saudação com os mesmos dados. Preserva as duas e cria apenas o rascunho que faltava."
+      },
+      "conflict": {
+        "label": "Conflito",
+        "request": "Conferir CSV alterado",
+        "response": "Saudação divergente",
+        "title": "Nenhuma nova gravação",
+        "body": "Se a Saudação mudou no CSV após a falha, o mesmo nome agora aponta para outro conteúdo. A conferência bloqueia a importação inteira antes de criar a Oração ou sobrescrever um modelo."
+      }
+    },
+    "result": "A retomada é manual. O registro de progresso ajuda a investigar a falha, mas é a comparação com o banco que decide o que fazer. Confiro o autor, o conteúdo e os demais campos importados. Trocar a ordem das categorias mantém a correspondência. Mudar uma categoria gera conflito."
   }
 }

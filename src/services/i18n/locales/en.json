@@ -51,7 +51,7 @@
     },
     "Projects/ielb-plus": {
       "title": "IELB+ · Case study",
-      "description": "How IELB+ generates PDF slides and leaflets for pastors and congregations. Explore the NestJS, AWS Lambda and Chromium architecture and simulate dialogue pagination."
+      "description": "Explore PDF generation on AWS and the NestJS importer for IELB+. Simulate batched MongoDB lookups and see how a CSV import resumes after a failed acknowledgement."
     },
     "Timeline": {
       "title": "Experience",

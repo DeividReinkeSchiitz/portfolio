@@ -347,7 +347,7 @@ test("home projects action lands on the localized professional section", async (
   }
 });
 
-test("IELB+ links the catalog to the PDF previews, AWS paths and dialogue simulator", async () => {
+test("IELB+ links the catalog to the PDF previews, AWS paths, pagination and batch imports", async () => {
   for (const { locale } of LOCALES) {
     const path = `/${locale}/Projects/ielb-plus`;
     const catalog = await getHtml(`/${locale}/Projects`);
@@ -358,7 +358,7 @@ test("IELB+ links the catalog to the PDF previews, AWS paths and dialogue simula
     const study = await getHtml(path);
     const main = study.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
     assert.ok(main);
-    const chapters = ["documentos", "arquitetura", "paginacao"];
+    const chapters = ["documentos", "arquitetura", "paginacao", "lotes"];
     assert.deepEqual([...main.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id), chapters);
     for (const id of chapters) assert.ok(main.includes(`href="#${id}"`));
     assert.ok(main.split("</header>")[0].includes('href="#arquitetura"'));
@@ -369,7 +369,15 @@ test("IELB+ links the catalog to the PDF previews, AWS paths and dialogue simula
     for (const label of [...labels, "NestJS", "AWS Lambda", "Chromium", "Amazon S3", "AWS CDK"]) {
       assert.ok(main.includes(label), label);
     }
-    assert.ok(main.includes('type="range"'));
+    const imports = main.match(/<section\b[^>]*id="lotes"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(imports);
+    assert.ok(imports.includes('id="retomada"'));
+    const controls = locale === "pt"
+      ? ["2.000", "Prévia", "Falha", "Retomada", "Conflito", "Sem confirmação"]
+      : ["2,000", "Dry run", "Failure", "Resume", "Conflict", "Unconfirmed"];
+    for (const label of [...controls, "MongoDB", "CSV", "JSONL", "$in"]) assert.ok(imports.includes(label), label);
+    assert.ok(imports.includes('max="2000"'));
+    assert.equal((main.match(/type="range"/g) ?? []).length, 2);
   }
 });
 

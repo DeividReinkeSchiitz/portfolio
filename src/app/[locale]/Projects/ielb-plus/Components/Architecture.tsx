@@ -92,7 +92,7 @@ const Architecture = ({ copy }: { copy: Diagram }) => {
   ];
 
   return (
-    <figure className={`${common.figure} ${styles.architecture}`} data-scenario={scenario}>
+    <figure className={`${common.figure} ${common.light} ${styles.architecture}`} data-scenario={scenario}>
       <figcaption className={common.caption}>
         <h3>{copy.title}</h3>
         <div role="group" aria-label={copy.label} className={common.options}>
@@ -116,7 +116,7 @@ const Architecture = ({ copy }: { copy: Diagram }) => {
           </li>
         ))}
       </ol>
-      <div className={styles.outcome} role="status" aria-atomic="true">
+      <div className={common.outcome} role="status" aria-atomic="true">
         <Status aria-hidden />
         <div><b>{result.title}</b><p>{result.body}</p></div>
       </div>

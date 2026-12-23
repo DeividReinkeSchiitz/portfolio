@@ -7,8 +7,10 @@ import type { LocaleRouteProps } from "@/services/i18n/types";
 import { getLocalizedPath, isLocale } from "@/services/i18n/utils";
 import { getLocalizedProjects } from "../utils";
 import Architecture from "./Components/Architecture";
+import BatchLookups from "./Components/BatchLookups";
 import Cover from "./Components/Cover";
 import Documents from "./Components/Documents";
+import ImportRecovery from "./Components/ImportRecovery";
 import Pagination from "./Components/Pagination";
 import english from "./locales/en.json";
 import portuguese from "./locales/pt.json";
@@ -27,13 +29,14 @@ const IelbPlus = async ({ params }: LocaleRouteProps) => {
   if (!project) notFound();
 
   const copy = locale === "pt" ? portuguese : english;
-  const { documents, architecture, pagination } = copy;
+  const { documents, architecture, pagination, batches } = copy;
   const back = getLocalizedPath("Projects#professional", locale);
   const story = project.links.find(({ kind }) => kind === "product");
   const chapters = [
     { id: "documentos", label: documents.nav },
     { id: "arquitetura", label: architecture.nav },
     { id: "paginacao", label: pagination.nav },
+    { id: "lotes", label: batches.nav },
   ];
 
   return (
@@ -94,6 +97,26 @@ const IelbPlus = async ({ params }: LocaleRouteProps) => {
           <h3>{pagination.measureTitle}</h3>
           <p>{pagination.measure}</p>
           <p>{pagination.check}</p>
+        </section>
+
+        <section className={styles.chapter} id="lotes">
+          <h2><span>04</span>{batches.title}</h2>
+          <p>{batches.lead}</p>
+          <BatchLookups copy={batches.lookups} locale={locale} />
+          <div className={styles.notes}>
+            <div>
+              <h3>{batches.readTitle}</h3>
+              <p>{batches.read}</p>
+            </div>
+            <div>
+              <h3>{batches.writeTitle}</h3>
+              <p>{batches.write}</p>
+            </div>
+          </div>
+          <h3 id="retomada" className={styles.recovery}>{batches.resumeTitle}</h3>
+          <p>{batches.resume}</p>
+          <ImportRecovery copy={batches.recovery} />
+          <p>{batches.result}</p>
         </section>
       </article>
       <footer className={styles.end}>
