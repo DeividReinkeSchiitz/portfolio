@@ -45,6 +45,10 @@
       "title": "Projects",
       "description": "Professional contributions to Capela, IELB+, and INT6, alongside projects built to learn."
     },
+    "Projects/capela": {
+      "title": "Capela · Case study",
+      "description": "How I investigated iOS hangs, built configurable pages and preserved activity history when rescheduling reminders in Capela."
+    },
     "Timeline": {
       "title": "Experience",
       "description": "Deivid Reinke Schiitz's professional experience, education, and journey in software development."

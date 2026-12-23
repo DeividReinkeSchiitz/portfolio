@@ -12,10 +12,11 @@ const LOCALES = [
   { locale: "pt", language: "pt-BR", opposite: "en", resume: "/resume/curriculo.pdf" },
   { locale: "en", language: "en", opposite: "pt", resume: "/resume/resume.pdf" },
 ] satisfies { locale: Locale; language: string; opposite: Locale; resume: string }[];
-const PAGES = ["Home", "Projects", "Timeline", "Contact"];
+const NAVIGATION = ["Home", "Projects", "Timeline", "Contact"];
+const PAGES = [...NAVIGATION, "Projects/capela"];
 const PAGE_TITLES = {
-  pt: ["Desenvolvedor Full Stack", "Projetos", "Experiência", "Contato"],
-  en: ["Full Stack Developer", "Projects", "Experience", "Contact"],
+  pt: ["Desenvolvedor Full Stack", "Projetos", "Experiência", "Contato", "Capela · Estudo de caso"],
+  en: ["Full Stack Developer", "Projects", "Experience", "Contact", "Capela · Case study"],
 };
 const CANONICAL_PATHS = LOCALES.flatMap(({ locale }) =>
   PAGES.map((page) => `/${locale}/${page}`),
@@ -230,7 +231,7 @@ test("entry redirects preserve the query string", async () => {
   await response.body?.cancel();
 });
 
-test("all eight canonical pages send their own HTML language", async () => {
+test("all canonical pages send their own HTML language", async () => {
   for (const { locale, language, opposite } of LOCALES) {
     for (const [index, page] of PAGES.entries()) {
       const path = `/${locale}/${page}`;
@@ -245,14 +246,14 @@ test("all eight canonical pages send their own HTML language", async () => {
       assert.ok(html.includes(`<title>${title} | Deivid Reinke Schiitz</title>`), path);
       const navigation = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0];
       assert.ok(navigation, path);
-      for (const destination of PAGES) {
+      for (const destination of NAVIGATION) {
         assert.ok(navigation.includes(`href="/${locale}/${destination}"`), path);
       }
     }
   }
 });
 
-test("all eight canonical pages are prerendered", async () => {
+test("all canonical pages are prerendered", async () => {
   const manifest: { routes: Record<string, object> } = JSON.parse(
     await readFile("build/prerender-manifest.json", "utf8"),
   );
@@ -274,14 +275,14 @@ test("direct links leave the existing language preference intact", async () => {
   }
 });
 
-test("all eight pages publish matching canonical and alternate links", async () => {
+test("all pages publish matching canonical and alternate links", async () => {
   for (const path of CANONICAL_PATHS) {
     const html = await getHtml(path);
     const links = html.match(/<link\b[^>]*>/g) ?? [];
     const canonical = links.filter((tag) => getAttribute(tag, "rel") === "canonical");
     assert.deepEqual(canonical.map((tag) => getAttribute(tag, "href")), [`${SITE_ORIGIN}${path}`], path);
 
-    const page = path.split("/").at(-1);
+    const page = path.split("/").slice(2).join("/");
     for (const { locale, language } of LOCALES) {
       const alternate = links.filter((tag) =>
         getAttribute(tag, "rel") === "alternate" && getAttribute(tag, "hreflang") === language,
@@ -343,6 +344,29 @@ test("home projects action lands on the localized professional section", async (
     const projects = await getHtml(`/${locale}/Projects`);
     assert.match(projects, /<section\b[^>]*\bid="professional"/);
     assert.doesNotMatch(projects, /<dialog\b[^>]*\bopen(?:[ =>])/);
+  }
+});
+
+test("Capela opens from the catalog with three ordered chapters in each language", async () => {
+  for (const { locale } of LOCALES) {
+    const path = `/${locale}/Projects/capela`;
+    const catalog = await getHtml(`/${locale}/Projects`);
+    const card = catalog.match(/<article\b[^>]*data-project-id="capela"[\s\S]*?<\/article>/)?.[0];
+    assert.ok(card);
+    assert.ok(card.includes(`href="${path}"`));
+    assert.ok(card.includes('aria-haspopup="dialog"'));
+    const study = await getHtml(path);
+    const main = study.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+    assert.ok(main);
+    assert.ok(main.includes(locale === "pt" ? "Performance e estabilidade mobile" : "Mobile performance and stability"));
+    assert.deepEqual([...main.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id),
+      ["performance", "paginas", "plano"]);
+    for (const id of ["performance", "paginas", "plano"]) assert.ok(main.includes(`href="#${id}"`));
+    assert.equal((main.match(/<figure\b/g) ?? []).length, 4);
+    assert.ok(main.includes(`href="/${locale}/Projects#professional"`));
+    for (const image of ["prayers", "novenas", "liturgy", "life-plan"]) {
+      assert.ok(main.includes(`/projects/capela-${image}.webp`), image);
+    }
   }
 });
 

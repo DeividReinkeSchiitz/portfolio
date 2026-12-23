@@ -238,7 +238,9 @@ test("localized catalog keeps the complete project data and renders the original
       );
       const hrefs = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
         .map((link) => link[1].replaceAll("&amp;", "&"));
-      assert.deepEqual(hrefs, original.links.map(({ url }) => url), label);
+      const expectedLinks = original.links.map(({ url }) => url);
+      if (project.id === "capela") expectedLinks.unshift(`/${locale}/Projects/capela`);
+      assert.deepEqual(hrefs, expectedLinks, label);
     }
   }
 });

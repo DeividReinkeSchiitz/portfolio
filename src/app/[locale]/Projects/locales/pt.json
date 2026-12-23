@@ -17,6 +17,8 @@
   },
   "labels": {
     "details": "Ver detalhes",
+    "caseStudy": "Ver estudo de caso",
+    "caseStudyFor": "Ver estudo de caso do {{name}}",
     "detailsFor": "Ver detalhes de {{name}}",
     "close": "Fechar detalhes",
     "escape": "Pressione Escape para fechar",
@@ -369,7 +371,7 @@
       "learnings": [],
       "stackDescriptions": [],
       "name": "Capela",
-      "tagline": "Desenvolvimento, lançamento e estabilidade no iOS para um app de oração católica",
+      "tagline": "Como reduzi os travamentos no iOS em 64% e trabalhei nos lembretes diários de um app de oração.",
       "description": "Pela Fleye, contribuí para o desenvolvimento e lançamento do Capela, que atende mais de 350 mil usuários, com atuação em funcionalidades, responsividade e estabilidade no iOS."
     },
     "ielb-plus": {

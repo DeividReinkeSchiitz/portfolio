@@ -28,7 +28,7 @@ Righteous is bundled locally and its license is available in `public/fonts/Right
 
 Home, Projects, Timeline, and Contact are available under `/pt` and `/en`. The URL determines the language of each page. At `/`, the site uses the preference saved by the language selector, then the browser language, with Portuguese as the fallback. Unrecognized page paths return 404.
 
-Projects renders the full catalog, with professional work before learning projects. The home links to `/{locale}/Projects#professional`. Professional project dialogs can be opened directly at `/{locale}/Projects#{id}`.
+Projects renders the full catalog, with professional work before learning projects. The home links to `/{locale}/Projects#professional`. Professional project dialogs can be opened directly at `/{locale}/Projects#{id}`. The Capela card and its dialog both link to the full case study at `/{locale}/Projects/capela`. Its copy lives in `src/app/[locale]/Projects/capela/locales/`.
 
 To add an app or project, add its metadata to `PROJECTS` in `src/app/[locale]/Projects/constants.ts` and add its copy under the same ID in both project locale files. Use a unique lowercase ID with hyphens and classify the entry as `professional` or `learning`. Add local images under `public/projects/` when available, and set `images` to an empty array for a project without images. The links are independent, so a professional project can list only its site with `kind: "product"`.
 

@@ -45,6 +45,10 @@
       "title": "Projetos",
       "description": "Contribuições profissionais em Capela, IELB+ e INT6, além de projetos desenvolvidos para aprender."
     },
+    "Projects/capela": {
+      "title": "Capela · Estudo de caso",
+      "description": "Como investiguei travamentos no iOS, desenvolvi páginas configuráveis e preservei o histórico de práticas ao reagendar lembretes no Capela."
+    },
     "Timeline": {
       "title": "Experiência",
       "description": "Experiência profissional, formação e trajetória de Deivid Reinke Schiitz no desenvolvimento de software."
