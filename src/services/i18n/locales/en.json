@@ -53,6 +53,10 @@
       "title": "IELB+ · Case study",
       "description": "Explore PDF generation on AWS and batch imports in IELB+. Simulate concurrent enrollments in MongoDB and see how readers resume a reading plan."
     },
+    "Projects/int6": {
+      "title": "INT6 · Case study",
+      "description": "Explore how INT6’s provisioning API preserves each installation’s language. Compare concurrent requests with and without AsyncLocalStorage in Node.js."
+    },
     "Timeline": {
       "title": "Experience",
       "description": "Deivid Reinke Schiitz's professional experience, education, and journey in software development."

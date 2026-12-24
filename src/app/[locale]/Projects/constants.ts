@@ -83,6 +83,7 @@ export const PROJECTS: readonly ProjectMetadata[] = [
   },
   {
     id: "int6",
+    caseStudy: "Projects/int6",
     classification: "professional",
     cover: "/projects/int6-cover.webp",
     icon: "/projects/int6-icon.webp",

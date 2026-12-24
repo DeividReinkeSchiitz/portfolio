@@ -38,6 +38,8 @@ The IELB+ case study at `/{locale}/Projects/ielb-plus` uses fictional examples t
 - In `#lotes`, compare 100 and 101 names to see the lookup boundary. Use `#retomada` to explore a lost acknowledgement and the next CSV import.
 - In `#planos`, compare concurrent joins, retries and a failed counter update. Use `#continuar` to toggle published devotionals and check how the reading position and completion change.
 
+The INT6 case study at `/{locale}/Projects/int6` covers localization in the provisioning API. In `#idioma`, compare new installations, concurrent requests and legacy records. In `#concorrencia`, compare isolated request contexts with a hypothetical shared language. Both simulations use fictional examples in the browser. The copy lives in `src/app/[locale]/Projects/int6/locales/`.
+
 To add an app or project, add its metadata to `PROJECTS` in `src/app/[locale]/Projects/constants.ts` and add its copy under the same ID in both project locale files. Use a unique lowercase ID with hyphens and classify the entry as `professional` or `learning`. Add local images under `public/projects/` when available, and set `images` to an empty array for a project without images. The links are independent, so a professional project can list only its site with `kind: "product"`.
 
 - Typed translation hook: `src/services/i18n/hooks/useTranslation.ts`.

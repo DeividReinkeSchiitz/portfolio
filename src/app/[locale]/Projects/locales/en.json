@@ -407,15 +407,16 @@
       "context": "Int6 - Provisionamento integrates with AutoISP to support GPON and L3 installation and connection provisioning in the field.",
       "fullDescription": "",
       "highlights": [
-        "Implemented the translation system for the technician provisioning app."
+        "I implemented Portuguese and English localization for the field technicians’ app.",
+        "In the API, I isolated each installation’s language so concurrent requests could receive responses in different languages."
       ],
       "features": [],
       "challenges": [],
       "learnings": [],
       "stackDescriptions": [],
       "name": "INT6 · Provisionamento",
-      "tagline": "Translation system for a field technician app",
-      "description": "Through Fleye, implemented the translation system for the INT6 provisioning app used by field technicians."
+      "tagline": "How I kept each installation’s language consistent across concurrent requests",
+      "description": "At Fleye, I worked on internationalization for INT6. The app guides field technicians through the steps of setting up an internet connection."
     }
   },
   "technologyLabels": {
