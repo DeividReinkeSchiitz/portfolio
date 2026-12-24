@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowRight, CircleCheck } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import { useState } from "react";
 import { getTranslations, languages, scenarios, type Language, type Scenario } from "../language";
 import type content from "../locales/pt.json";
 import styles from "../styles.module.css";
-import { Record, Reply, Request } from "./FlowArt";
+import { Connector, Record, Reply, Request } from "./FlowArt";
 
 const LanguageFlow = ({ copy }: { copy: typeof content.diagram }) => {
   const [scenario, setScenario] = useState<Scenario>("concurrent");
@@ -14,12 +14,12 @@ const LanguageFlow = ({ copy }: { copy: typeof content.diagram }) => {
   const summary = copy[scenario];
 
   return (
-    <figure className={`${styles.figure} ${styles.light}`}>
+    <figure className={`portfolio-card ${styles.figure} ${styles.light}`}>
       <figcaption className={styles.caption}>
         <h3>{copy.title}</h3>
         <div className={styles.options} role="group" aria-label={copy.label}>
           {scenarios.map((key) => (
-            <button key={key} type="button" aria-pressed={key === scenario}
+            <button key={key} className="portfolio-option" type="button" aria-pressed={key === scenario}
               onClick={() => setScenario(key)}>{copy[key].label}</button>
           ))}
         </div>
@@ -29,7 +29,7 @@ const LanguageFlow = ({ copy }: { copy: typeof content.diagram }) => {
           <span>{copy.input}</span>
           <div className={styles.options} role="group" aria-label={copy.input}>
             {languages.map((code) => (
-              <button key={code} type="button" aria-pressed={requested === code}
+              <button key={code} className="portfolio-option" type="button" aria-pressed={requested === code}
                 onClick={() => setRequested(code)}>{code}</button>
             ))}
           </div>
@@ -41,19 +41,19 @@ const LanguageFlow = ({ copy }: { copy: typeof content.diagram }) => {
             <div>
               <Request />
               <span>{copy.request} {id}</span>
-              <b>{request}</b>
+              <b key={request}>{request}</b>
             </div>
-            <ArrowRight aria-hidden />
+            <Connector key={`in-${scenario}-${request}`} />
             <div>
               <Record legacy={scenario === "legacy"} />
               <span>{scenario === "legacy" ? copy.previous : copy.stored}</span>
-              <b>{stored ?? copy.missing}</b>
+              <b key={stored}>{stored ?? copy.missing}</b>
             </div>
-            <ArrowRight aria-hidden />
+            <Connector key={`out-${scenario}-${request}`} />
             <div>
               <Reply active={scenario === "start"} />
               <span>{copy.response} · <span className={styles.code}>{language}</span></span>
-              <b lang={language}>{message}</b>
+              <b key={message} lang={language}>{message}</b>
             </div>
           </div>
         ))}

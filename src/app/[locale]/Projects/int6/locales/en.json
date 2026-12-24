@@ -2,6 +2,7 @@
   "back": "Back to projects",
   "caseStudy": "Case study",
   "brand": "Fiber provisioning",
+  "coverAlt": "INT6’s Wi-Fi provisioning screen with two speech bubbles showing the same message in Portuguese and English.",
   "intro": "At Fleye, I localized INT6’s app for field technicians. How do you keep each installation’s instructions in the same language while the API serves several technicians at once?",
   "cta": "Simulate two installations",
   "product": "Explore INT6",
@@ -43,6 +44,7 @@
   "race": {
     "title": "Execution order",
     "label": "Translation strategy",
+    "replay": "Replay sequence",
     "global": "Global language",
     "isolated": "Isolated contexts",
     "begin": "Start",

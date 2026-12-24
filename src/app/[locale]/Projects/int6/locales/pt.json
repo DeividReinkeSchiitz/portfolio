@@ -2,6 +2,7 @@
   "back": "Voltar aos projetos",
   "caseStudy": "Estudo de caso",
   "brand": "Provisionamento de fibra óptica",
+  "coverAlt": "Tela de provisionamento Wi-Fi da INT6 com dois balões ilustrando a mesma mensagem em português e inglês.",
   "intro": "Na Fleye, implementei a tradução do app da INT6 para técnicos de campo. Como manter as instruções de cada instalação no mesmo idioma enquanto a API atende vários técnicos ao mesmo tempo?",
   "cta": "Simular duas instalações",
   "product": "Conhecer a INT6",
@@ -43,6 +44,7 @@
   "race": {
     "title": "Ordem de execução",
     "label": "Estratégia de tradução",
+    "replay": "Rever sequência",
     "global": "Idioma global",
     "isolated": "Contextos isolados",
     "begin": "Início",

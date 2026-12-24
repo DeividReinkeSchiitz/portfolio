@@ -44,9 +44,13 @@ const Int6 = async ({ params }: LocaleRouteProps) => {
             <h1>INT6</h1>
             <p>{copy.intro}</p>
             <strong>{project.role}</strong>
-            <a href="#idioma">{copy.cta}<ArrowDown size={18} aria-hidden /></a>
+            <a href="#idioma" className="portfolio-pressable portfolio-primary">
+              <span className="portfolio-pressable-face portfolio-primary-face">
+                {copy.cta}<ArrowDown size={18} aria-hidden />
+              </span>
+            </a>
           </div>
-          <Cover language={locale === "pt" ? "pt-BR" : "en"} />
+          <Cover screen={project.images[0]} description={copy.coverAlt} />
         </header>
 
         <section className={styles.chapter} id="idioma">
