@@ -1,0 +1,63 @@
+{
+  "back": "Back to projects",
+  "caseStudy": "Case study",
+  "brand": "Fiber provisioning",
+  "coverAlt": "INT6’s Wi-Fi provisioning screen with two speech bubbles showing the same message in Portuguese and English.",
+  "intro": "At Fleye, I localized INT6’s app for field technicians. How do you keep each installation’s instructions in the same language while the API serves several technicians at once?",
+  "cta": "Simulate two installations",
+  "product": "Explore INT6",
+  "top": "Back to top",
+  "title": "One language per installation",
+  "lead": "Two requests arrive in English. One gets a reply in Portuguese, the other in Spanish. Both are correct. The API chose a language for each installation when it started.",
+  "scope": "The app supports Portuguese and English. The API also has a Spanish catalog, used here to illustrate the second flow.",
+  "diagram": {
+    "title": "Which language wins?",
+    "label": "API scenario",
+    "request": "Request",
+    "response": "Message",
+    "stored": "Saved language",
+    "previous": "Legacy record",
+    "missing": "No language",
+    "input": "Language of both requests",
+    "start": {
+      "label": "Start",
+      "heading": "One decision at the start of each flow",
+      "text": "The app sends its language in the x-app-locale header. If it’s missing, the API checks Accept-Language. In this example the API normalizes pt to pt-BR and es-MX to es before saving the values in MongoDB."
+    },
+    "concurrent": {
+      "label": "Requests",
+      "heading": "The saved language takes precedence",
+      "text": "Change the request language. The API keeps each installation’s language in both the message and the Content-Language header."
+    },
+    "legacy": {
+      "label": "Legacy",
+      "heading": "What about older installations?",
+      "text": "For flow A, the original client parameters still contain a valid language. For B, that information is missing too. The API defaults to English even though the current request asks for Portuguese."
+    }
+  },
+  "persistenceTitle": "Between requests",
+  "persistence": "I stored the language in an immutable field on the flow in MongoDB. This keeps instructions consistent across steps. The trade-off is that a new language preference only affects future installations.",
+  "executionTitle": "During execution",
+  "execution": "In Node.js, I used AsyncLocalStorage to keep the language in each request’s context. When the server runs a new step, it creates a fresh context using the language saved on the flow.",
+  "raceTitle": "When one request finishes before the other",
+  "raceLead": "The API loads Spanish for flow B and waits for an asynchronous operation. While it waits, it handles flow A in Portuguese. Which language does the API use when flow B resumes?",
+  "race": {
+    "title": "Execution order",
+    "label": "Translation strategy",
+    "replay": "Replay sequence",
+    "global": "Global language",
+    "isolated": "Isolated contexts",
+    "begin": "Start",
+    "finish": "Response",
+    "flow": "Flow",
+    "correct": "Language preserved",
+    "wrong": "Language changed",
+    "sharedHeading": "What a global variable would do",
+    "sharedText": "Flow A would change the shared value from es to pt-BR. When flow B resumed, it would read that value and reply in Portuguese.",
+    "isolatedHeading": "With AsyncLocalStorage, B keeps Spanish",
+    "isolatedText": "Each request has its own context. Even after flow A replies in Portuguese, the translator for flow B still uses Spanish.",
+    "note": "The timeline shows event order only. The global language is a hypothetical alternative."
+  },
+  "proofTitle": "How I tested isolation",
+  "proof": "In the concurrency test, I used Promise.all to run two lookups with different delays. Both start in English. After binding the flows and waiting for the asynchronous operations, the test checks that A kept Portuguese and B kept Spanish. A separate test checks the response header."
+}

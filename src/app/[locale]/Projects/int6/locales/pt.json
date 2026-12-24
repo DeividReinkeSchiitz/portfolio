@@ -1,0 +1,63 @@
+{
+  "back": "Voltar aos projetos",
+  "caseStudy": "Estudo de caso",
+  "brand": "Provisionamento de fibra óptica",
+  "coverAlt": "Tela de provisionamento Wi-Fi da INT6 com dois balões ilustrando a mesma mensagem em português e inglês.",
+  "intro": "Na Fleye, implementei a tradução do app da INT6 para técnicos de campo. Como manter as instruções de cada instalação no mesmo idioma enquanto a API atende vários técnicos ao mesmo tempo?",
+  "cta": "Simular duas instalações",
+  "product": "Conhecer a INT6",
+  "top": "Voltar ao topo",
+  "title": "Um idioma por instalação",
+  "lead": "Duas consultas chegam em inglês. Uma recebe a resposta em português e a outra, em espanhol. As duas estão certas. O idioma de cada instalação foi definido quando ela começou.",
+  "scope": "O app usa português e inglês. A API também tem um catálogo em espanhol, usado aqui para ilustrar o segundo fluxo.",
+  "diagram": {
+    "title": "Qual idioma a API usa?",
+    "label": "Cenário da API",
+    "request": "Pedido",
+    "response": "Mensagem",
+    "stored": "Idioma salvo",
+    "previous": "Registro antigo",
+    "missing": "Sem idioma",
+    "input": "Idioma das duas consultas",
+    "start": {
+      "label": "Início",
+      "heading": "Uma escolha no início de cada fluxo",
+      "text": "O app envia o idioma no cabeçalho x-app-locale. Se ele faltar, a API consulta Accept-Language. Neste exemplo, a API normaliza pt para pt-BR e es-MX para es antes de salvar os valores no MongoDB."
+    },
+    "concurrent": {
+      "label": "Consultas",
+      "heading": "O idioma salvo prevalece",
+      "text": "Mude o idioma das consultas. A API mantém o idioma de cada instalação na mensagem e no cabeçalho Content-Language."
+    },
+    "legacy": {
+      "label": "Legado",
+      "heading": "E as instalações anteriores à mudança?",
+      "text": "No fluxo A, os parâmetros originais do cliente ainda guardam um idioma válido. No B, essa informação também falta. A API usa o inglês como padrão, mesmo que a consulta atual peça português."
+    }
+  },
+  "persistenceTitle": "Entre requisições",
+  "persistence": "Gravei o idioma como um campo imutável do fluxo no MongoDB. Isso mantém as instruções consistentes entre etapas. A contrapartida é que uma nova preferência de idioma só afeta instalações futuras.",
+  "executionTitle": "Durante a execução",
+  "execution": "No Node.js, usei AsyncLocalStorage para manter o idioma no contexto de cada requisição. Quando o servidor executa uma nova etapa, cria outro contexto com o idioma salvo no fluxo.",
+  "raceTitle": "Quando uma consulta termina antes da outra",
+  "raceLead": "A API configura o tradutor do fluxo B em espanhol. Enquanto B aguarda uma operação assíncrona, a API responde ao fluxo A em português. Qual idioma o tradutor usa quando B retoma a execução?",
+  "race": {
+    "title": "Ordem de execução",
+    "label": "Estratégia de tradução",
+    "replay": "Rever sequência",
+    "global": "Idioma global",
+    "isolated": "Contextos isolados",
+    "begin": "Início",
+    "finish": "Resposta",
+    "flow": "Fluxo",
+    "correct": "Idioma preservado",
+    "wrong": "Idioma trocado",
+    "sharedHeading": "Hipótese com uma variável global",
+    "sharedText": "O fluxo A trocaria o valor compartilhado de es para pt-BR. Ao retomar a execução, o fluxo B usaria esse valor e responderia em português.",
+    "isolatedHeading": "Com AsyncLocalStorage, B mantém o espanhol",
+    "isolatedText": "Cada consulta tem seu próprio contexto. Mesmo depois da resposta em português do fluxo A, o tradutor do fluxo B ainda usa o espanhol.",
+    "note": "Simulação da ordem dos eventos, sem escala de tempo. O idioma global é uma alternativa hipotética."
+  },
+  "proofTitle": "Como validei o isolamento",
+  "proof": "No teste de concorrência, usei Promise.all para executar duas consultas com tempos de espera diferentes. As duas começam em inglês. Depois de vincular os fluxos e aguardar as operações assíncronas, o teste confere se A manteve o português e B, o espanhol. Outro teste verifica o cabeçalho da resposta."
+}

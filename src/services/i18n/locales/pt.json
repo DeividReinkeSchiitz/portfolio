@@ -53,6 +53,10 @@
       "title": "IELB+ · Estudo de caso",
       "description": "Explore a geração de PDFs na AWS e a importação em lotes do IELB+. Simule pedidos simultâneos no MongoDB e a retomada de um plano de leitura."
     },
+    "Projects/int6": {
+      "title": "INT6 · Estudo de caso",
+      "description": "Veja como a API de provisionamento da INT6 mantém o idioma de cada instalação. Simule consultas concorrentes com AsyncLocalStorage no Node.js."
+    },
     "Timeline": {
       "title": "Experiência",
       "description": "Experiência profissional, formação e trajetória de Deivid Reinke Schiitz no desenvolvimento de software."

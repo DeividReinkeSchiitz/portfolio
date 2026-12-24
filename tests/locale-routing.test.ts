@@ -13,10 +13,10 @@ const LOCALES = [
   { locale: "en", language: "en", opposite: "pt", resume: "/resume/resume.pdf" },
 ] satisfies { locale: Locale; language: string; opposite: Locale; resume: string }[];
 const NAVIGATION = ["Home", "Projects", "Timeline", "Contact"];
-const PAGES = [...NAVIGATION, "Projects/capela", "Projects/ielb-plus"];
+const PAGES = [...NAVIGATION, "Projects/capela", "Projects/ielb-plus", "Projects/int6"];
 const PAGE_TITLES = {
-  pt: ["Desenvolvedor Full Stack", "Projetos", "Experiência", "Contato", "Capela · Estudo de caso", "IELB+ · Estudo de caso"],
-  en: ["Full Stack Developer", "Projects", "Experience", "Contact", "Capela · Case study", "IELB+ · Case study"],
+  pt: ["Desenvolvedor Full Stack", "Projetos", "Experiência", "Contato", "Capela · Estudo de caso", "IELB+ · Estudo de caso", "INT6 · Estudo de caso"],
+  en: ["Full Stack Developer", "Projects", "Experience", "Contact", "Capela · Case study", "IELB+ · Case study", "INT6 · Case study"],
 };
 const CANONICAL_PATHS = LOCALES.flatMap(({ locale }) =>
   PAGES.map((page) => `/${locale}/${page}`),
@@ -344,6 +344,33 @@ test("home projects action lands on the localized professional section", async (
     const projects = await getHtml(`/${locale}/Projects`);
     assert.match(projects, /<section\b[^>]*\bid="professional"/);
     assert.doesNotMatch(projects, /<dialog\b[^>]*\bopen(?:[ =>])/);
+  }
+});
+
+test("INT6 links the localized catalog to the API language and concurrency diagrams", async () => {
+  for (const { locale } of LOCALES) {
+    const path = `/${locale}/Projects/int6`;
+    const catalog = await getHtml(`/${locale}/Projects`);
+    const card = catalog.match(/<article\b[^>]*data-project-id="int6"[\s\S]*?<\/article>/)?.[0];
+    assert.ok(card);
+    assert.ok(card.includes(`href="${path}"`));
+    assert.ok(card.includes('aria-haspopup="dialog"'));
+    const study = await getHtml(path);
+    const main = study.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+    assert.ok(main);
+    assert.ok(main.includes(`href="/${locale}/Projects#professional"`));
+    assert.ok(main.includes('href="#idioma"'));
+    assert.ok(main.includes('id="idioma"'));
+    assert.ok(main.includes('id="concorrencia"'));
+    const labels = locale === "pt"
+      ? ["Um idioma por instalação", "Consultas", "Legado", "Idioma global", "Contextos isolados"]
+      : ["One language per installation", "Requests", "Legacy", "Global language", "Isolated contexts"];
+    for (const label of [...labels, "MongoDB", "AsyncLocalStorage", "Content-Language"]) {
+      assert.ok(main.includes(label), label);
+    }
+    assert.equal((main.match(/<figure\b/g) ?? []).length, 2);
+    assert.ok(main.includes('lang="pt-BR">Fluxo finalizado'));
+    assert.ok(main.includes('lang="es">Flujo finalizado'));
   }
 });
 
