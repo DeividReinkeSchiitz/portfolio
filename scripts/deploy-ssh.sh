@@ -13,78 +13,85 @@ config="$root/.deploy/connection.env"
 # Read data only. Never evaluate shell commands from the local file.
 target=
 profile=
+identity=
 while IFS='=' read -r key value || [[ -n "$key" ]]; do
   case "$key" in
     SSH_TARGET) target=$value ;;
     VPN_PROFILE) profile=$value ;;
+    SSH_IDENTITY) identity=$value ;;
   esac
 done < "$config"
 [[ -n "$target" && "$target" != -* ]] || { echo 'Invalid SSH_TARGET' >&2; exit 1; }
 
-# Pass only the name of an installed configuration to Tunnelblick.
-tunnelblick() {
-  osascript - "$1" "$profile" <<'APPLESCRIPT'
-on run argv
-  set taskName to item 1 of argv
-  set profileName to item 2 of argv
-  tell application "Tunnelblick"
-    if taskName is "connect" then
-      if (get state of first configuration whose name is profileName) is "EXITING" then
-        return (connect profileName)
-      end if
-      return false
-    else if taskName is "disconnect" then
-      return (disconnect profileName)
-    end if
-    repeat 45 times
-      if (get state of first configuration whose name is profileName) is "CONNECTED" then return
-      delay 1
-    end repeat
-    error "VPN connection timed out"
-  end tell
-end run
-APPLESCRIPT
+# No host VPN or direct SSH fallback. Resolve local aliases without connecting.
+[[ -n "$profile" && "$profile" != */* ]] || { echo 'Invalid VPN_PROFILE' >&2; exit 1; }
+vpn="$root/.deploy/$profile.ovpn"
+[[ -r "$vpn" && ! -L "$vpn" ]] || { echo 'Missing local .ovpn profile' >&2; exit 1; }
+options=$(ssh -G "$target" 2>/dev/null)
+user=$(awk '$1=="user" {print $2; exit}' <<< "$options")
+host=$(awk '$1=="hostname" {print $2; exit}' <<< "$options")
+port=$(awk '$1=="port" {print $2; exit}' <<< "$options")
+[[ -n "$user" && "$host" =~ ^[0-9]+(\.[0-9]+){3}$ && "$port" =~ ^[0-9]+$ ]] || {
+  echo 'SSH_TARGET must resolve to a user and an IPv4 address in the local SSH config.' >&2
+  exit 1
+}
+lookup=$host
+if [[ "$port" != 22 ]]; then lookup="[$host]:$port"; fi
+known=$(ssh-keygen -F "$lookup" -f "$HOME/.ssh/known_hosts") || {
+  echo 'Verify the SSH host key and add it to known_hosts first.' >&2
+  exit 1
 }
 
-if [[ -n "$profile" ]]; then
-  started=$(tunnelblick connect)
-  if [[ "$started" == true ]]; then
-    trap 'tunnelblick disconnect >/dev/null' EXIT
+# Only the selected public identity is sent to the client. The private key stays on the host.
+if [[ -z "$identity" ]]; then
+  while IFS= read -r file; do
+    file=${file/#\~/$HOME}
+    if [[ -f "$file.pub" ]]; then identity=$file; break; fi
+  done < <(sed -n 's/^identityfile //p' <<< "$options")
+fi
+identity=${identity/#\~/$HOME}
+[[ -n "$identity" && -f "$identity.pub" ]] || { echo 'Set SSH_IDENTITY to a key with a .pub file.' >&2; exit 1; }
+public_key=$(awk 'NR==1 {print $1, $2}' "$identity.pub")
+fingerprint=$(ssh-keygen -lf "$identity.pub" | awk 'NR==1 {print $2}')
+
+endpoint=${DOCKER_HOST:-$(docker context inspect --format '{{.Endpoints.docker.Host}}')}
+if [[ -n "${DOCKER_CONTEXT:-}" ]]; then
+  endpoint=$(docker context inspect "$DOCKER_CONTEXT" --format '{{.Endpoints.docker.Host}}')
+fi
+[[ "$endpoint" == unix://* ]] || { echo 'Use a local Docker engine.' >&2; exit 1; }
+agent_socket=${SSH_AUTH_SOCK:?Start the local SSH agent first.}
+if [[ "$(uname -s)" == Darwin ]]; then
+  agent_socket=/run/host-services/ssh-auth.sock
+fi
+image=$(docker build --quiet "$root/scripts/deploy")
+runtime=$(mktemp -d /tmp/portfolio-ssh.XXXXXXXX)
+added=false
+cleanup() {
+  if [[ "$added" == true ]]; then
+    ssh-add -qd "$identity.pub" 2>/dev/null || echo 'Temporary identity expires after 120s.' >&2
   fi
-  tunnelblick wait
+  if [[ -s "$runtime/cid" ]]; then
+    docker rm -f "$(cat "$runtime/cid")" >/dev/null 2>&1 || true
+  fi
+  rm -f "$runtime/cid"
+  rmdir "$runtime"
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM HUP
+
+# Preserve identities already loaded by the user, even on connection failure.
+identities=$(ssh-add -l) || [[ $? == 1 ]]
+if ! awk -v fp="$fingerprint" '$2 == fp {found=1} END {exit !found}' <<< "$identities"; then
+  SSH_ASKPASS_REQUIRE=never ssh-add -qt 120 "$identity" </dev/null
+  added=true
 fi
 
-ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=12 \
-  "$target" bash -s -- "$1" <<'REMOTE'
-set -eo pipefail
-operation=${1:-}
-site=$(systemctl show portfolio.service --property=WorkingDirectory --value)
-test -n "$site"
-cd "$site"
-test "$(git rev-parse --show-toplevel)" -ef .
-export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
-if [[ -s "$NVM_DIR/nvm.sh" ]]; then
-  . "$NVM_DIR/nvm.sh"
-fi
-node --version
-npm --version
-git status --short --branch
-if [[ "$operation" == check ]]; then
-  systemctl is-active portfolio.service
-  exit
-fi
-
-test "$operation" = deploy
-test "$(git branch --show-current)" = main
-test -z "$(git status --porcelain)" || { echo 'Uncommitted changes on server' >&2; exit 1; }
-git pull --ff-only origin main
-test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
-npm ci --include=dev
-npm run build
-test -s build/BUILD_ID
-test -s build/server/app/pt/Home.html
-test -s build/server/app/en/Home.html
-sudo -n systemctl restart portfolio.service
-systemctl is-active portfolio.service
-git log -1 --oneline
-REMOTE
+printf '%s %s %s\n%s\n%s\n' "$user" "$host" "$port" "$public_key" "$known" |
+  docker run --rm --init -i --cidfile "$runtime/cid" --network bridge \
+    --label portfolio.ssh=temporary --log-driver none \
+    --read-only --tmpfs /run:rw,noexec,nosuid,nodev,size=4m \
+    --cap-drop ALL --cap-add NET_ADMIN --device /dev/net/tun \
+    --security-opt no-new-privileges \
+    --mount "type=bind,src=$vpn,dst=/client.ovpn,readonly" \
+    --mount "type=bind,src=$agent_socket,dst=/agent.sock,readonly" \
+    -e SSH_AUTH_SOCK=/agent.sock "$image" "$1"
