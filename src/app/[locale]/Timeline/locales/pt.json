@@ -1,7 +1,33 @@
 {
   "page": {
-    "title": "Minha <span>Trajetória</span>",
-    "description": "Uma linha do tempo da minha <span>experiência profissional</span>, formação e principais <span>conquistas</span> ao longo da carreira."
+    "title": "Experiência <span>profissional</span>"
+  },
+  "fleye": {
+    "summary": "Desenvolvo APIs com NestJS na AWS e aplicativos em React Native. Participo das decisões de arquitetura e investigo falhas em produção.",
+    "technologies": "Principais tecnologias",
+    "roleDetails": "Mais sobre a função",
+    "capela": {
+      "context": "Mais de 350 mil usuários",
+      "contribution": "Implementei o reagendamento de lembretes na AWS. No iOS, reduzi em <strong>64% os travamentos da interface</strong>.",
+      "question": "O que muda quando alguém edita uma série de orações?",
+      "decision": "Participei da concepção do Capela e da definição das regras de recorrência. Implementei a edição de séries para que o novo horário se aplique às próximas orações e o histórico das práticas concluídas fique intacto.",
+      "result": "Antes do envio, uma função AWS Lambda verifica se a pessoa já concluiu a oração do dia. Nesse caso, o lembrete de hoje é dispensado e o de amanhã continua agendado.",
+      "volume": "Segundo a Fleye, o Plano de Vida envia <strong>mais de 11 milhões de notificações por mês</strong>."
+    },
+    "ielb-plus": {
+      "context": "Biblioteca digital",
+      "contribution": "Desenvolvi a importação em lotes. No teste com <strong>2.000 nomes</strong>, a busca por modelos existentes exigiu <strong>20 consultas ao MongoDB</strong>.",
+      "question": "Como retomar a importação depois de uma falha?",
+      "decision": "Agrupei os nomes do CSV em lotes de até 100 para consultar o MongoDB. Na gravação, registrei o resultado de cada linha antes de avançar. Assim, consigo identificar onde a importação parou.",
+      "result": "Também trabalhei no gerador de documentos da liturgia. Uma função AWS Lambda converte o HTML em PDF com o Chromium e armazena o arquivo no S3 para as próximas leituras."
+    },
+    "int6": {
+      "context": "Instalação de fibra óptica",
+      "contribution": "Usei o <strong>AsyncLocalStorage</strong> do Node.js para manter o idioma de cada instalação quando vários técnicos consultam a API ao mesmo tempo.",
+      "question": "E se a segunda chamada terminar primeiro?",
+      "decision": "Implementei a tradução do aplicativo e mantive o idioma no contexto de cada requisição. Enquanto uma instalação aguarda uma resposta, a API pode atender outra sem misturar os idiomas dos técnicos.",
+      "result": "Testei consultas simultâneas com <strong>Promise.all</strong> e conferi o idioma de cada resposta, inclusive quando elas voltavam em ordem inversa."
+    }
   },
   "labels": {
     "viewDetails": "Ver detalhes",
@@ -27,11 +53,11 @@
   },
   "events": {
     "0": {
-      "year": "2025 - Atual",
+      "year": "2025 – Atual",
       "title": "Desenvolvedor Full Stack",
       "company": "Fleye",
       "description": "Desenvolvimento full stack de produtos digitais, incluindo aplicativos móveis multiplataforma (React Native/Expo), backends NestJS serverless na AWS, arquitetura de monorepo, pipelines de CI/CD e práticas de observabilidade. Contribuí para o desenvolvimento e lançamento do Capela (350K+ usuários), participei amplamente do IELB+ e desenvolvi um sistema de tradução para o aplicativo de provisionamento para técnicos da INT6.",
-      "location": "Remoto / Brasil",
+      "location": "Remoto · Brasil",
       "details": {
         "fullDescription": "Atuação como Desenvolvedor Full Stack na Fleye, um estúdio de produtos digitais especializado em aplicativos voltados a comunidades. O trabalho abrange todo o ciclo de entrega de software: arquitetura e desenvolvimento de aplicativos móveis multiplataforma com React Native e Expo Router, desenvolvimento de backends NestJS seguindo Domain-Driven Design e Clean Architecture e gestão de infraestrutura em nuvem com AWS CDK. Atuação em um monorepo Turborepo, com implantações em múltiplos ambientes (desenvolvimento, homologação e produção) em uma infraestrutura AWS serverless. Os projetos incluem contribuições substanciais para Capela e IELB+, além do desenvolvimento de um sistema de tradução para o aplicativo de provisionamento para técnicos da INT6. O trabalho diário inclui análise de alternativas e suas implicações, revisão de código, testes unitários e de integração com práticas de TDD, configuração de pipelines de CI/CD e monitoramento da saúde da produção com Sentry e PostHog.",
         "responsibilities": [

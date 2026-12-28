@@ -481,13 +481,42 @@ test("Capela links the editorial workflow to the current scheduled publishing de
   }
 });
 
-test("experience renders the localized page heading", async () => {
+test("experience pairs each Fleye contribution with its localized case study and cover", async () => {
+  const cases = [
+    ["capela", "capela-life-plan", "64%"],
+    ["ielb-plus", "ielb-plus-library", "MongoDB"],
+    ["int6", "int6", "AsyncLocalStorage"],
+  ];
+
   for (const { locale } of LOCALES) {
     const html = await getHtml(`/${locale}/Timeline`);
     const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1];
     assert.ok(heading, locale);
     const title = heading.replace(/<[^>]*>/g, " ").trim().replace(/\s+/g, " ");
-    assert.equal(title, locale === "pt" ? "Minha Trajetória" : "My Journey");
+    assert.equal(title, locale === "pt" ? "Experiência profissional" : "Professional experience");
+
+    const fleye = html.match(/<article\b[^>]*aria-labelledby="fleye-title"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(fleye && fleye.includes("Fleye"), locale);
+    assert.ok(fleye.includes(locale === "pt" ? "Desenvolvedor Full Stack" : "Full-Stack Developer"));
+    const rows = [...fleye.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)];
+    assert.equal(rows.length, cases.length);
+    for (const [index, [id, image, evidence]] of cases.entries()) {
+      const row = rows[index][1];
+      const toggle = row.match(/<button\b[^>]*>/)?.[0];
+      assert.ok(toggle, id);
+      assert.equal(getAttribute(toggle, "aria-expanded"), "false");
+      assert.equal(getAttribute(toggle, "aria-controls"), "fleye-" + id);
+      const panel = row.match(/<div\b[^>]*\bid="fleye-[^"]+"[^>]*>/)?.[0];
+      assert.ok(panel && panel.includes("hidden"), id);
+      assert.equal(getAttribute(panel, "id"), getAttribute(toggle, "aria-controls"));
+      const summary = row.slice(0, row.indexOf(panel));
+      assert.ok(summary.includes("/projects/" + image + ".webp"), id);
+      assert.ok(summary.includes(evidence), id);
+      const link = summary.match(/<a\b[^>]*>/)?.[0];
+      assert.ok(link, id);
+      assert.equal(getAttribute(link, "href"), "/" + locale + "/Projects/" + id);
+      assert.ok(summary.includes(locale === "pt" ? "Ver estudo de caso" : "Read case study"));
+    }
   }
 });
 

@@ -8,7 +8,7 @@ export interface FloatingIconsProps {
 }
 
 export interface PageHeaderProps {
-  description: string;
+  description?: string;
   title: string;
   icons?: readonly IconConfig[];
 }

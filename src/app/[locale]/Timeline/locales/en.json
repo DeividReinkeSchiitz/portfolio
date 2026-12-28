@@ -1,7 +1,33 @@
 {
   "page": {
-    "title": "My <span>Journey</span>",
-    "description": "A timeline of my <span>professional experience</span>, education, and key <span>achievements</span> throughout my career."
+    "title": "Professional <span>experience</span>"
+  },
+  "fleye": {
+    "summary": "I build NestJS APIs on AWS and mobile apps with React Native. I help make architectural decisions and investigate production issues.",
+    "technologies": "Core technologies",
+    "roleDetails": "More about my role",
+    "capela": {
+      "context": "Over 350,000 users",
+      "contribution": "I implemented reminder rescheduling on AWS and <strong>reduced UI hangs on iOS by 64%</strong>.",
+      "question": "What changes when someone edits a recurring prayer?",
+      "decision": "I worked on Capela from the start and helped define the recurrence rules. I implemented series editing so a new schedule applies to upcoming prayers while preserving the history of completed ones.",
+      "result": "Before sending a reminder, an AWS Lambda function checks whether the person has already completed the day’s prayer. If so, it skips today’s reminder and keeps tomorrow’s on the schedule.",
+      "volume": "According to Fleye, the Life Plan sends <strong>over 11 million notifications per month</strong>."
+    },
+    "ielb-plus": {
+      "context": "Digital library",
+      "contribution": "I built the batch importer. In a test with <strong>2,000 names</strong>, looking up existing templates took <strong>20 MongoDB queries</strong>.",
+      "question": "How can an import resume after a failure?",
+      "decision": "I grouped the names from the CSV into batches of up to 100 for MongoDB lookups. When writing records, I logged the result of each row before moving on so I could identify where the import stopped.",
+      "result": "I also worked on the service document generator. An AWS Lambda function uses Chromium to convert HTML to PDF and stores the file in S3 for subsequent requests."
+    },
+    "int6": {
+      "context": "Fiber installation",
+      "contribution": "I used Node.js <strong>AsyncLocalStorage</strong> to keep each installation’s language consistent when several technicians query the API at the same time.",
+      "question": "What if the second request finishes first?",
+      "decision": "I implemented the app’s translation system and stored the language in each request’s context. While one installation waits for a response, the API can handle another without mixing up the technicians’ languages.",
+      "result": "I tested concurrent requests with <strong>Promise.all</strong> and checked the language of each response, even when the responses came back in reverse order."
+    }
   },
   "labels": {
     "viewDetails": "View details",
@@ -27,11 +53,11 @@
   },
   "events": {
     "0": {
-      "year": "2025 - Present",
+      "year": "2025 – Present",
       "title": "Full-Stack Developer",
       "company": "Fleye",
       "description": "Full-stack development for digital products, covering cross-platform mobile apps (React Native/Expo), serverless NestJS backends on AWS, monorepo architecture, CI/CD pipelines, and observability practices. Contributed to the development and release of Capela (350K+ users), contributed extensively to IELB+, and developed a translation system for INT6’s technician provisioning app.",
-      "location": "Remote / Brazil",
+      "location": "Remote · Brazil",
       "details": {
         "fullDescription": "Working as a Full Stack Developer at Fleye, a digital product studio specialized in community-driven applications. The role spans the entire software delivery lifecycle: architecting and building cross-platform mobile apps with React Native and Expo Router, developing NestJS backends following Domain-Driven Design and Clean Architecture, and managing cloud infrastructure with AWS CDK. Operating within a Turborepo monorepo, with multi-environment deployments (dev / staging / production) on a serverless AWS stack. Project work includes substantial contributions to both Capela and IELB+, as well as development of a translation system for INT6’s technician provisioning app. Daily work includes trade-off analysis, code reviews, writing unit and integration tests with TDD practices, configuring CI/CD pipelines, and monitoring production health through Sentry and PostHog.",
         "responsibilities": [

@@ -6,7 +6,7 @@ import type { TimelineEvent } from "./types";
 export const TIMELINE_HEADER_ICONS = [
   {
     src: "/path.svg",
-    className: "absolute -top-14 right-0 h-12 w-20 sm:-top-16 sm:h-16 sm:w-24 md:-right-16 md:-top-10 md:h-20 md:w-28",
+    className: "absolute -right-20 -top-4 hidden h-16 w-20 md:block",
   },
 ] satisfies readonly IconConfig[];
 
@@ -19,10 +19,13 @@ export const TIMELINE_EVENT_ICONS = {
 
 export const technologyColors: Record<string, string> = colors;
 
+export const FLEYE_EVENT_ID = 0;
+export const FLEYE_CORE_TECHNOLOGIES = ["TypeScript", "Node.js", "NestJS", "AWS", "MongoDB", "React Native"];
+
 export const timelineData: TimelineEvent[] = [
   {
-    id: 0,
-    year: "2025 - Present",
+    id: FLEYE_EVENT_ID,
+    year: "2025 – Present",
     title: "Full-Stack Developer",
     company: "Fleye",
     image: "/fleye.webp",
@@ -60,7 +63,7 @@ export const timelineData: TimelineEvent[] = [
       "Prettier",
       "Git/GitHub",
     ],
-    location: "Remote / Brazil",
+    location: "Remote · Brazil",
     details: {
       fullDescription:
         "Working as a Full Stack Developer at Fleye, a digital product studio specialized in community-driven applications. The role spans the entire software delivery lifecycle: architecting and building cross-platform mobile apps with React Native and Expo Router, developing NestJS backends following Domain-Driven Design and Clean Architecture, and managing cloud infrastructure with AWS CDK. Operating within a Turborepo monorepo, with multi-environment deployments (dev / staging / production) on a serverless AWS stack. Project work includes substantial contributions to both Capela and IELB+, as well as development of a translation system for INT6. Daily work includes trade-off analysis, code reviews, writing unit and integration tests with TDD practices, configuring CI/CD pipelines, and monitoring production health through Sentry and PostHog.",

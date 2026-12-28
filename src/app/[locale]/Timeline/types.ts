@@ -22,8 +22,6 @@ export interface TimelineEvent {
 
 export interface TimelineCardProps {
   event: TimelineEvent;
-  isLeft: boolean;
-  index: number;
   onOpenDetails?: (event: TimelineEvent) => void;
 }
 

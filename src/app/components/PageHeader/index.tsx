@@ -29,11 +29,12 @@ const PageHeader = ({
           <AnimatedTitle html={title} />
         </div>
 
-        {/* Glow divider line */}
-        <GlowLine />
-
-        {/* Description — smooth fade-up after title */}
-        <AnimatedDescription html={description} />
+        {description && (
+          <>
+            <GlowLine />
+            <AnimatedDescription html={description} />
+          </>
+        )}
       </div>
     </motion.div>
   );
