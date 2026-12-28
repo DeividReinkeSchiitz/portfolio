@@ -34,7 +34,10 @@ const ProjectCatalog = ({ projects }: ProjectCatalogProps) => {
 
   // Effects
   useEffect(() => {
+    const catalogPath = window.location.pathname;
     const syncFromLocation = () => {
+      // A case-study navigation can update history before the catalog unmounts.
+      if (window.location.pathname !== catalogPath) return;
       const project = getProjectFromFragment(projects, window.location.hash);
       setSelectedId(project?.id ?? null);
     };
