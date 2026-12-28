@@ -3,10 +3,10 @@
 import { ArrowLeft, ArrowRight, CircleX } from "lucide-react";
 import { useState } from "react";
 import { DatabaseArt } from "../../Components/CaseStudy/Artwork";
+import { Options, Outcome } from "../../Components/CaseStudy/Diagram";
 import type content from "../locales/pt.json";
 import common from "../styles.module.css";
 import { CommandArt, ReceiptArt } from "./Artwork";
-import { Options, Outcome } from "./Diagram";
 import styles from "./ImportRecovery.module.css";
 
 type Recovery = typeof content.batches.recovery;

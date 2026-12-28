@@ -3,10 +3,10 @@
 import { CircleX } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { LambdaArt } from "../../Components/CaseStudy/Artwork";
+import { Options, Outcome } from "../../Components/CaseStudy/Diagram";
 import type content from "../locales/pt.json";
 import common from "../styles.module.css";
 import { ApiArt, MonitorArt, NetworkArt, PdfArt, StorageArt } from "./Artwork";
-import { Options, Outcome } from "./Diagram";
 import styles from "./Architecture.module.css";
 
 const scenarios = ["generate", "read", "failure"] as const;

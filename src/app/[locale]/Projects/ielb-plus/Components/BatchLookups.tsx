@@ -6,10 +6,10 @@ import { HTML_LANGUAGES } from "@/services/i18n/constants";
 import type { Locale } from "@/services/i18n/types";
 import { EXAMPLE_LIMIT, LOOKUP_SIZE, lookupBatches } from "../batches";
 import { DatabaseArt } from "../../Components/CaseStudy/Artwork";
+import { Options } from "../../Components/CaseStudy/Diagram";
 import type content from "../locales/pt.json";
 import common from "../styles.module.css";
 import { CsvArt } from "./Artwork";
-import { Options } from "./Diagram";
 import styles from "./BatchLookups.module.css";
 
 type Lookups = typeof content.batches.lookups;

@@ -34,3 +34,13 @@ export function getExecution(isolated: boolean) {
     response: isolated ? saved : a.saved,
   }));
 }
+
+export function getExecutionSteps(isolated: boolean) {
+  const [b, a] = getExecution(isolated);
+  return [
+    { flow: b, event: "begin", description: "beginB" },
+    { flow: a, event: "begin", description: "beginA" },
+    { flow: a, event: "finish", description: "finishA" },
+    { flow: b, event: "finish", description: isolated ? "isolated" : "global" },
+  ] as const;
+}

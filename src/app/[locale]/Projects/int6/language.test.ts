@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { getExecution, getTranslations, languages } from "./language";
+import { getExecution, getExecutionSteps, getTranslations, languages } from "./language";
 
 test("the two example requests start with normalized languages and running messages", () => {
   const rows = getTranslations("start", "en");
@@ -35,4 +35,15 @@ test("only the hypothetical shared translator changes the waiting flow's respons
     .filter(row => row.response !== row.initial).map(row => row.id);
   assert.deepEqual(changed(false), ["B"]);
   assert.deepEqual(changed(true), []);
+});
+
+test("the replay returns to B after A responds and explains the active strategy", () => {
+  for (const isolated of [true, false]) {
+    const steps = getExecutionSteps(isolated);
+    assert.deepEqual(steps.map(({ flow, event }) => [flow.id, event]), [
+      ["B", "begin"], ["A", "begin"], ["A", "finish"], ["B", "finish"],
+    ]);
+    assert.equal(steps[3].flow.response, isolated ? "es" : "pt-BR");
+    assert.equal(steps[3].description, isolated ? "isolated" : "global");
+  }
 });

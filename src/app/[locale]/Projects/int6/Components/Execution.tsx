@@ -1,59 +1,89 @@
 "use client";
 
-import { CircleCheck, RotateCcw, TriangleAlert } from "lucide-react";
-import { useState } from "react";
-import { getExecution } from "../language";
+import { Hourglass, Pause, Play, RotateCcw } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Options, Outcome } from "../../Components/CaseStudy/Diagram";
+import { getExecutionSteps } from "../language";
 import type content from "../locales/pt.json";
-import styles from "../styles.module.css";
+import common from "../styles.module.css";
+import { Contexts, Reply, Router } from "./FlowArt";
+import styles from "./Execution.module.css";
+
+const strategies = ["isolated", "global"] as const;
+type Strategy = typeof strategies[number];
 
 const Execution = ({ copy }: { copy: typeof content.race }) => {
-  const [isolated, setIsolated] = useState(true);
-  const [replay, setReplay] = useState(0);
-  const Icon = isolated ? CircleCheck : TriangleAlert;
+  const [strategy, setStrategy] = useState<Strategy>("isolated");
+  const isolated = strategy === "isolated";
+  const steps = getExecutionSteps(isolated);
+  const last = steps.length - 1;
+  const [step, setStep] = useState(last);
+  const [playing, setPlaying] = useState(false);
+
+  const PlaybackIcon = playing ? Pause : step === last ? RotateCcw : Play;
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => {
+      setStep(step + 1);
+      if (step + 1 === last) setPlaying(false);
+    }, 2500);
+    return () => window.clearTimeout(timer);
+  }, [playing, step, last]);
+
+  const selectStep = (index: number) => {
+    setPlaying(false);
+    setStep(index);
+  };
+
+  const selectStrategy = (value: Strategy) => {
+    setStrategy(value);
+    selectStep(last);
+  };
 
   return (
-    <figure className={`portfolio-card ${styles.figure}`}>
-      <figcaption className={styles.caption}>
-        <h3>{copy.title}</h3>
-        <div className={styles.options} role="group" aria-label={copy.label}>
-          <button className="portfolio-option" type="button" aria-pressed={isolated}
-            onClick={() => setIsolated(true)}>{copy.isolated}</button>
-          <button className="portfolio-option" type="button" aria-pressed={!isolated}
-            onClick={() => setIsolated(false)}>{copy.global}</button>
-        </div>
-      </figcaption>
-      <div className={styles.timeline} key={`${isolated}-${replay}`} data-replayed={replay > 0}>
-        {getExecution(isolated).map(({ id, initial, response }) => {
-          const changed = initial !== response;
+    <figure id="ordem-de-execucao" className={common.figure}>
+      <Options title={copy.title} label={copy.label} choices={strategies} selected={strategy}
+        labelFor={(id) => copy[id]} onSelect={selectStrategy} />
+      <Outcome art={<Contexts isolated={isolated} />} result={{
+        title: isolated ? copy.isolatedHeading : copy.sharedHeading,
+        body: isolated ? copy.isolatedText : copy.sharedText,
+      }} />
+      <div className={styles.timeline} role="group" aria-label={copy.title}>
+        {steps.map(({ event, flow: { id, initial, response } }, index) => {
+          const begin = event === "begin";
+          const changed = !begin && response !== initial;
           return (
-            <div key={id} data-flow={id} className={styles.row}>
-              <b>{copy.flow} {id}</b>
-              <div className={styles.span}>
-                <div className={styles.event}><span>{copy.begin}</span><strong>{initial}</strong></div>
-                <div className={styles.wait} aria-hidden><i /></div>
-                <div className={styles.event} data-error={changed}>
-                  <span>{copy.finish}</span>
-                  <strong>{response}</strong>
-                  {changed ? <TriangleAlert aria-label={copy.wrong} /> : <CircleCheck aria-label={copy.correct} />}
-                </div>
-              </div>
-            </div>
+            <button key={`${id}-${event}`} type="button" className={styles.step}
+              aria-pressed={step === index} onClick={() => selectStep(index)}>
+              <span className={styles.icon}>
+                <span>{index + 1}</span>
+                {begin ? <Router /> : <Reply changed={changed} />}
+              </span>
+              <b>{copy.flow} {id}<span> · </span><span>{copy[event]}</span></b>
+              <strong data-changed={changed}>{begin ? initial : response}</strong>
+              {!begin && <span className="sr-only">{changed ? copy.wrong : copy.correct}</span>}
+            </button>
           );
         })}
+        <span className={styles.wait} aria-hidden>
+          <span><Hourglass size={16} />{copy.wait}</span>
+        </span>
+        <span className={styles.short} aria-hidden />
       </div>
       <div className={styles.playback}>
-        <button type="button" className={`portfolio-control ${styles.replay}`} onClick={() => setReplay(n => n + 1)}>
-          <RotateCcw size={16} aria-hidden />{copy.replay}
+        <button type="button" onClick={() => {
+          if (step === last) setStep(0);
+          setPlaying(!playing);
+        }}>
+          <PlaybackIcon size={17} aria-hidden />
+          {playing ? copy.pause : step === last ? copy.replay : copy.resume}
         </button>
-        <p>{copy.note}</p>
+        <p role="status" aria-atomic="true">
+          <b>{step + 1}/{steps.length}</b> {copy.steps[steps[step].description]}
+        </p>
       </div>
-      <div className={styles.outcome} data-error={!isolated} aria-live="polite" aria-atomic="true">
-        <Icon aria-hidden />
-        <div>
-          <strong>{isolated ? copy.isolatedHeading : copy.sharedHeading}</strong>
-          <p>{isolated ? copy.isolatedText : copy.sharedText}</p>
-        </div>
-      </div>
+      <p className={styles.note}>{copy.note}</p>
     </figure>
   );
 };

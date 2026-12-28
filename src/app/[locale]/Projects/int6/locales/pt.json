@@ -2,7 +2,7 @@
   "back": "Voltar aos projetos",
   "caseStudy": "Estudo de caso",
   "brand": "Provisionamento de fibra óptica",
-  "coverAlt": "Tela de provisionamento Wi-Fi da INT6 com dois balões ilustrando a mesma mensagem em português e inglês.",
+  "coverAlt": "Tela de provisionamento da INT6 ao lado de um roteador Wi-Fi ilustrado e da mesma mensagem em português e inglês.",
   "intro": "Na Fleye, implementei a tradução do app da INT6 para técnicos de campo. Como manter as instruções de cada instalação no mesmo idioma enquanto a API atende vários técnicos ao mesmo tempo?",
   "cta": "Simular duas instalações",
   "product": "Conhecer a INT6",
@@ -44,7 +44,6 @@
   "race": {
     "title": "Ordem de execução",
     "label": "Estratégia de tradução",
-    "replay": "Rever sequência",
     "global": "Idioma global",
     "isolated": "Contextos isolados",
     "begin": "Início",
@@ -56,7 +55,18 @@
     "sharedText": "O fluxo A trocaria o valor compartilhado de es para pt-BR. Ao retomar a execução, o fluxo B usaria esse valor e responderia em português.",
     "isolatedHeading": "Com AsyncLocalStorage, B mantém o espanhol",
     "isolatedText": "Cada consulta tem seu próprio contexto. Mesmo depois da resposta em português do fluxo A, o tradutor do fluxo B ainda usa o espanhol.",
-    "note": "Simulação da ordem dos eventos, sem escala de tempo. O idioma global é uma alternativa hipotética."
+    "note": "Simulação da ordem dos eventos, sem escala de tempo. O idioma global é uma alternativa hipotética.",
+    "replay": "Rever sequência",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "wait": "B aguarda",
+    "steps": {
+      "beginB": "B começa em espanhol e aguarda uma operação assíncrona.",
+      "beginA": "Enquanto B aguarda, A começa em português.",
+      "finishA": "A responde em português antes de B terminar.",
+      "isolated": "B retoma seu próprio contexto e responde em espanhol.",
+      "global": "B lê o último idioma definido por A e responde em português."
+    }
   },
   "proofTitle": "Como validei o isolamento",
   "proof": "No teste de concorrência, usei Promise.all para executar duas consultas com tempos de espera diferentes. As duas começam em inglês. Depois de vincular os fluxos e aguardar as operações assíncronas, o teste confere se A manteve o português e B, o espanhol. Outro teste verifica o cabeçalho da resposta."

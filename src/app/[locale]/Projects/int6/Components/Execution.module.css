@@ -1,0 +1,161 @@
+.timeline {
+  --art: clamp(60px, 6vw, 76px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 12px;
+  margin: 28px var(--gutter) 22px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+  line-height: 1.3;
+  border-radius: 8px;
+}
+.step:nth-child(1) { grid-area: 1 / 1; }
+.step:nth-child(2) { grid-area: 2 / 2; }
+.step:nth-child(3) { grid-area: 2 / 3; }
+.step:nth-child(4) { grid-area: 1 / 4; }
+.icon {
+  display: block;
+  position: relative;
+  width: var(--art);
+  margin-bottom: 4px;
+}
+.icon span {
+  position: absolute;
+  top: -7px;
+  left: -24px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: .875rem;
+}
+.step b { font-size: clamp(.875rem, 1.45vw, 1rem); font-weight: 800; }
+.step strong { color: var(--project-color); font-weight: 800; }
+.step strong[data-changed="true"] { color: var(--ink); box-shadow: inset 0 -.5em var(--lime); }
+.step:hover .icon span { background: var(--illustration-fill); }
+.step[aria-pressed="true"] .icon span { background: var(--lime); box-shadow: 2px 2px var(--ink); }
+.step:hover b, .step[aria-pressed="true"] b { text-decoration: underline 2px var(--project-color); text-underline-offset: 3px; }
+
+.wait, .short {
+  position: relative;
+  pointer-events: none;
+  align-self: start;
+  margin: calc(var(--art) / 2) calc(12.5% + var(--art) / 2 + 20px) 0;
+  grid-area: 1 / 1 / 2 / 5;
+  border-top: 2px solid;
+}
+.short {
+  grid-area: 2 / 2 / 3 / 4;
+  margin-inline: calc(25% + var(--art) / 2 + 16px);
+}
+.wait::after, .short::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  top: -6px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid;
+  border-top: 2px solid;
+  transform: rotate(45deg);
+}
+.wait span {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  padding-inline: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--sheet);
+  font-size: .9375rem;
+  font-weight: 700;
+}
+
+.playback {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px var(--gutter);
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+.playback button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+  min-width: 180px;
+  min-height: 44px;
+  border: 1px solid var(--ink);
+  border-radius: 9px;
+  font-weight: 750;
+  background: var(--sheet);
+}
+.playback button:hover { background: var(--tint); }
+.playback b { color: var(--project-color); font-weight: 800; margin-right: 6px; }
+.note {
+  padding: 12px var(--gutter);
+  background: var(--theme-card);
+  border-top: 2px solid var(--ink);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 660px) {
+  .timeline {
+    --art: 46px;
+    --indent: clamp(48px, 12vw, 64px);
+    --offset: 17px;
+    margin: 22px var(--gutter);
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
+  .step {
+    flex-direction: row;
+    text-align: left;
+    gap: 8px;
+    padding-left: var(--offset);
+  }
+  .step:nth-child(2) { grid-area: 2 / 1; margin-left: var(--indent); }
+  .step:nth-child(3) { grid-area: 3 / 1; margin-left: var(--indent); }
+  .step:nth-child(4) { grid-area: 4 / 1; }
+  .icon { flex: none; margin-bottom: 0; }
+  .icon span { width: 23px; height: 23px; left: calc(-1 * var(--offset)); font-size: .8125rem; }
+  .step strong { flex: none; margin-left: auto; font-size: .9375rem; }
+  .wait, .short {
+    align-self: stretch;
+    grid-area: 1 / 1 / 5 / 2;
+    justify-self: start;
+    margin: calc(var(--art) + 3px) 0 calc(var(--art) + 6px) calc(var(--offset) + var(--art) / 2);
+    border-top: 0;
+    border-left: 2px solid;
+  }
+  .short { grid-row: 2 / 4; margin-left: calc(var(--offset) + var(--art) / 2 + var(--indent)); }
+  .wait span { display: none; }
+  .wait::after, .short::after {
+    top: auto;
+    bottom: 1px;
+    right: -4px;
+    transform: rotate(135deg);
+  }
+  .playback { flex-direction: column; align-items: stretch; gap: 12px; font-size: .875rem; }
+  .playback p { min-height: 2.9em; }
+  .note { font-size: .8125rem; }
+}
+@media (max-width: 420px) {
+  .step b { display: grid; }
+  .step b span:first-child { display: none; }
+  .step b span:last-child { font-weight: 550; }
+}

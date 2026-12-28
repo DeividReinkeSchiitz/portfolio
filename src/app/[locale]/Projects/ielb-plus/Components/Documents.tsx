@@ -2,9 +2,9 @@
 
 import { QrCode } from "lucide-react";
 import { useState } from "react";
+import { Options } from "../../Components/CaseStudy/Diagram";
 import type content from "../locales/pt.json";
 import common from "../styles.module.css";
-import { Options } from "./Diagram";
 import styles from "./Documents.module.css";
 
 type Preview = typeof content.documents.preview;

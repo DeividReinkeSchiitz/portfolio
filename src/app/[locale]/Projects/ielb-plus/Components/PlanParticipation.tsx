@@ -3,11 +3,11 @@
 import { ArrowRight, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { BookArt, Drawing } from "../../Components/CaseStudy/Artwork";
+import { Options, Outcome } from "../../Components/CaseStudy/Diagram";
 import type content from "../locales/pt.json";
 import { participation, scenarios, type Scenario } from "../readingPlan";
 import common from "../styles.module.css";
 import { ReaderArt } from "./Artwork";
-import { Options, Outcome } from "./Diagram";
 import styles from "./PlanParticipation.module.css";
 
 type Copy = typeof content.plans.participation;

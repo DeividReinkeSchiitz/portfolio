@@ -1,69 +1,59 @@
 "use client";
 
-import { CircleCheck } from "lucide-react";
+import { CheckCheck } from "lucide-react";
 import { useState } from "react";
+import { DatabaseArt } from "../../Components/CaseStudy/Artwork";
+import { Options, Outcome } from "../../Components/CaseStudy/Diagram";
 import { getTranslations, languages, scenarios, type Language, type Scenario } from "../language";
 import type content from "../locales/pt.json";
-import styles from "../styles.module.css";
-import { Connector, Record, Reply, Request } from "./FlowArt";
+import common from "../styles.module.css";
+import { LegacyRecord, Request, Translator } from "./FlowArt";
+import styles from "./LanguageFlow.module.css";
 
 const LanguageFlow = ({ copy }: { copy: typeof content.diagram }) => {
   const [scenario, setScenario] = useState<Scenario>("concurrent");
   const [requested, setRequested] = useState<Language>("en");
-  const rows = getTranslations(scenario, requested);
-  const summary = copy[scenario];
+  const { heading, text } = copy[scenario];
+  const legacy = scenario === "legacy";
 
   return (
-    <figure className={`portfolio-card ${styles.figure} ${styles.light}`}>
-      <figcaption className={styles.caption}>
-        <h3>{copy.title}</h3>
-        <div className={styles.options} role="group" aria-label={copy.label}>
-          {scenarios.map((key) => (
-            <button key={key} className="portfolio-option" type="button" aria-pressed={key === scenario}
-              onClick={() => setScenario(key)}>{copy[key].label}</button>
-          ))}
-        </div>
-      </figcaption>
+    <figure id="idioma-api" className={common.figure}>
+      <Options title={copy.title} label={copy.label} choices={scenarios} selected={scenario}
+        labelFor={(id) => copy[id].label} onSelect={setScenario} />
+      <Outcome art={<Translator />} result={{ title: heading, body: text }} />
       {scenario === "concurrent" && (
         <div className={styles.input}>
           <span>{copy.input}</span>
-          <div className={styles.options} role="group" aria-label={copy.input}>
+          <div role="group" aria-label={copy.input}>
             {languages.map((code) => (
-              <button key={code} className="portfolio-option" type="button" aria-pressed={requested === code}
+              <button key={code} type="button" aria-pressed={code === requested}
                 onClick={() => setRequested(code)}>{code}</button>
             ))}
           </div>
         </div>
       )}
-      <div aria-live="polite" aria-atomic="true">
-        {rows.map(({ id, language, message, request, stored }) => (
-          <div key={id} className={styles.path} data-flow={id}>
-            <div>
+      <div className={styles.routes} aria-live="polite" aria-atomic="true">
+        {getTranslations(scenario, requested).map(({ id, language, message, request, stored }) => (
+          <ol className={styles.route} key={id} aria-label={`${copy.request} ${id}`}>
+            <li>
               <Request />
-              <span>{copy.request} {id}</span>
-              <b key={request}>{request}</b>
-            </div>
-            <Connector key={`in-${scenario}-${request}`} />
-            <div>
-              <Record legacy={scenario === "legacy"} />
-              <span>{scenario === "legacy" ? copy.previous : copy.stored}</span>
-              <b key={stored}>{stored ?? copy.missing}</b>
-            </div>
-            <Connector key={`out-${scenario}-${request}`} />
-            <div>
-              <Reply active={scenario === "start"} />
-              <span>{copy.response} · <span className={styles.code}>{language}</span></span>
-              <b key={message} lang={language}>{message}</b>
-            </div>
-          </div>
+              <b>{copy.request} {id}</b>
+              <span>{request}</span>
+            </li>
+            <li>
+              {legacy ? <LegacyRecord missing={!stored} /> : <DatabaseArt />}
+              <b>{legacy ? copy.previous : copy.stored}</b>
+              <span>{stored ?? copy.missing}</span>
+            </li>
+            <li>
+              <div className={styles.bubble}>
+                <span>{copy.response} · {language}</span>
+                <b lang={language}>{message}</b>
+                {scenario !== "start" && <CheckCheck size={19} strokeWidth={2.5} aria-hidden />}
+              </div>
+            </li>
+          </ol>
         ))}
-        <div className={styles.outcome}>
-          <CircleCheck aria-hidden />
-          <div>
-            <strong>{summary.heading}</strong>
-            <p>{summary.text}</p>
-          </div>
-        </div>
       </div>
     </figure>
   );

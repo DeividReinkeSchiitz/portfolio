@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import styles from "../styles.module.css";
+import styles from "./Diagram.module.css";
 
 interface OptionsProps<T extends string | number> {
   title: string;

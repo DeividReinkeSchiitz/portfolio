@@ -2,7 +2,7 @@
   "back": "Back to projects",
   "caseStudy": "Case study",
   "brand": "Fiber provisioning",
-  "coverAlt": "INT6’s Wi-Fi provisioning screen with two speech bubbles showing the same message in Portuguese and English.",
+  "coverAlt": "INT6’s provisioning screen beside an illustrated Wi-Fi router and the same message in Portuguese and English.",
   "intro": "At Fleye, I localized INT6’s app for field technicians. How do you keep each installation’s instructions in the same language while the API serves several technicians at once?",
   "cta": "Simulate two installations",
   "product": "Explore INT6",
@@ -44,7 +44,6 @@
   "race": {
     "title": "Execution order",
     "label": "Translation strategy",
-    "replay": "Replay sequence",
     "global": "Global language",
     "isolated": "Isolated contexts",
     "begin": "Start",
@@ -56,7 +55,18 @@
     "sharedText": "Flow A would change the shared value from es to pt-BR. When flow B resumed, it would read that value and reply in Portuguese.",
     "isolatedHeading": "With AsyncLocalStorage, B keeps Spanish",
     "isolatedText": "Each request has its own context. Even after flow A replies in Portuguese, the translator for flow B still uses Spanish.",
-    "note": "The timeline shows event order only. The global language is a hypothetical alternative."
+    "note": "The timeline shows event order only. The global language is a hypothetical alternative.",
+    "replay": "Replay sequence",
+    "pause": "Pause",
+    "resume": "Resume",
+    "wait": "B waits",
+    "steps": {
+      "beginB": "B starts in Spanish and waits for an asynchronous operation.",
+      "beginA": "While B waits, A starts in Portuguese.",
+      "finishA": "A replies in Portuguese before B finishes.",
+      "isolated": "B resumes in its own context and replies in Spanish.",
+      "global": "B reads the language last set by A and replies in Portuguese."
+    }
   },
   "proofTitle": "How I tested isolation",
   "proof": "In the concurrency test, I used Promise.all to run two lookups with different delays. Both start in English. After binding the flows and waiting for the asynchronous operations, the test checks that A kept Portuguese and B kept Spanish. A separate test checks the response header."
