@@ -2,8 +2,9 @@
 
 import { TriangleAlert } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { DatabaseArt, LambdaArt } from "../../../Components/CaseStudy/Artwork";
 import {
-  BellArt, CalendarArt, DatabaseArt, GatewayArt, LambdaArt, PhoneArt, PublishArt, QueueArt,
+  BellArt, CalendarArt, GatewayArt, PhoneArt, PublishArt, QueueArt,
 } from "../Artwork";
 import type { ArchitectureCopy, NodeProps, Scenario } from "./types";
 import styles from "./styles.module.css";

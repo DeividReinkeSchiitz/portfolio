@@ -1,9 +1,10 @@
 "use client";
 
-import { BookOpen, Presentation, QrCode } from "lucide-react";
+import { QrCode } from "lucide-react";
 import { useState } from "react";
 import type content from "../locales/pt.json";
 import common from "../styles.module.css";
+import { Options } from "./Diagram";
 import styles from "./Documents.module.css";
 
 type Preview = typeof content.documents.preview;
@@ -27,22 +28,16 @@ const Documents = ({ copy }: { copy: Preview }) => {
   const current = slides[index];
 
   return (
-    <figure className={common.figure}>
-      <figcaption className={common.caption}>
-        <h3>{copy.title}</h3>
-        <div className={common.options} role="group" aria-label={copy.title}>
-          {(["pastor", "congregation"] as const).map((id) => (
-            <button type="button" key={id} aria-pressed={audience === id} onClick={() => {
-              setAudience(id);
-              setIndex(0);
-            }}>{copy[id]}</button>
-          ))}
-        </div>
-      </figcaption>
+    <figure id="formatos" className={common.figure}>
+      <Options title={copy.title} choices={["pastor", "congregation"] as const} selected={audience}
+        labelFor={(id) => copy[id]} onSelect={(id) => {
+          setAudience(id);
+          setIndex(0);
+        }} />
 
       <div className={styles.comparison}>
         <div>
-          <h4><Presentation aria-hidden size={20} />{copy.slides}<span>16:9</span></h4>
+          <h4>{copy.slides}<span>16:9</span></h4>
           <div className={styles.screen} aria-live="polite" aria-atomic="true">
             <div className={styles.strip}>
               <b>{current.title}</b>
@@ -66,13 +61,16 @@ const Documents = ({ copy }: { copy: Preview }) => {
         </div>
 
         <div>
-          <h4><BookOpen aria-hidden size={20} />{copy.leaflet}<span>A5</span></h4>
+          <h4>{copy.leaflet}<span>A5</span></h4>
           <div className={styles.leaflet}>
             <div className={styles.masthead}>
+              <svg aria-hidden viewBox="0 0 24 32" fill="none" stroke="currentColor" strokeWidth="4">
+                <path d="M12 1v30M2 10h20" />
+              </svg>
               <div><b>{copy.service}</b><span>IELB+ · {copy[audience]}</span></div>
               <QrCode aria-hidden />
             </div>
-            <div className={styles.columns}>
+            <div className={styles.columns} data-selected={current.type}>
               <div>
                 <b>{copy.opening}</b>
                 {pastor && <p data-type="private">{copy.privateText}</p>}
@@ -86,8 +84,10 @@ const Documents = ({ copy }: { copy: Preview }) => {
           </div>
         </div>
       </div>
-      <p role="status" className={styles.result}>{pastor ? copy.pastorResult : copy.congregationResult}</p>
-      <p className={common.note}>{copy.note}</p>
+      <div className={common.note}>
+        <b role="status">{pastor ? copy.pastorResult : copy.congregationResult}</b>
+        <p>{copy.note}</p>
+      </div>
     </figure>
   );
 };

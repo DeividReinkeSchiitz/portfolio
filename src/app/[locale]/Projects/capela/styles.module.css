@@ -2,6 +2,7 @@
   --on-project: var(--theme-card-ink);
   --gold: var(--theme-accent);
   --mint: #98c7b2;
+  --illustration-fill: var(--mint);
   --line: #b8b1a4;
 }
 

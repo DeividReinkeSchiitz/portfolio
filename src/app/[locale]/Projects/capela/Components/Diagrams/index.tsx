@@ -1,14 +1,15 @@
 "use client";
 
 import {
-  ArrowRight, BellOff, BookOpen, CalendarDays, Check, ChevronRight, CircleCheck,
-  Cross, GripVertical, LayoutGrid, List, PanelTop, TriangleAlert,
+  ArrowRight, BookOpen, CalendarDays, ChevronRight, CircleCheck,
+  Cross, GripVertical, LayoutGrid, List, PanelTop,
 } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import { BookArt, LambdaArt } from "../../../Components/CaseStudy/Artwork";
 import { LITURGY_RECORD_LIMITS } from "../../constants";
 import {
-  BookArt, CalendarArt, GatewayArt, GestureArt, LambdaArt, PublishedPageArt, TimerArt,
+  BellArt, CalendarArt, GatewayArt, GestureArt, PublishedPageArt, TimerArt,
 } from "../Artwork";
 import type { ComparisonProps, DismissCopy, PreviewCopy, PublicationCopy, QueryCopy, QueueCopy } from "./types";
 import styles from "./styles.module.css";
@@ -190,35 +191,39 @@ export const ScheduledUpdate = ({ copy }: { copy: PublicationCopy }) => (
 );
 
 export const Notifications = ({ copy }: { copy: QueueCopy }) => (
-  <Comparison labels={copy}>
+  <Comparison id="ordem-dos-eventos" labels={copy}>
     {(reversed) => (
       <div className={styles.events}>
         <div className={styles.rows}>
           <div>
             <h4>{copy.sent}</h4>
             <span><CalendarDays aria-hidden />{copy.edit}</span>
-            <span><Check aria-hidden />{copy.complete}</span>
+            <span><CircleCheck aria-hidden />{copy.complete}</span>
           </div>
           <svg aria-hidden viewBox="0 0 140 120" preserveAspectRatio="none" fill="none" strokeWidth="3">
-            <path stroke="var(--edit)" d={reversed ? "M0 30 C62 30 78 90 140 90" : "M0 30H140"} />
-            <path stroke="var(--complete)" d={reversed ? "M0 90 C62 90 78 30 140 30" : "M0 90H140"} />
+            <path stroke="var(--ink)" strokeDasharray="7 5" d={reversed ? "M0 90 C62 90 78 30 140 30" : "M0 90H140"} />
+            <path stroke="var(--sheet)" strokeWidth="10" d={reversed ? "M0 30 C62 30 78 90 140 90" : "M0 30H140"} />
+            <path stroke="var(--ink)" d={reversed ? "M0 30 C62 30 78 90 140 90" : "M0 30H140"} />
           </svg>
           <div>
             <h4>{copy.received}</h4>
             {(reversed ? [true, false] : [false, true]).map((done) => (
-              <span key={String(done)} data-done={done}>{done ? copy.completeEvent : copy.editEvent}</span>
+              <span key={String(done)} data-done={done}>
+                {done ? <CircleCheck aria-hidden /> : <CalendarDays aria-hidden />}
+                {done ? copy.completeEvent : copy.editEvent}
+              </span>
             ))}
           </div>
         </div>
         <div className={styles.outcomes} aria-live="polite" aria-atomic="true">
-          <div data-warning={reversed}>
+          <div>
             <small>{copy.previous}</small>
-            {reversed ? <TriangleAlert aria-hidden /> : <BellOff aria-hidden />}
+            <BellArt silent={!reversed} />
             {reversed ? copy.bug : copy.ok}
           </div>
           <div>
             <small>{copy.latest}</small>
-            <BellOff aria-hidden />{copy.ok}
+            <BellArt silent />{copy.ok}
           </div>
         </div>
       </div>

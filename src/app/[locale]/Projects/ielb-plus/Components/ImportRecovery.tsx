@@ -1,10 +1,12 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, CircleCheck, CircleX, Info, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ArrowRight, CircleX } from "lucide-react";
 import { useState } from "react";
+import { DatabaseArt } from "../../Components/CaseStudy/Artwork";
 import type content from "../locales/pt.json";
 import common from "../styles.module.css";
-import ImportArt from "./ImportArt";
+import { CommandArt, ReceiptArt } from "./Artwork";
+import { Options, Outcome } from "./Diagram";
 import styles from "./ImportRecovery.module.css";
 
 type Recovery = typeof content.batches.recovery;
@@ -24,23 +26,16 @@ const rows: Record<Scenario, [Row, Row, Row]> = {
 const ImportRecovery = ({ copy }: { copy: Recovery }) => {
   const [scenario, setScenario] = useState<Scenario>("lost");
   const state = copy[scenario];
-  const Status = { preview: Info, lost: TriangleAlert, resume: CircleCheck, conflict: CircleX }[scenario];
+  const blocked = scenario === "lost" || scenario === "conflict";
 
   return (
-    <figure className={`${common.figure} ${common.light} ${styles.diagram}`} data-scenario={scenario}>
-      <figcaption className={common.caption}>
-        <h3>{copy.title}</h3>
-        <div role="group" aria-label={copy.label} className={common.options}>
-          {scenarios.map((id) => (
-            <button key={id} type="button" aria-pressed={scenario === id} onClick={() => setScenario(id)}>
-              {copy[id].label}
-            </button>
-          ))}
-        </div>
-      </figcaption>
+    <figure id="importacao" className={`${common.figure} ${styles.diagram}`} data-scenario={scenario}>
+      <Options title={copy.title} label={copy.label} choices={scenarios} selected={scenario}
+        onSelect={setScenario} labelFor={(id) => copy[id].label} />
+      <Outcome art={<ReceiptArt blocked={blocked} />} result={state} />
 
       <div className={styles.exchange}>
-        <div className={styles.node}><ImportArt subject="command" />{copy.command}</div>
+        <div className={styles.node}><CommandArt />{copy.command}</div>
         <div className={styles.messages}>
           <span>{state.request}</span>
           <div className={styles.request} aria-hidden><ArrowRight /></div>
@@ -49,7 +44,7 @@ const ImportRecovery = ({ copy }: { copy: Recovery }) => {
           </div>
           <span>{state.response}</span>
         </div>
-        <div className={styles.node}><ImportArt subject="database" />MongoDB</div>
+        <div className={styles.node}><DatabaseArt />MongoDB</div>
       </div>
 
       <table className={styles.records}>
@@ -73,11 +68,6 @@ const ImportRecovery = ({ copy }: { copy: Recovery }) => {
           })}
         </tbody>
       </table>
-
-      <div role="status" className={common.outcome} aria-atomic="true">
-        <Status aria-hidden />
-        <div><b>{state.title}</b><p>{state.body}</p></div>
-      </div>
     </figure>
   );
 };

@@ -48,7 +48,7 @@ const IelbPlus = async ({ params }: LocaleRouteProps) => {
       brand="Igreja Evangélica Luterana do Brasil"
       action={{ href: "#arquitetura", label: architecture.cta }}
       openInNewTab
-      cover={<Cover service={documents.preview.service} opening={documents.preview.opening} />}
+      cover={<Cover project={project} service={documents.preview.service} opening={documents.preview.opening} />}
     >
       <nav aria-label={copy.chapters} className={styles.toc}>
         {chapters.map(({ id, label }, index) => (

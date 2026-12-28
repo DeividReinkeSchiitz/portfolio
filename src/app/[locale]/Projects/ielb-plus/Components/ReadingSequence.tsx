@@ -1,7 +1,8 @@
 "use client";
 
-import { BookOpen, Check, RotateCcw } from "lucide-react";
+import { Check, RotateCcw } from "lucide-react";
 import { useState } from "react";
+import { BookArt } from "../../Components/CaseStudy/Artwork";
 import type content from "../locales/pt.json";
 import { getReadingProgress, initiallyPublished, readingOrder, type Reading } from "../readingPlan";
 import common from "../styles.module.css";
@@ -18,10 +19,10 @@ const ReadingSequence = ({ copy }: { copy: Sequence }) => {
     : [...previous, id]);
 
   return (
-    <figure className={common.figure}>
-      <figcaption className={common.caption}>
+    <figure id="sequencia" className={common.figure}>
+      <figcaption>
         <h3>{copy.title}</h3>
-        <button type="button" className={styles.reset} onClick={() => setPublished(initiallyPublished)}>
+        <button type="button" className={common.action} onClick={() => setPublished(initiallyPublished)}>
           <RotateCcw size={17} aria-hidden />{copy.reset}
         </button>
       </figcaption>
@@ -50,7 +51,7 @@ const ReadingSequence = ({ copy }: { copy: Sequence }) => {
           <h4>{copy.preview}</h4>
           <div className={styles.reader} role="status" aria-atomic="true">
             {target ? <ReadingCover reading={target} /> : (
-              <div className={styles.empty}><BookOpen size={46} aria-hidden /></div>
+              <div className={styles.empty}><BookArt /></div>
             )}
             <div className={styles.details}>
               {target && <span>{copy.continue}</span>}
@@ -71,7 +72,7 @@ const ReadingSequence = ({ copy }: { copy: Sequence }) => {
           </div>
         </div>
       </div>
-      <p role="status" className={styles.explanation}>{copy[position]}</p>
+      <p role="status" className={common.note}><b>{copy[position]}</b></p>
     </figure>
   );
 };

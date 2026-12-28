@@ -1,62 +1,61 @@
 import type { Reading } from "../readingPlan";
 
-const sky = {
-  promise: "#aaa6f2", path: "#ffcd86", rest: "#ffae8a", seed: "#a9e5d6", light: "#8278db",
+const ReadingCover = ({ reading }: { reading: Reading }) => {
+  const water = reading === "rest" || reading === "light";
+  return (
+    <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" fill="none" stroke="var(--ink)" strokeWidth="3"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect width="320" height="130" stroke="none" fill="var(--illustration-fill)" />
+      <circle cx="237" cy="63" r="34" fill="var(--gold)" />
+      <path d="M23 27h42m-23-7h42m184 20h32" stroke="var(--paper)" />
+      {reading === "promise" && (
+        <g strokeWidth="11">
+          <path d="M29 100a76 76 0 0 1 152 0" stroke="var(--gold)" />
+          <path d="M40 100a65 65 0 0 1 130 0" stroke="var(--paper)" />
+          <path d="M51 100a54 54 0 0 1 108 0" stroke="var(--project-color)" />
+        </g>
+      )}
+      <path d="M-5 81q56-44 117-7t121 9q55-31 96-15v70H-5Z" fill="var(--paper)" />
+      <path d="M-5 83q62 29 156-2t175 10v48H-5Z" fill="var(--project-color)" />
+      {water ? (
+        <>
+          <path d="M-2 91h324v46H-2Z" fill="var(--illustration-fill)" />
+          <path d="M201 99h68m-50 8h35m-42 8h52m-37 8h15" stroke="var(--paper)" strokeWidth="4" />
+          {reading === "rest" ? (
+            <>
+              <path d="M72 95h89l-15 16H89Z" fill="var(--project-color)" />
+              <path d="M115 93V17M109 26v61H71Z" fill="var(--paper)" />
+              <path d="M121 38v49h31Z" fill="var(--gold)" />
+              <path d="M65 116h55m9 0h17" />
+            </>
+          ) : (
+            <>
+              <path d="M88 38 177 9v53Z" fill="var(--paper)" stroke="none" />
+              <path d="m54 111 12-64h25l12 64Z" fill="var(--paper)" />
+              <path d="M61 28h35v19H61Z" fill="var(--gold)" />
+              <path d="m56 28 22-15 22 15ZM63 64h31l3 15H60Z" fill="var(--project-color)" />
+              <path d="M78 29v18m0 48v12" />
+            </>
+          )}
+          <path d="M-5 83q45-1 99 24l72 30H-5ZM327 101q-43-1-83 36h83Z" fill="var(--ink)" />
+        </>
+      ) : (
+        <>
+          <path d="M-5 102q72-23 141 0t190-7v44H-5Z" fill="var(--ink)" />
+          {reading === "path" && (
+            <path d="M190 77q-67 5-39 19t-96 40h107q56-18 15-37t30-22Z" fill="var(--gold)" />
+          )}
+          {reading === "seed" && (
+            <>
+              <path d="M139 109V47q5-29 48-31-3 36-48 41m0 21Q130 38 84 43q7 38 55 41" fill="var(--gold)" />
+              <path d="m139 83-36-26m36 1 28-26" />
+              <path d="M113 113h54" stroke="var(--paper)" />
+            </>
+          )}
+        </>
+      )}
+    </svg>
+  );
 };
-
-const ReadingCover = ({ reading }: { reading: Reading }) => (
-  <svg viewBox="0 0 360 152" fill="none" aria-hidden="true">
-    <rect width="360" height="152" fill={sky[reading]} />
-    <circle cx="248" cy="69" r="44" fill="#ffedb5" />
-    <g stroke="#fff8dc" opacity=".75">
-      <circle cx="248" cy="69" r="54" />
-      <circle cx="248" cy="69" r="65" />
-      <path d="M20 49h65m-37-7h61m188-9h48" strokeWidth="2.5" strokeLinecap="round" />
-    </g>
-    {reading === "promise" && (
-      <g strokeWidth="9">
-        <path d="M36 112a87 87 0 0 1 174 0" stroke="#ffae8a" />
-        <path d="M45 112a78 78 0 0 1 156 0" stroke="#ffdf9a" />
-        <path d="M54 112a69 69 0 0 1 138 0" stroke="#9ce6da" />
-      </g>
-    )}
-    <path d="M0 76Q57 37 142 79T286 78T360 58V152H0Z" fill="#8574b6" />
-    <path d="M0 97Q45 68 109 92T237 87T360 79V152H0Z" fill="#4c4d9b" />
-    {reading === "rest" || reading === "light" ? (
-      <>
-        <path d="M0 94H360V152H0Z" fill="#686dd0" />
-        <path d="M208 100h83m-68 7h51m-62 8h78m-63 7h39m-22 7h18" stroke="#ffdb9c" strokeWidth="3" strokeLinecap="round" />
-        {reading === "rest" ? (
-          <g>
-            <path d="M116 111h70l-13 12h-43zM150 106V47h3v59Z" fill="#1e2452" />
-            <path d="M147 57v47h-31z" fill="#fff5d6" />
-            <path d="M156 70v34h23z" fill="#ffcd86" />
-          </g>
-        ) : (
-          <g>
-            <path d="m98 48 93-25v48z" fill="#fff6b7" opacity=".6" />
-            <path d="M67 113 77 51h20l9 62Z" fill="#fffbf1" />
-            <path d="M72 36h30v17H72z" fill="#1e2452" />
-            <path d="M77 41h20v7H77z" fill="#ffce82" />
-            <path d="m70 36 17-12 17 12zm5 32h25l2 14H73Z" fill="#ef8568" />
-          </g>
-        )}
-        <path d="M0 90q66-3 107 25t82 37H0ZM360 96q-51 5-85 56h85Z" fill="#242658" />
-      </>
-    ) : (
-      <>
-        <path d="M0 106Q97 76 192 114T360 90V152H0Z" fill="#292c6b" />
-        <path d="M0 129Q102 158 217 120t143-10v42H0Z" fill="#18736e" />
-        {reading === "path" && <path d="M257 105q-96 6-83 19t-34 28H70q115-13 93-26t94-21Z" fill="#ffe2a5" />}
-        {reading === "seed" && (
-          <g fill="#20816f" stroke="#193d50" strokeWidth="3" strokeLinejoin="round">
-            <path d="M135 113V64q8-30 46-34-1 31-46 42m0 14q-6-36-50-38 7 40 50 38" />
-            <path d="m135 86-34-26m34 12 31-28" />
-          </g>
-        )}
-      </>
-    )}
-  </svg>
-);
 
 export default ReadingCover;

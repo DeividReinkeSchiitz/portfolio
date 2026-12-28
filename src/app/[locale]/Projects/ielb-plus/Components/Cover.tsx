@@ -1,60 +1,61 @@
-const Cover = ({ service, opening }: { service: string; opening: string }) => (
-  <svg viewBox="0 0 580 504" fill="none" aria-hidden="true">
-    <defs>
-      <clipPath id="projection"><rect width="432" height="243" rx="9" /></clipPath>
-    </defs>
-    <g transform="translate(44 76) rotate(-8 216 122)">
-      <rect x="-10" y="3" width="456" height="267" rx="19" fill="var(--ink)" />
-      <rect x="-12" y="-12" width="456" height="267" rx="19" fill="#e3e3ff" />
-      <rect x="-12" y="-12" width="456" height="261" rx="19" fill="#fffaf1" stroke="var(--ink)" strokeWidth="4" />
-      <g clipPath="url(#projection)">
-        <rect width="432" height="243" fill="#f6a687" />
-        <circle cx="292" cy="119" r="61" fill="#ffe291" />
-        <g stroke="#ffe8bd" opacity=".6">
-          <circle cx="292" cy="119" r="72" />
-          <circle cx="292" cy="119" r="84" />
-          <circle cx="292" cy="119" r="99" />
+import type { ShowcaseProject } from "../../types";
+
+const Cover = ({ project, service, opening }: {
+  project: ShowcaseProject;
+  service: string;
+  opening: string;
+}) => {
+  const { cover, coverCrop: crop } = project;
+  return (
+    <svg viewBox="0 0 580 494" overflow="visible" role="img" aria-label={project.card?.coverAlt ?? project.name}
+      fill="none" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+      {cover && crop && (
+        <g transform="translate(54 60) rotate(-7 138 270)">
+          <clipPath id="ielb-phone"><rect width={crop.width} height={crop.width * 2.08} rx="42" /></clipPath>
+          <rect x="5" y="6" width={crop.width} height={crop.width * 2.08} rx="42" fill="var(--ink)" />
+          <image href={cover} x={-crop.left} y={-crop.top} width={crop.sourceWidth} height={crop.sourceHeight}
+            clipPath="url(#ielb-phone)" />
         </g>
-        <path fill="#b57099" d="M0 138Q44 88 125 148T277 149T432 112V243H0Z" />
-        <path fill="#6756ac" d="M0 186Q115 108 243 165T432 149V243H0Z" />
-        <path fill="#41369a" d="M0 190Q90 205 231 164T432 194V243H0Z" />
-        <path fill="#fff1bc" d="M299 170v-49h25v49M302 177v-34l32-27 33 27v34" />
-        <path fill="#302967" d="m294 121 17-49 18 49zm22 22 30-30h35l30 30z" />
-        <path fill="#a86778" d="M314 121h10v47h-10zm20 0 30 24v26h-30z" />
-        <path fill="#f6b77d" d="M334 121v50h-12v-26zM364 143h41v34h-41z" />
-        <path stroke="#332862" strokeWidth="4" d="M311 82V57m-9 10h18m-2 79 28-30 30 30" />
-        <path fill="#302967" d="M306 138v-7a3 3 0 0 1 6 0v7zm33 32v-16a7 7 0 0 1 14 0v16zm41-8v-10a4 4 0 0 1 8 0v10z" />
-        <path fill="#201d62" d="M0 173Q119 117 241 166Q270 173 281 171l5-46 6 44Q379 150 432 174V243H0Z" />
-        <path fill="#faad76" d="M349 164q-48 14-15 25t-50 54h-55q128-40 94-51t26-28" />
-        <path d="M13 116h84m-37-10h73M360 60h61" stroke="#ffdeb0" strokeLinecap="round" strokeWidth="3" />
-        <text x="29" y="199" fontSize="24" fontWeight="700" fill="#fffae7">{opening}</text>
-        <path stroke="#ffcd79" strokeWidth="3" d="M30 213h42" />
-      </g>
-    </g>
-    <g transform="translate(214 250) rotate(10 140 100)">
-      <rect x="9" y="14" width="292" height="205" rx="5" fill="var(--ink)" />
-      <rect x="4" y="6" width="292" height="205" rx="4" fill="#c9c4ec" />
-      <rect width="292" height="205" rx="4" fill="#fff9ec" stroke="var(--ink)" strokeWidth="4" />
-      <path d="M146 0v205" stroke="#d9cfc6" strokeWidth="2" />
-      <path d="M17 55H275M17 187H275" stroke="#c6bac8" />
-      <path stroke="#343299" strokeWidth="4" d="M27 17v26M17 25h20" />
-      <text x="48" y="36" fill="#201e62" fontSize="15" fontWeight="700">{service}</text>
-      <g transform="translate(247 17)" fill="#33305e">
-        <path d="M0 0h12v12H0zm16 0h12v12H16zM0 16h12v12H0zm16 0h5v7h-5zm9 0h3v12h-8v-3h5z" />
-        <path fill="white" d="M4 4h4v4H4zm16 0h4v4h-4zM4 20h4v4H4z" />
-      </g>
-      {[18, 163].map((x) => (
-        <g key={x} transform={`translate(${x} 70)`}>
-          <rect width="67" height="6" rx="2" fill="#373397" />
-          <rect y="18" width="110" height="12" fill={x === 18 ? "#fee293" : "#c5e0ff"} />
-          {[84, 104, 93, 62, 100, 110, 75].map((w, i) => (
-            <rect key={i} y={22 + i * 11 + (i > 0 ? 6 : 0) + (i > 3 ? 8 : 0)} x={i === 0 ? 4 : 0}
-              width={w} height="3.5" rx="1.5" fill="#6b6892" />
-          ))}
+      )}
+      <g transform="translate(232 76) rotate(7 152 88)">
+        <rect x="5" y="7" width="310" height="185" rx="12" fill="var(--ink)" />
+        <rect width="310" height="185" rx="12" fill="var(--paper)" />
+        <clipPath id="ielb-slide"><rect x="10" y="10" width="290" height="165" rx="5" /></clipPath>
+        <g clipPath="url(#ielb-slide)" strokeWidth="3">
+          <rect x="10" y="10" width="290" height="165" fill="var(--illustration-fill)" stroke="none" />
+          <circle cx="103" cy="82" r="43" fill="var(--gold)" />
+          <path d="M0 83Q45 58 135 89T315 78V181H0Z" fill="var(--paper)" />
+          <path d="M0 121Q59 73 156 104T310 92V181H0Z" fill="var(--project-color)" />
+          <path d="M175 112V64h24v48m-28-48 16-32 16 32Z" fill="var(--paper)" />
+          <path d="M187 24v16m-6-10h12m-6 43v12" />
+          <path d="m192 88 29-31h31l33 31h-34l-30-27-29 27Z" fill="var(--project-color)" />
+          <path d="M192 117V88l29-29 30 29v29Z" fill="var(--paper)" />
+          <path d="M251 88h30v29h-30ZM213 117v-16a8 8 0 0 1 16 0v16" fill="var(--gold)" />
+          <path d="M221 73v14m-5-9h10m40 20v9" />
+          <path d="M0 124Q72 98 139 119T310 110V180H0Z" fill="var(--ink)" />
+          <path d="M218 118q-31 20-8 28t-23 36h62q29-30-12-41t-6-23Z" fill="var(--gold)" />
+          <text x="25" y="151" stroke="none" fill="var(--paper)" fontSize="23" fontWeight="800">{opening}</text>
         </g>
-      ))}
-    </g>
-  </svg>
-);
+      </g>
+      <g transform="translate(198 280) rotate(-5 158 90)">
+        <rect x="5" y="6" width="320" height="182" rx="5" fill="var(--ink)" />
+        <rect width="320" height="182" rx="5" fill="var(--paper)" />
+        <path d="M160 0v182M14 52h292M14 164h292" strokeWidth="1.5" stroke="var(--line)" />
+        <path d="M29 14v25m-9-17h18" stroke="var(--project-color)" />
+        <text x="50" y="33" fontSize="18" fontWeight="800" fill="var(--ink)" stroke="none">{service}</text>
+        <path d="M273 14h10v10h-10zm17 0h10v10h-10zm-17 17h10v10h-10zm17 0h3v5h7v5" strokeWidth="3" />
+        {[18, 177].map((x, i) => (
+          <g key={x} transform={`translate(${x} 67)`}>
+            <path d="M0 0h57" stroke="var(--project-color)" strokeWidth="6" />
+            <path d="M0 17h119" stroke={i ? "var(--illustration-fill)" : "var(--gold)"} strokeWidth="12" />
+            {[93, 119, 87, 106, 75, 99, 114].map((width, line) => (
+              <path key={line} d={`M2 ${17 + line * 10 + (line > 3 ? 5 : 0)}h${width}`} strokeWidth="2.5" />
+            ))}
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+};
 
 export default Cover;
