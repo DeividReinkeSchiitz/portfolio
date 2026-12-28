@@ -94,9 +94,11 @@ const ProjectDetails = ({ project, onClose }: ProjectDetailsProps) => {
           {project.caseStudy && (
             <Link
               href={getLocalizedPath(project.caseStudy, locale)}
-              className="portfolio-control inline-flex min-h-12 items-center bg-[var(--theme-accent)] px-4 py-3 text-sm font-bold"
+              className="portfolio-pressable portfolio-primary inline-flex"
             >
-              {t("projects.labels.caseStudy")}
+              <span className="portfolio-pressable-face portfolio-primary-face flex min-h-12 items-center px-4 py-3 text-sm font-bold">
+                {t("projects.labels.caseStudy")}
+              </span>
             </Link>
           )}
         </header>

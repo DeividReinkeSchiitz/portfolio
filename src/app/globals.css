@@ -200,6 +200,7 @@
   color: color-mix(in srgb, var(--technology-color) 60%, var(--technology-ink));
 }
 
+/* Only raised cards and standalone actions move. Keep the interactive area fixed. */
 .portfolio-pressable {
   --press-offset: 0px;
   position: relative;
@@ -230,6 +231,11 @@
   background-color: var(--theme-accent);
 }
 
+.portfolio-secondary-face {
+  background-color: var(--theme-page);
+  border: 1px solid currentColor;
+}
+
 @media (hover: hover) {
   .portfolio-pressable:hover {
     --press-offset: var(--shadow-offset);
@@ -247,6 +253,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .portfolio-pressable-face {
     transition: translate 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  :where(.portfolio-option, button[aria-pressed], button[role="switch"]) {
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
   }
 }
 

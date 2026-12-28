@@ -58,7 +58,11 @@ const IelbPlus = async ({ params }: LocaleRouteProps) => {
             <h1>{project.name}</h1>
             <p>{copy.intro}</p>
             <strong>{project.role}</strong>
-            <a href="#arquitetura">{architecture.cta}<ArrowDown size={18} aria-hidden /></a>
+            <a href="#arquitetura" className="portfolio-pressable">
+              <span className="portfolio-pressable-face flex min-h-11 items-center justify-center gap-2">
+                {architecture.cta}<ArrowDown size={18} aria-hidden />
+              </span>
+            </a>
           </div>
           <Cover service={documents.preview.service} opening={documents.preview.opening} />
         </header>

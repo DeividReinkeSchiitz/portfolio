@@ -231,7 +231,6 @@
     animation: rise .45s ease-out var(--delay) backwards, drift 4s ease-in-out calc(.45s + var(--delay)) infinite;
   }
   .bubble[lang="en"] { --delay: .34s; animation-duration: .45s, 4.8s; }
-  .options button { transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
   .path b { animation: rise .25s ease-out; }
   .connector { --duration: .38s; --delay: 0s; }
   .connector + div + .connector { --delay: .38s; }

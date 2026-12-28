@@ -41,7 +41,7 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
 }
-.case a:hover { text-decoration: underline; }
+.case a:hover { text-decoration: underline 2px; }
 .case a svg { flex: none; }
 
 .hero {
@@ -82,18 +82,19 @@
 .intro p { font-size: clamp(1.1rem, 1.65vw, 1.3rem); line-height: 1.55; font-weight: 500; text-wrap: pretty; }
 .intro strong { margin-top: 20px; color: var(--gold); }
 .intro strong::before { content: ""; width: 32px; height: 1px; background: currentColor; }
-.architectureLink {
+.intro .architectureLink {
+  --theme-shadow: var(--theme-border);
   margin-top: 24px;
-  background: var(--gold);
   color: #152e31;
-  padding: 12px 20px;
   border-radius: 10px;
   font-size: .9625rem;
   font-weight: 750;
   --focus-color: var(--ivory);
 }
 
-.architectureLink:hover { background: #ffdaac; }
+.architectureLink span { padding: 12px 20px; background: var(--gold); }
+.intro .architectureLink:hover { text-decoration: none; }
+.architectureLink:hover span { background: #ffdaac; }
 .phones { position: relative; align-self: stretch; min-height: clamp(404px, 40vw, 492px); }
 .phones > svg, .planImage > svg {
   position: absolute;
@@ -347,7 +348,8 @@
   .planImage > div { inset: 16px 0 -100px; }
   .planImage > svg { width: min(135%, 500px); }
   .days { font-size: .8125rem; }
-  .architectureLink { padding: 10px 16px; margin-top: 20px; font-size: .875rem; }
+  .intro .architectureLink { margin-top: 20px; font-size: .875rem; }
+  .architectureLink span { padding: 10px 16px; }
   .architectureIntro, .decisions { grid-template-columns: 1fr; gap: 24px; }
   .architectureIntro { margin-top: 20px; }
   .decisions { margin-top: 32px; }

@@ -62,8 +62,10 @@ const Capela = async ({ params }: LocaleRouteProps) => {
             <h1>{project.name}</h1>
             <p>{copy.intro}</p>
             <strong>{project.role}</strong>
-            <a href="#arquitetura" className={styles.architectureLink}>
-              {architecture.cta}<ArrowDown size={18} aria-hidden />
+            <a href="#arquitetura" className={`portfolio-pressable ${styles.architectureLink}`}>
+              <span className="portfolio-pressable-face flex min-h-11 items-center justify-center gap-2">
+                {architecture.cta}<ArrowDown size={18} aria-hidden />
+              </span>
             </a>
           </div>
           <div className={styles.phones}>

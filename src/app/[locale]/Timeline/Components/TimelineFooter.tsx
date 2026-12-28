@@ -19,9 +19,11 @@ const TimelineFooter = () => {
       </Text>
       <Link
         href={getLocalizedPath("/Contact", locale)}
-        className="portfolio-control inline-flex min-h-12 items-center px-6 py-3 font-semibold"
+        className="portfolio-pressable inline-flex"
       >
-        {t("timeline.footer.connect")}
+        <span className="portfolio-pressable-face portfolio-secondary-face flex min-h-12 items-center px-6 py-3 font-semibold">
+          {t("timeline.footer.connect")}
+        </span>
       </Link>
     </div>
   );

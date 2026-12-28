@@ -184,8 +184,6 @@ const DetailsContent = ({ event, colors }: DetailsContentProps) => {
                     stiffness: 400,
                     damping: 25,
                   }}
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
                 >
                   <LinkWrapper
                     {...linkProps}

@@ -104,9 +104,9 @@ const TimelineDetailModal = ({
               <motion.div variants={itemVariants} className="mb-8">
                 <button
                   onClick={onClose}
-                  className="portfolio-control group flex min-h-12 items-center gap-2 px-4 py-2"
+                  className="portfolio-control flex min-h-12 items-center gap-2 px-4 py-2"
                 >
-                  <ArrowLeft aria-hidden="true" size={20} className="shrink-0 transition-transform group-hover:-translate-x-1" />
+                  <ArrowLeft aria-hidden="true" size={20} className="shrink-0" />
                   <span className="text-sm">
                     {t("timeline.labels.backToTimeline")}
                   </span>

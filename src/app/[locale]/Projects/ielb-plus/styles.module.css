@@ -55,10 +55,9 @@
 .intro strong::before { content: ""; width: 32px; height: 1px; background: currentColor; }
 
 .intro a {
+  --theme-shadow: var(--theme-border);
   width: fit-content;
   margin-top: 24px;
-  padding: 12px 20px;
-  background: var(--sun);
   color: var(--night);
   border-radius: 10px;
   font-size: .9625rem;
@@ -66,7 +65,9 @@
   --focus-color: var(--paper);
 }
 
-.intro a:hover { background: #ffdfa8; }
+.intro a span { padding: 12px 20px; background: var(--sun); }
+.intro a:hover { text-decoration: none; }
+.intro a:hover span { background: #ffdfa8; }
 .hero > svg { width: 100%; overflow: visible; }
 .toc { display: grid; grid-template-columns: 1fr 1.12fr .83fr 1.19fr 1.1fr; margin: 24px 0 0; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
 .toc a { justify-content: center; gap: 8px; font-weight: 700; text-wrap: balance; }
@@ -184,7 +185,8 @@
   .intro p, .chapter > p, .notes p { font-size: 1rem; }
   .intro strong { font-size: .875rem; margin-top: 16px; gap: 8px; }
   .intro strong::before { width: 16px; }
-  .intro a { padding: 12px 14px; font-size: .9rem; }
+  .intro a { font-size: .9rem; }
+  .intro a span { padding: 12px 14px; }
   .toc { grid-template-columns: 1fr; margin-top: 16px; padding: 0; }
   .toc a { justify-content: flex-start; padding: 12px 4px; min-height: 52px; }
   .toc a + a { border-left: 0; border-top: 1px solid var(--rule); }
