@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import DownResume from "@/app/components/DownResume";
 import { TRANSLATION_RESOURCES } from "@/services/i18n/config";
 import { getLocalizedPath } from "@/services/i18n/utils";
@@ -20,20 +21,23 @@ const HomeTitle = ({ locale }: HomeTitleProps) => {
         </h1>
         <p>
           <strong className="block text-xl font-semibold sm:text-2xl">{home.role}</strong>
-          <span className="mt-1 block text-base text-[var(--theme-muted)] sm:text-lg">{home.specialty}</span>
+          <span className="mt-1 block text-balance text-base font-medium text-[var(--theme-page-accent)] sm:text-lg">{home.specialty}</span>
         </p>
-        <p className="mx-auto max-w-xl text-pretty text-base leading-6 text-[var(--theme-muted)] sm:text-lg sm:leading-7">
+        <p className="mx-auto max-w-2xl text-balance text-base leading-6 text-[var(--theme-muted)] sm:text-lg sm:leading-7">
           {home.description}
         </p>
       </div>
       <div className="mx-auto flex max-w-xs flex-col gap-4 sm:max-w-none sm:flex-row sm:justify-center">
-        <DownResume />
         <a
           href={getLocalizedPath("/Projects#professional", locale)}
-          className="portfolio-control inline-flex min-h-12 items-center justify-center px-6 py-3 font-semibold"
+          className="portfolio-pressable portfolio-primary inline-flex"
         >
-          {home.projectsCta}
+          <span className="portfolio-pressable-face portfolio-primary-face flex min-h-12 flex-1 items-center justify-center gap-2 px-6 py-3 font-semibold">
+            {home.projectsCta}
+            <ArrowRight aria-hidden size={20} />
+          </span>
         </a>
+        <DownResume />
       </div>
       <PrimaryStack label={home.stackLabel} />
     </section>

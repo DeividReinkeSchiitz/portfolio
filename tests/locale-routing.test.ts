@@ -319,28 +319,38 @@ test("localized resume links resolve to both public PDFs", async () => {
   }
 });
 
-test("home identifies Deivid and his mobile focus in both languages", async () => {
+test("home presents backend, AWS and mobile expertise in both languages", async () => {
   const descriptions = {
-    pt: ["Desenvolvedor Full Stack", "Com foco em aplicativos móveis"],
-    en: ["Full Stack Developer", "With a focus on mobile apps"],
+    pt: ["Desenvolvedor Full Stack", "Backend, AWS e aplicações móveis"],
+    en: ["Full Stack Developer", "Backend, AWS and mobile apps"],
   };
   for (const [locale, expected] of Object.entries(descriptions)) {
-    const main = (await getHtml(`/${locale}/Home`)).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+    const html = await getHtml(`/${locale}/Home`);
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
     assert.ok(main, locale);
     assert.match(main, /<h1\b[^>]*>Deivid Reinke Schiitz<\/h1>/);
     for (const description of expected) assert.ok(main.includes(description), `${locale}: ${description}`);
-    assert.doesNotMatch(main, /Atuação na Fleye|Work at Fleye|Projetos em destaque|Featured projects|data-featured-project-id/);
+    const technologies = [...main.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)]
+      .map(([, item]) => item.replace(/<[^>]+>/g, "").trim());
+    for (const technology of ["TypeScript", "Node.js", "NestJS", "AWS", "React Native", "C", "Docker", "Git", "CI/CD"]) {
+      assert.ok(technologies.includes(technology), `${locale}: ${technology}`);
+    }
+    const description = html.match(/<meta name="description"[^>]*>/)?.[0];
+    assert.ok(description?.includes("AWS") && description.includes("React Native"), locale);
+    assert.doesNotMatch(main, /Atuação na Fleye|Work at Fleye|Projetos em destaque|Featured projects|data-featured-project-id|data-project-id/);
   }
 });
 
-test("home projects action lands on the localized professional section", async () => {
-  for (const { locale } of LOCALES) {
+test("home leads with localized case studies and keeps the resume as the second action", async () => {
+  for (const { locale, resume } of LOCALES) {
     const html = await getHtml(`/${locale}/Home`);
-    const links = [...html.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g)];
-    const label = locale === "pt" ? "Ver projetos" : "View projects";
-    const action = links.find(([, , text]) => text.trim() === label);
-    assert.ok(action, locale);
-    assert.equal(getAttribute(action[1], "href"), `/${locale}/Projects#professional`);
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+    assert.ok(main, locale);
+    const [cases, download] = [...main.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g)];
+    assert.ok(cases && download, locale);
+    assert.equal(getAttribute(cases[1], "href"), `/${locale}/Projects#professional`);
+    assert.ok(cases[2].includes(locale === "pt" ? "Ver estudos de caso" : "View case studies"));
+    assert.equal(getAttribute(download[1], "href"), resume);
     const projects = await getHtml(`/${locale}/Projects`);
     assert.match(projects, /<section\b[^>]*\bid="professional"/);
     assert.doesNotMatch(projects, /<dialog\b[^>]*\bopen(?:[ =>])/);

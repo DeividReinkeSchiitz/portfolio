@@ -23,11 +23,11 @@
   },
   "home": {
     "name": "Deivid Reinke Schiitz",
-    "description": "Building mobile apps, web interfaces, and backends that connect the user experience to the product.",
-    "projectsCta": "View projects",
-    "stackLabel": "Core Stack",
+    "description": "I build serverless APIs with NestJS and mobile apps with React Native. I help shape the architecture and investigate failures and performance bottlenecks in production.",
+    "projectsCta": "View case studies",
+    "stackLabel": "Technologies I use",
     "role": "Full Stack Developer",
-    "specialty": "With a focus on mobile apps"
+    "specialty": "Backend, AWS and mobile apps"
   },
   "contact": {
     "location": "Based in <span>Brazil</span> | Remote <span>Worldwide</span>",
@@ -39,7 +39,7 @@
   "metadata": {
     "Home": {
       "title": "Full Stack Developer",
-      "description": "Deivid Reinke Schiitz's portfolio: full stack development with a mobile focus, professional contributions, and learning projects."
+      "description": "Explore Deivid Reinke Schiitz’s case studies on serverless architecture on AWS, APIs built with Node.js and NestJS, and React Native app performance."
     },
     "Projects": {
       "title": "Projects",

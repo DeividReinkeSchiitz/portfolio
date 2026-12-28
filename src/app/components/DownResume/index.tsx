@@ -23,15 +23,13 @@ const DownResume = ({ className }: DownResumeProps) => {
   // Render
   return (
     <a
-      className={`portfolio-pressable portfolio-primary inline-flex ${className ?? ""}`}
+      className={`portfolio-control inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 font-semibold ${className ?? ""}`}
       href={RESUME_DOWNLOAD_PATHS[locale]}
       download
       onClick={handleDownload}
     >
-      <span className="portfolio-pressable-face portfolio-primary-face flex min-h-12 flex-1 items-center justify-center gap-2 px-4 py-3 font-semibold">
-        <Download aria-hidden="true" size={20} className="shrink-0" />
-        {t("common.resume.download")}
-      </span>
+      <Download aria-hidden="true" size={20} className="shrink-0" />
+      {t("common.resume.download")}
     </a>
   );
 };

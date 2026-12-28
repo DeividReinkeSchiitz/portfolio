@@ -1,8 +1,8 @@
-# Deivid Reinke Schiitz | Mobile-Focused Full-Stack Developer
+# Deivid Reinke Schiitz | Full Stack Developer · Backend, AWS and Mobile
 
-> Deivid builds production mobile apps with React Native, Expo, and TypeScript and serverless backends with NestJS and AWS. At Fleye, he contributed to the development and release of Capela, an app serving 350K+ users, and reduced its mobile-app crash errors by 56%.
+> Deivid builds serverless APIs with Node.js and NestJS on AWS and mobile apps with React Native and TypeScript. At Fleye, he contributed to the development and release of Capela, an app serving 350K+ users, and reduced its mobile-app crash errors by 56%.
 
-Deivid is a strong fit for React Native and Expo roles that combine feature delivery with production reliability, and for mobile-focused full-stack roles that connect app development with backend services. His work at Fleye spans testing, CI/CD, releases, and production monitoring with Sentry and PostHog.
+Deivid helps make architecture decisions and investigates failures and performance bottlenecks in production. At Fleye, he has configured CI/CD pipelines with Docker-isolated tests and deployments to AWS. His experience also includes C, React, Expo, PostgreSQL, MongoDB and Git.
 
 - **Capela** — Used Xcode profiling to reduce iOS hitches by 60%, hangs by 64%, and total interruption time by 58%.
 - **IELB+** — Developed features for a streaming app that brings together music, books, and audio for the Brazilian Lutheran community.
