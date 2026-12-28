@@ -2,16 +2,11 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Use Node.js 22 and npm. Install the locked dependencies and start the development server.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3001](http://localhost:3001) with your browser to see the result.
@@ -54,6 +49,10 @@ The resume download follows the active language. Public professional facts remai
 ## Verification
 
 Run `npm run typecheck` and `npm test` for TypeScript and focused locale, metadata, catalog, and translation-preservation checks. Run `npm run test:routing` after a production build to check route statuses, rendered languages, and static generation. `npm run lint` uses ESLint's flat configuration.
+
+## Production
+
+Run `npm run build` to generate the production site in `build/`. See the [deployment guide](docs/DEPLOYMENT.md) for the SSH preflight, manual GitHub Actions workflow, verification and recovery steps. Local connection settings and VPN profiles belong in the ignored `.deploy/` directory.
 
 ## Resume
 

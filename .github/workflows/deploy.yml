@@ -1,41 +1,80 @@
 name: Deploy to Self-Hosted Runner
 
 on:
-  # Manually trigger the workflow
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
-    runs-on: [self-hosted, Linux, ARM64] # Exatamente como no seu print
+    runs-on: [self-hosted, Linux, ARM64]
     environment: production
 
     steps:
-      - name: Checkout code
+      - name: Check out the selected revision
         uses: actions/checkout@v4
         with:
           clean: false
-
-      - name: add .env file
-        run: |
-          echo ${{ secrets.APP_ENV }} | base64 --decode > .env
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "yarn"
+          cache: npm
+          cache-dependency-path: package-lock.json
 
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
-
-      - name: Build project
-        run: yarn build
-
-      - name: Show build info
+      - name: Locate the checkout used by the service
+        id: site
+        shell: bash
         run: |
-          echo "Build completed successfully!"
-          echo "Build directory contents:"
-          ls -la build/ || echo "No build directory found"
+          site=$(systemctl show portfolio.service --property=WorkingDirectory --value)
+          test -n "$site" && test -d "$site" || { echo "Missing service directory"; exit 1; }
+          cd "$site"
+          test "$(git rev-parse --show-toplevel)" -ef .
+          test -z "$(git status --porcelain)" || { echo "Uncommitted changes in service directory"; exit 1; }
 
-      - name: Restart portfolio service
-        run: sudo systemctl restart portfolio
+          # The runner and systemd can use separate checkouts on the same host.
+          if ! [[ . -ef "$GITHUB_WORKSPACE" ]]; then
+            test "$(git branch --show-current)" = main
+            git fetch origin main
+            test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+            git merge --ff-only "$GITHUB_SHA"
+          fi
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "directory=$PWD" >> "$GITHUB_OUTPUT"
+
+      - name: Install locked dependencies
+        working-directory: ${{ steps.site.outputs.directory }}
+        run: npm ci --include=dev
+
+      - name: Prepare the production environment
+        working-directory: ${{ steps.site.outputs.directory }}
+        shell: bash
+        env:
+          APP_ENV: ${{ secrets.APP_ENV }}
+        run: |
+          test -n "$APP_ENV" || { echo "Missing APP_ENV"; exit 1; }
+          file=$(mktemp .env.XXXXXXXX)
+          trap 'rm -f -- "$file"' EXIT
+          printf '%s' "$APP_ENV" | base64 --decode > "$file"
+          test -s "$file"
+          mv -- "$file" .env
+
+      - name: Build the portfolio
+        working-directory: ${{ steps.site.outputs.directory }}
+        run: |
+          npm run build
+          test -s build/BUILD_ID
+          test -s build/server/app/pt/Home.html
+          test -s build/server/app/en/Home.html
+
+      - name: Restart and verify the service
+        run: |
+          sudo -n systemctl restart portfolio.service
+          systemctl is-active --quiet portfolio.service

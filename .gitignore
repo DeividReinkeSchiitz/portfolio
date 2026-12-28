@@ -20,6 +20,11 @@
 # production
 /build
 
+# Local deployment settings and VPN profiles
+/.deploy/
+*.ovpn
+*.tblk/
+
 # misc
 .DS_Store
 *.pem
