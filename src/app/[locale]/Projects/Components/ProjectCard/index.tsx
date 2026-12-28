@@ -25,19 +25,16 @@ const ProjectCard = ({ project, onOpenDetails }: ProjectCardProps) => {
   const handleOpenDetails = () => onOpenDetails(project.id);
 
   // Render
-  if (project.caseStudy) {
-    return (
+  const content = project.caseStudy
+    ? (
       <CaseStudyCard
         project={project}
         href={getLocalizedPath(project.caseStudy, locale)}
         onOpenDetails={handleOpenDetails}
       />
-    );
-  }
-
-  return (
-    <article data-project-id={project.id} className="portfolio-pressable flex min-w-0">
-      <div className="portfolio-card portfolio-pressable-face relative flex min-w-0 flex-1 flex-col">
+    )
+    : (
+      <>
         {previewImage && (
           <div
             className="project-card-preview relative h-64 overflow-hidden rounded-t-xl border-b border-[var(--theme-border)]"
@@ -98,6 +95,17 @@ const ProjectCard = ({ project, onOpenDetails }: ProjectCardProps) => {
             </button>
           </div>
         </div>
+      </>
+    );
+
+  return (
+    <article data-project-id={project.id} className="portfolio-pressable flex min-w-0">
+      <div
+        className={`portfolio-card portfolio-pressable-face relative flex min-w-0 flex-1 flex-col ${
+          project.caseStudy ? "overflow-hidden [container-type:inline-size] min-[512px]:max-md:flex-row" : ""
+        }`}
+      >
+        {content}
       </div>
     </article>
   );

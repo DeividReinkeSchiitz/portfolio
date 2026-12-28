@@ -18,10 +18,7 @@ const CaseStudyCard = ({ project, href, onOpenDetails }: CaseStudyCardProps) => 
   const detailsLabel = t("projects.labels.detailsFor", { name: title });
 
   return (
-    <article
-      data-project-id={project.id}
-      className="portfolio-card relative flex min-w-0 flex-col overflow-hidden [container-type:inline-size] min-[512px]:max-md:flex-row"
-    >
+    <>
       <CaseStudyCover project={project} />
       <div className="flex min-w-0 flex-1 flex-col gap-4 p-[clamp(14px,6.5cqw,24px)] min-[512px]:max-lg:gap-3 min-[512px]:max-md:p-4">
         <header className="relative z-10 flex items-center gap-4 self-start min-[512px]:max-lg:gap-2.5">
@@ -79,7 +76,7 @@ const CaseStudyCard = ({ project, href, onOpenDetails }: CaseStudyCardProps) => 
           </Link>
         </div>
       </div>
-    </article>
+    </>
   );
 };
 
