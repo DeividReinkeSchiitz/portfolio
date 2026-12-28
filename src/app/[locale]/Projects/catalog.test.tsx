@@ -206,6 +206,37 @@ test("the initial featured cases have existing local screenshot files", () => {
   }
 });
 
+test("professional cards pair the original screens and icons with localized case study summaries", () => {
+  const covers = [
+    { id: "capela", screen: "capela-life-plan", stack: "React Native · AWS Lambda" },
+    { id: "ielb-plus", screen: "ielb-plus-library", stack: "AWS Lambda · Chromium" },
+    { id: "int6", screen: "int6", stack: "Node.js · AsyncLocalStorage" },
+  ];
+  for (const locale of ["pt", "en"] as const) {
+    const projects = getLocalizedProjects(locale);
+    const html = renderToStaticMarkup(
+      <I18nProvider locale={locale}><ProjectCatalog projects={projects} /></I18nProvider>,
+    );
+    for (const { id, screen, stack } of covers) {
+      const project = projects.find((entry) => entry.id === id);
+      assert.ok(project?.card, id);
+      const card = html.match(new RegExp(`<article[^>]*data-project-id="${id}"[^>]*>([\\s\\S]*?)<\\/article>`))?.[1];
+      assert.ok(card, id);
+      assert.ok(card.includes(`src="/projects/${screen}.webp"`), id);
+      assert.ok(card.includes(`src="/projects/${id}-icon.webp"`), id);
+      assert.ok(card.includes(project.card.coverAlt), id);
+      assert.ok(card.replaceAll("&amp;", "&").includes(project.card.subtitle), id);
+      assert.ok(card.includes(project.tagline), id);
+      assert.ok(card.includes(stack), id);
+      assert.ok(card.includes(`id="project-details-${id}"`), id);
+      assert.equal((card.match(/<a\b/g) ?? []).length, 1, id);
+      assert.ok(card.includes(`href="/${locale}/Projects/${id}"`), id);
+    }
+    assert.ok(html.includes(locale === "pt" ? "Culto de domingo" : "Sunday service"));
+    assert.ok(html.includes("Fluxo finalizado") && html.includes("Flujo finalizado"));
+  }
+});
+
 test("localized catalog keeps the complete project data and renders the original detail destinations", () => {
   const metadata = getProjectMetadata();
   const expectedIds = metadata.map(({ id }) => id);

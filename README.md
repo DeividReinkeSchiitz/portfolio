@@ -28,7 +28,7 @@ Righteous is bundled locally and its license is available in `public/fonts/Right
 
 Home, Projects, Timeline, and Contact are available under `/pt` and `/en`. The URL determines the language of each page. At `/`, the site uses the preference saved by the language selector, then the browser language, with Portuguese as the fallback. Unrecognized page paths return 404.
 
-Projects renders the full catalog, with professional work before learning projects. The home links to `/{locale}/Projects#professional`. Professional project dialogs can be opened directly at `/{locale}/Projects#{id}`.
+Projects renders the full catalog, with professional work before learning projects. The home links to `/{locale}/Projects#professional`. Select a professional project's cover or primary link to read its case study. The app icon and name open a dialog with screenshots and product links, also available at `/{locale}/Projects#{id}`.
 
 The Capela card and its dialog both link to the full case study at `/{locale}/Projects/capela`. Append `#arquitetura` for the AWS chapter or `#scheduled-update` to compare the two scheduled publishing designs. Both anchors work in either language. The copy lives in `src/app/[locale]/Projects/capela/locales/`.
 

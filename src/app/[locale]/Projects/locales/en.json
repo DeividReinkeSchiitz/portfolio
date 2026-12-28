@@ -4,12 +4,16 @@
   "sections": {
     "professional": {
       "title": "Professional work",
-      "description": "Product contributions and public links to learn more about each project."
+      "description": "Full-Stack Developer at Fleye"
     },
     "learning": {
       "title": "Build to learn",
       "description": "All projects below were built for learning and exploration, across web, mobile, backend and hardware."
     }
+  },
+  "illustrations": {
+    "opening": "Opening",
+    "service": "Sunday service"
   },
   "classification": {
     "professional": "Professional",
@@ -347,8 +351,11 @@
       "stackDescriptions": []
     },
     "capela": {
+      "card": {
+        "subtitle": "Prayer app",
+        "coverAlt": "Capela’s Life Plan screen with a calendar, clock and notification bell."
+      },
       "imageDescriptions": {
-        "/projects/capela-cover.webp": "Angled phone showing the Capela prayer library",
         "/projects/capela.webp": "Capela home screen with shortcuts and featured prayers",
         "/projects/capela-liturgy.webp": "Daily Liturgy with a calendar and the reading of the day",
         "/projects/capela-prayers.webp": "Prayer library organized by topics and devotions",
@@ -371,12 +378,15 @@
       "learnings": [],
       "stackDescriptions": [],
       "name": "Capela",
-      "tagline": "How I implemented reminder rescheduling on AWS and reduced iOS hangs by 64%.",
+      "tagline": "I implemented reminder rescheduling on AWS and reduced iOS hangs by 64%.",
       "description": "Through Fleye, contributed to the development and release of Capela, serving 350K+ users, with work on features, responsiveness and stability on iOS."
     },
     "ielb-plus": {
+      "card": {
+        "subtitle": "Hymns, books & liturgies",
+        "coverAlt": "The IELB+ library with an opening slide and a leaflet for Sunday service."
+      },
       "imageDescriptions": {
-        "/projects/ielb-plus-cover.webp": "Angled phone showing the Lutheran Hymnal audio player in IELB+",
         "/projects/ielb-plus-home.webp": "IELB+ home screen with lists of hymns and books",
         "/projects/ielb-plus-library.webp": "Three IELB+ screens showing the catalog, hymn player, and book chapters",
         "/projects/ielb-plus-audio-player.webp": "IELB+ audio player in dark mode with cover art, playback controls, and lyrics",
@@ -396,12 +406,17 @@
       "learnings": [],
       "stackDescriptions": [],
       "name": "IELB+",
-      "tagline": "PDF generation on AWS, batch imports and reading plans",
+      "tagline": "I worked on the PDF generator that turns one order of service into four versions for slides and leaflets.",
       "description": "At Fleye, I worked on IELB+, the official app of the Evangelical Lutheran Church of Brazil. A single order of service can become slides for projection or a printed leaflet."
     },
     "int6": {
+      "card": {
+        "title": "INT6",
+        "subtitle": "Provisioning",
+        "coverAlt": "The INT6 provisioning screen with API responses in Portuguese and Spanish."
+      },
       "imageDescriptions": {
-        "/projects/int6-cover.webp": "Angled phone showing the INT6 Wi-Fi provisioning introduction"
+        "/projects/int6.webp": "INT6 Wi-Fi provisioning introduction"
       },
       "role": "Full-Stack Developer · Fleye",
       "context": "Int6 - Provisionamento integrates with AutoISP to support GPON and L3 installation and connection provisioning in the field.",
@@ -415,7 +430,7 @@
       "learnings": [],
       "stackDescriptions": [],
       "name": "INT6 · Provisionamento",
-      "tagline": "How I kept each installation’s language consistent across concurrent requests",
+      "tagline": "I kept each installation’s language consistent even when several technicians queried the API at the same time.",
       "description": "At Fleye, I worked on internationalization for INT6. The app guides field technicians through the steps of setting up an internet connection."
     }
   },

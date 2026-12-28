@@ -63,10 +63,15 @@ const ProjectCatalog = ({ projects }: ProjectCatalogProps) => {
         description={t("projects.description")}
         icons={PROJECT_HEADER_ICONS}
       />
-      <div className="mx-auto max-w-6xl space-y-16 px-4 sm:px-8">
+      <div className="mx-auto max-w-6xl space-y-16 px-4 pt-14 sm:px-8 sm:pt-0">
         {PROJECT_SECTION_IDS.map((sectionId) => (
-          <section key={sectionId} id={sectionId} aria-labelledby={`${sectionId}-title`} className="scroll-mt-32 space-y-8">
-            <header className="max-w-3xl space-y-4">
+          <section
+            key={sectionId}
+            id={sectionId}
+            aria-labelledby={`${sectionId}-title`}
+            className={sectionId === "professional" ? "scroll-mt-24 space-y-8 sm:scroll-mt-28" : "scroll-mt-32 space-y-8"}
+          >
+            <header className={sectionId === "professional" ? "max-w-3xl space-y-2" : "max-w-3xl space-y-4"}>
               <h2 id={`${sectionId}-title`} className="text-3xl font-bold leading-9">
                 {t(`projects.sections.${sectionId}.title`)}
               </h2>
@@ -74,7 +79,10 @@ const ProjectCatalog = ({ projects }: ProjectCatalogProps) => {
                 {t(`projects.sections.${sectionId}.description`)}
               </p>
             </header>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={sectionId === "professional"
+              ? "grid gap-5 md:grid-cols-3 md:gap-4 lg:gap-6"
+              : "grid gap-6 sm:grid-cols-2 lg:grid-cols-3"}
+            >
               {projects.filter((project) => project.classification === sectionId).map((project) => (
                 <ProjectCard key={project.id} project={project} onOpenDetails={handleOpenDetails} />
               ))}

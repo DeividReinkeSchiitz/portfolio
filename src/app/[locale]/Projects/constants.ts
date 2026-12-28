@@ -27,7 +27,8 @@ export const PROJECTS: readonly ProjectMetadata[] = [
     id: "capela",
     caseStudy: "Projects/capela",
     classification: "professional",
-    cover: "/projects/capela-cover.webp",
+    cover: "/projects/capela-life-plan.webp",
+    coverCrop: CAPELA_STORE_PHONE_CROP,
     icon: "/projects/capela-icon.webp",
     color: "#FF624D",
     images: [
@@ -53,7 +54,7 @@ export const PROJECTS: readonly ProjectMetadata[] = [
       "/projects/capela-life-plan.webp": CAPELA_STORE_PHONE_CROP,
       "/projects/capela-notes.webp": CAPELA_STORE_PHONE_CROP,
     },
-    technologies: [],
+    technologies: [{ name: "React Native" }, { name: "AWS Lambda" }],
     links: [
       { kind: "product", url: "https://bibliotecacatolica.com.br/lp-capela/" },
       { kind: "appStore", url: "https://apps.apple.com/br/app/capela/id6741879870" },
@@ -64,7 +65,8 @@ export const PROJECTS: readonly ProjectMetadata[] = [
     id: "ielb-plus",
     caseStudy: "Projects/ielb-plus",
     classification: "professional",
-    cover: "/projects/ielb-plus-cover.webp",
+    cover: "/projects/ielb-plus-library.webp",
+    coverCrop: { sourceWidth: 1280, sourceHeight: 711, left: 139, top: 73, width: 275 },
     icon: "/projects/ielb-plus-icon.webp",
     color: "#3134BE",
     images: [
@@ -74,7 +76,7 @@ export const PROJECTS: readonly ProjectMetadata[] = [
       "/projects/ielb-plus-reader.webp",
       "/projects/ielb-plus.webp",
     ],
-    technologies: [],
+    technologies: [{ name: "AWS Lambda" }, { name: "Chromium" }],
     links: [
       { kind: "appStore", url: "https://apps.apple.com/br/app/ielb/id6745822842" },
       { kind: "product", url: "https://fleye.com.br/our-stories/ielb" },
@@ -85,11 +87,12 @@ export const PROJECTS: readonly ProjectMetadata[] = [
     id: "int6",
     caseStudy: "Projects/int6",
     classification: "professional",
-    cover: "/projects/int6-cover.webp",
+    cover: "/projects/int6.webp",
+    coverCrop: { sourceWidth: 600, sourceHeight: 1299, left: 66, top: 394, width: 468 },
     icon: "/projects/int6-icon.webp",
     color: "#3569B2",
     images: ["/projects/int6.webp"],
-    technologies: [],
+    technologies: [{ name: "Node.js" }, { name: "AsyncLocalStorage" }],
     links: [
       {
         kind: "appStore",

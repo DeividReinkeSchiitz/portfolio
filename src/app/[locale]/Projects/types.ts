@@ -34,6 +34,7 @@ export interface ProjectMetadata {
   caseStudy?: LocalizedPage;
   classification: ProjectClassification;
   cover?: string;
+  coverCrop?: Pick<ProjectImageCrop, "sourceWidth" | "sourceHeight" | "left" | "top" | "width">;
   images: string[];
   imageCrops?: Readonly<Record<string, ProjectImageCrop>>;
   icon?: string;
@@ -44,6 +45,11 @@ export interface ProjectMetadata {
 
 export interface ProjectCopy {
   name: string;
+  card?: {
+    title?: string;
+    subtitle: string;
+    coverAlt: string;
+  };
   tagline: string;
   description: string;
   role: string;

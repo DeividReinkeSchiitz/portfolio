@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import ImageWithSkeleton from "@/app/components/ImageWithSkeleton";
 import { getTechnologyTagStyle } from "@/app/technology-colors";
@@ -9,6 +8,7 @@ import { useTranslation } from "@/services/i18n";
 import { getLocalizedPath, normalizeLocale } from "@/services/i18n/utils";
 import { getProjectDetailsButtonId, getProjectPlainText } from "../../utils";
 import ProjectImage from "../ProjectImage";
+import CaseStudyCard from "./CaseStudyCard";
 import type { ProjectCardProps } from "./types";
 
 const ProjectCard = ({ project, onOpenDetails }: ProjectCardProps) => {
@@ -25,6 +25,16 @@ const ProjectCard = ({ project, onOpenDetails }: ProjectCardProps) => {
   const handleOpenDetails = () => onOpenDetails(project.id);
 
   // Render
+  if (project.caseStudy) {
+    return (
+      <CaseStudyCard
+        project={project}
+        href={getLocalizedPath(project.caseStudy, locale)}
+        onOpenDetails={handleOpenDetails}
+      />
+    );
+  }
+
   return (
     <article data-project-id={project.id} className="portfolio-pressable flex min-w-0">
       <div className="portfolio-card portfolio-pressable-face relative flex min-w-0 flex-1 flex-col">
@@ -75,23 +85,13 @@ const ProjectCard = ({ project, onOpenDetails }: ProjectCardProps) => {
             </ul>
           )}
           <div className="mt-auto grid gap-2">
-            {project.caseStudy && (
-              <Link
-                href={getLocalizedPath(project.caseStudy, locale)}
-                aria-label={t("projects.labels.caseStudyFor", { name: project.name })}
-                className="portfolio-control flex min-h-12 items-center justify-between gap-2 bg-[var(--theme-accent)] px-4 py-3 text-sm font-bold after:absolute after:inset-0"
-              >
-                {t("projects.labels.caseStudy")}
-                <ArrowUpRight aria-hidden size={18} />
-              </Link>
-            )}
             <button
               id={getProjectDetailsButtonId(project.id)}
               type="button"
               onClick={handleOpenDetails}
               aria-label={t("projects.labels.detailsFor", { name: project.name })}
               aria-haspopup="dialog"
-              className={`portfolio-control flex min-h-12 scroll-mt-32 items-center justify-between gap-4 px-4 py-3 text-left text-sm font-semibold ${project.caseStudy ? "relative" : "after:absolute after:inset-0"}`}
+              className="portfolio-control flex min-h-12 scroll-mt-32 items-center justify-between gap-4 px-4 py-3 text-left text-sm font-semibold after:absolute after:inset-0"
             >
               {t("projects.labels.details")}
               <ArrowUpRight aria-hidden="true" size={16} className="shrink-0 text-[var(--theme-detail)]" />

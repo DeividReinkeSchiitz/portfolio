@@ -32,7 +32,7 @@ const SERVER_START_TIMEOUT_MS = 15_000;
 const SERVER_EXIT_TIMEOUT_MS = 5_000;
 const REQUEST_TIMEOUT_MS = 10_000;
 const PROJECT_TITLES = {
-  professional: ["Capela", "IELB+", "INT6 · Provisionamento"],
+  professional: ["Capela", "IELB+", "INT6"],
   learning: {
     pt: [
       "Painel administrativo", "Portfólio", "Twitter Clone", "Qacademic", "Pill Dispenser",
@@ -535,7 +535,8 @@ test("both projects pages render the complete ordered catalog", async () => {
       assert.ok(section);
       const cards = [...section[2].matchAll(/<article\b[^>]*>/g)].map((entry) => getAttribute(entry[0], "data-project-id"));
       assert.deepEqual(cards, metadata.filter((project) => project.classification === classification).map(({ id }) => id), path);
-      const titles = [...section[2].matchAll(/<h3\b[^>]*>([^<]+)<\/h3>/g)].map((entry) => entry[1]);
+      const titles = [...section[2].matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)]
+        .map((entry) => entry[1].replace(/<[^>]+>/g, "").trim());
       const preservedTitles = classification === "professional" ? expectedTitles.professional : expectedTitles.learning;
       assert.deepEqual(titles.filter((title) => preservedTitles.includes(title)), preservedTitles, `${path} ${classification}`);
     }

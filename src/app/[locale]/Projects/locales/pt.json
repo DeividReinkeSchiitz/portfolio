@@ -4,12 +4,16 @@
   "sections": {
     "professional": {
       "title": "Projetos profissionais",
-      "description": "Contribuições em produtos e links públicos para conhecer cada projeto."
+      "description": "Desenvolvedor Full Stack na Fleye"
     },
     "learning": {
       "title": "Projetos de aprendizado",
       "description": "Todos os projetos abaixo foram feitos para aprendizado e exploração em web, mobile, backend e hardware."
     }
+  },
+  "illustrations": {
+    "opening": "Abertura",
+    "service": "Culto de domingo"
   },
   "classification": {
     "professional": "Profissional",
@@ -347,8 +351,11 @@
       "stackDescriptions": []
     },
     "capela": {
+      "card": {
+        "subtitle": "Aplicativo de oração",
+        "coverAlt": "Plano de Vida do Capela com calendário, relógio e sino de notificação."
+      },
       "imageDescriptions": {
-        "/projects/capela-cover.webp": "Celular em perspectiva com a biblioteca de orações do Capela",
         "/projects/capela.webp": "Tela inicial do Capela, com atalhos e destaques de oração",
         "/projects/capela-liturgy.webp": "Liturgia diária, com calendário e leitura do dia",
         "/projects/capela-prayers.webp": "Biblioteca de orações organizada por temas e devoções",
@@ -371,12 +378,15 @@
       "learnings": [],
       "stackDescriptions": [],
       "name": "Capela",
-      "tagline": "Como implementei o reagendamento de lembretes na AWS e reduzi em 64% os travamentos no iOS.",
+      "tagline": "Implementei o reagendamento de lembretes na AWS e reduzi em 64% os travamentos no iOS.",
       "description": "Pela Fleye, contribuí para o desenvolvimento e lançamento do Capela, que atende mais de 350 mil usuários, com atuação em funcionalidades, responsividade e estabilidade no iOS."
     },
     "ielb-plus": {
+      "card": {
+        "subtitle": "Hinos, livros e liturgias",
+        "coverAlt": "Biblioteca do IELB+ com um slide de abertura e o folheto do culto de domingo."
+      },
       "imageDescriptions": {
-        "/projects/ielb-plus-cover.webp": "Celular em perspectiva com o player do Hinário Luterano no IELB+",
         "/projects/ielb-plus-home.webp": "Tela inicial do IELB+ com listas de hinos e livros",
         "/projects/ielb-plus-library.webp": "Três telas do IELB+ com o catálogo, o player de hinos e os capítulos de um livro",
         "/projects/ielb-plus-audio-player.webp": "Player de áudio do IELB+ no modo escuro, com capa, controles de reprodução e letra da música",
@@ -396,12 +406,17 @@
       "learnings": [],
       "stackDescriptions": [],
       "name": "IELB+",
-      "tagline": "PDFs na AWS, importação em lotes e planos de leitura",
+      "tagline": "Trabalhei no gerador de PDFs que produz quatro versões de uma liturgia, entre slides e folhetos.",
       "description": "Na Fleye, trabalhei no IELB+, aplicativo oficial da Igreja Evangélica Luterana do Brasil. Uma mesma liturgia pode virar slides para projeção ou um folheto para impressão."
     },
     "int6": {
+      "card": {
+        "title": "INT6",
+        "subtitle": "Provisionamento",
+        "coverAlt": "Tela de provisionamento da INT6 com respostas da API em português e espanhol."
+      },
       "imageDescriptions": {
-        "/projects/int6-cover.webp": "Celular em perspectiva com a tela de apresentação do provisionamento Wi-Fi no INT6"
+        "/projects/int6.webp": "Tela de apresentação do provisionamento Wi-Fi no INT6"
       },
       "role": "Desenvolvedor Full-Stack · Fleye",
       "context": "O Int6 - Provisionamento integra-se ao AutoISP para apoiar instalações GPON e L3 e o provisionamento de conexões em campo.",
@@ -415,7 +430,7 @@
       "learnings": [],
       "stackDescriptions": [],
       "name": "INT6 · Provisionamento",
-      "tagline": "Como mantive o idioma de cada instalação em consultas simultâneas",
+      "tagline": "Mantive o idioma de cada instalação mesmo quando vários técnicos consultam a API ao mesmo tempo.",
       "description": "Na Fleye, trabalhei na internacionalização do INT6. O aplicativo guia o técnico de campo pelas etapas de instalação de uma conexão de internet."
     }
   },
