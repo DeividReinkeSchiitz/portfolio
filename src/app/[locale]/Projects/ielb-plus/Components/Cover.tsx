@@ -1,20 +1,12 @@
 const Cover = ({ service, opening }: { service: string; opening: string }) => (
   <svg viewBox="0 0 580 504" fill="none" aria-hidden="true">
     <defs>
-      <path id="spark" d="M0-17Q2-2 14 0Q2 2 0 17Q-2 2-14 0Q-2-2 0-17" fill="#ffdc8e" />
       <clipPath id="projection"><rect width="432" height="243" rx="9" /></clipPath>
     </defs>
-    <g stroke="#d6c9ff" opacity=".32" transform="translate(286 250)">
-      {[191, 211, 232, 255, 280].map((r) => <circle key={r} r={r} />)}
-      <circle r="300" strokeDasharray="2 9" strokeWidth="3" />
-    </g>
-    <use href="#spark" x="74" y="65" />
-    <use href="#spark" x="514" y="160" />
-    <use href="#spark" x="146" y="404" />
     <g transform="translate(44 76) rotate(-8 216 122)">
-      <rect x="-10" y="3" width="456" height="267" rx="19" fill="#100f54" opacity=".52" />
+      <rect x="-10" y="3" width="456" height="267" rx="19" fill="var(--ink)" />
       <rect x="-12" y="-12" width="456" height="267" rx="19" fill="#e3e3ff" />
-      <rect x="-12" y="-12" width="456" height="261" rx="19" fill="#fffaf1" />
+      <rect x="-12" y="-12" width="456" height="261" rx="19" fill="#fffaf1" stroke="var(--ink)" strokeWidth="4" />
       <g clipPath="url(#projection)">
         <rect width="432" height="243" fill="#f6a687" />
         <circle cx="292" cy="119" r="61" fill="#ffe291" />
@@ -40,9 +32,9 @@ const Cover = ({ service, opening }: { service: string; opening: string }) => (
       </g>
     </g>
     <g transform="translate(214 250) rotate(10 140 100)">
-      <rect x="9" y="14" width="292" height="205" rx="5" fill="#11104d" opacity=".46" />
+      <rect x="9" y="14" width="292" height="205" rx="5" fill="var(--ink)" />
       <rect x="4" y="6" width="292" height="205" rx="4" fill="#c9c4ec" />
-      <rect width="292" height="205" rx="4" fill="#fff9ec" />
+      <rect width="292" height="205" rx="4" fill="#fff9ec" stroke="var(--ink)" strokeWidth="4" />
       <path d="M146 0v205" stroke="#d9cfc6" strokeWidth="2" />
       <path d="M17 55H275M17 187H275" stroke="#c6bac8" />
       <path stroke="#343299" strokeWidth="4" d="M27 17v26M17 25h20" />

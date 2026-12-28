@@ -25,12 +25,11 @@
       "second": "After",
       "combinedTitle": "Calendar and readings",
       "combined": "A single query requested full texts from a year before the reference date to a year after it.",
-      "previousLimit": "Limit of 500 full records",
       "datesTitle": "Date and liturgical color",
       "dates": "The calendar fetches just these two fields for six months on either side, extending the range as the user browses.",
       "readingTitle": "25 days of readings",
       "reading": "The app caches the reference day and 12 days on either side. It only moves the window when the user leaves that range.",
-      "currentLimit": "Limit of 30 full records"
+      "limit": "Full record limit per query"
     },
     "toastTitle": "Two ways to dismiss one message",
     "toast": "When someone saves a Life Plan activity, the confirmation disappears after four seconds. If they swipe it away at the same instant, the gesture and the timer both try to remove the component.",
@@ -75,7 +74,8 @@
       "endpoint": "Receives request",
       "api": "NestJS API",
       "storage": "Series and exceptions",
-      "published": "The API publishes the edit",
+      "saved": "The API saves the series in MongoDB",
+      "published": "The API publishes the edit to SNS",
       "event": "Activity event",
       "activityQueue": "Activity queue",
       "read": "Reads latest state",

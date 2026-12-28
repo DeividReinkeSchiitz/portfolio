@@ -5,5 +5,7 @@ export const MOBILE_RESULTS = [
   { metric: "crashes", reduction: 56 },
 ] as const;
 
+export const LITURGY_RECORD_LIMITS = { before: 500, after: 30 } as const;
+
 export const FLEYE_STORY = "https://www.fleye.com.br/our-stories/capela";
 export const FLEYE_NOTIFICATIONS = "https://www.fleye.com.br/insights/agendamentos-recorrentes-o-case-de-11-milhoes-de-notificacoes";

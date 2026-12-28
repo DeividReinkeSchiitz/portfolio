@@ -25,12 +25,11 @@
       "second": "Depois",
       "combinedTitle": "Calendário e leituras",
       "combined": "Uma consulta buscava os textos de um ano antes até um ano depois da data de referência.",
-      "previousLimit": "Limite de 500 registros completos",
       "datesTitle": "Data e cor litúrgica",
       "dates": "O calendário consulta só esses dois campos por seis meses de cada lado e amplia o intervalo conforme a navegação.",
       "readingTitle": "25 dias de leituras",
       "reading": "O dia de referência, os 12 anteriores e os 12 seguintes ficam em cache. O app só reposiciona a janela ao sair desse intervalo.",
-      "currentLimit": "Limite de 30 registros completos"
+      "limit": "Limite de registros completos por consulta"
     },
     "toastTitle": "Duas formas de fechar o mesmo aviso",
     "toast": "Ao salvar uma prática do Plano de Vida, a confirmação desaparece em quatro segundos. Se a pessoa desliza o aviso no mesmo instante, o gesto e o temporizador tentam remover o componente.",
@@ -75,7 +74,8 @@
       "endpoint": "Recebe a requisição",
       "api": "API em NestJS",
       "storage": "Série e exceções",
-      "published": "A API publica a edição",
+      "saved": "A API salva a série no MongoDB",
+      "published": "A API publica a edição no SNS",
       "event": "Evento da prática",
       "activityQueue": "Fila de atividades",
       "read": "Relê a prática",

@@ -9,6 +9,7 @@
   font: 400 1.625rem/1.2 var(--display);
   min-width: 2ch;
 }
+.font b { color: var(--project-color); }
 .controls {
   display: grid;
   grid-template-columns: auto 44px 1fr 44px;

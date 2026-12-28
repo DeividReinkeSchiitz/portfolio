@@ -1,21 +1,24 @@
 "use client";
 
 import {
-  AlarmClock, ArrowRight, BellOff, BookOpen, CalendarDays, Check, ChevronRight, CircleCheck,
-  Cross, FileText, GripVertical, Hand, LayoutGrid, List, PanelTop, TriangleAlert,
+  ArrowRight, BellOff, BookOpen, CalendarDays, Check, ChevronRight, CircleCheck,
+  Cross, GripVertical, LayoutGrid, List, PanelTop, TriangleAlert,
 } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
-import { Api, Calendar, Processor, PublishedPage } from "./PublishingArt";
+import { LITURGY_RECORD_LIMITS } from "../../constants";
+import {
+  BookArt, CalendarArt, GatewayArt, GestureArt, LambdaArt, PublishedPageArt, TimerArt,
+} from "../Artwork";
 import type { ComparisonProps, DismissCopy, PreviewCopy, PublicationCopy, QueryCopy, QueueCopy } from "./types";
 import styles from "./styles.module.css";
 
-const Comparison = ({ labels, children, defaultSecond = true }: ComparisonProps) => {
+const Comparison = ({ id, labels, children, defaultSecond = true }: ComparisonProps) => {
   const [second, setSecond] = useState(defaultSecond);
 
   return (
-    <figure className={styles.diagram}>
-      <figcaption className={styles.controls}>
+    <figure id={id} className={styles.diagram}>
+      <figcaption>
         <span>{labels.label}</span>
         <div role="group" aria-label={labels.label}>
           <button type="button" aria-pressed={!second} onClick={() => setSecond(false)}>{labels.first}</button>
@@ -27,27 +30,53 @@ const Comparison = ({ labels, children, defaultSecond = true }: ComparisonProps)
   );
 };
 
+const QueryLimits = ({ copy, after }: { copy: QueryCopy; after: boolean }) => (
+  <div className={styles.limits}>
+    <strong>{copy.limit}</strong>
+    <dl>
+      {(["before", "after"] as const).map((period) => {
+        const value = LITURGY_RECORD_LIMITS[period];
+        return (
+          <div key={period} data-active={after === (period === "after")}>
+            <dt>{period === "after" ? copy.second : copy.first}</dt>
+            <dd>
+              <span className={styles.track} aria-hidden>
+                <span style={{ width: `${(value / LITURGY_RECORD_LIMITS.before) * 100}%` }} />
+              </span>
+              {value}
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  </div>
+);
+
 export const Liturgy = ({ copy, alt }: { copy: QueryCopy; alt: string }) => (
-  <Comparison labels={copy}>
+  <Comparison id="liturgia" labels={copy}>
     {(after) => (
       <div className={styles.query}>
-        <div className={styles.reading}>
-          <Image src="/projects/capela-liturgy.webp" width={720} height={1448} unoptimized alt={alt} />
-          <span>1</span>
-          <span>{after ? 2 : 1}</span>
+        <div className={styles.screen}>
+          <div className={styles.reading}>
+            <Image src="/projects/capela-liturgy.webp" width={720} height={1448} unoptimized alt={alt} />
+            <CalendarArt />
+            <BookArt />
+          </div>
         </div>
         <div className={styles.explanation} aria-live="polite" aria-atomic="true">
-          <div>
-            <h4><span>1</span>{after ? copy.datesTitle : copy.combinedTitle}</h4>
+          <div className={styles.fact}>
+            <CalendarArt />
+            <h4>{after ? copy.datesTitle : copy.combinedTitle}</h4>
             <p>{after ? copy.dates : copy.combined}</p>
           </div>
           {after && (
-            <div>
-              <h4><span>2</span>{copy.readingTitle}</h4>
+            <div className={styles.fact}>
+              <BookArt />
+              <h4>{copy.readingTitle}</h4>
               <p>{copy.reading}</p>
             </div>
           )}
-          <strong><FileText size={18} aria-hidden />{after ? copy.currentLimit : copy.previousLimit}</strong>
+          <QueryLimits copy={copy} after={after} />
         </div>
       </div>
     )}
@@ -55,19 +84,21 @@ export const Liturgy = ({ copy, alt }: { copy: QueryCopy; alt: string }) => (
 );
 
 export const Dismissal = ({ copy }: { copy: DismissCopy }) => (
-  <Comparison labels={copy} defaultSecond={false}>
+  <Comparison id="aviso" labels={copy} defaultSecond={false}>
     {(timerFirst) => (
       <div className={styles.dismiss}>
-        <div className={styles.toast}><CircleCheck size={22} aria-hidden />{copy.message}</div>
-        <div className={styles.requests} aria-live="polite" aria-atomic="true">
-          {(timerFirst ? [true, false] : [false, true]).map((timer, index) => (
-            <div key={String(timer)}>
-              {timer ? <AlarmClock aria-hidden /> : <Hand aria-hidden />}
+        <div className={styles.notice}>
+          <div className={styles.toast}><CircleCheck size={24} aria-hidden />{copy.message}</div>
+        </div>
+        <ol className={styles.requests} aria-live="polite" aria-atomic="true">
+          {[timerFirst, !timerFirst].map((timer, index) => (
+            <li key={String(timer)}>
+              {timer ? <TimerArt /> : <GestureArt />}
               <strong>{timer ? copy.timer : copy.gesture}</strong>
               <span>{index === 0 ? copy.start : copy.ignore}</span>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     )}
   </Comparison>
@@ -128,11 +159,11 @@ export const ScheduledUpdate = ({ copy }: { copy: PublicationCopy }) => (
       <div className={styles.editor} aria-live="polite" aria-atomic="true">
         <ol className={styles.publishing}>
           <li>
-            <Calendar />
+            <CalendarArt />
             <div><b>EventBridge Scheduler</b><span>{copy.trigger}</span></div>
           </li>
           <li>
-            <Processor localService={after} />
+            <LambdaArt localService={after} />
             <div>
               <b>{after ? copy.dedicated : copy.worker}</b>
               <span>{after ? copy.execute : copy.read}</span>
@@ -140,12 +171,12 @@ export const ScheduledUpdate = ({ copy }: { copy: PublicationCopy }) => (
           </li>
           {!after && (
             <li>
-              <Api />
+              <GatewayArt />
               <div><b>{copy.api}</b><span>{copy.rules}</span></div>
             </li>
           )}
           <li>
-            <PublishedPage />
+            <PublishedPageArt />
             <div><b>{copy.published}</b><span>{copy.result}</span></div>
           </li>
         </ol>
@@ -169,8 +200,8 @@ export const Notifications = ({ copy }: { copy: QueueCopy }) => (
             <span><Check aria-hidden />{copy.complete}</span>
           </div>
           <svg aria-hidden viewBox="0 0 140 120" preserveAspectRatio="none" fill="none" strokeWidth="3">
-            <path stroke="var(--copper)" d={reversed ? "M0 30 C62 30 78 90 140 90" : "M0 30H140"} />
-            <path stroke="var(--green)" d={reversed ? "M0 90 C62 90 78 30 140 30" : "M0 90H140"} />
+            <path stroke="var(--edit)" d={reversed ? "M0 30 C62 30 78 90 140 90" : "M0 30H140"} />
+            <path stroke="var(--complete)" d={reversed ? "M0 90 C62 90 78 30 140 30" : "M0 90H140"} />
           </svg>
           <div>
             <h4>{copy.received}</h4>

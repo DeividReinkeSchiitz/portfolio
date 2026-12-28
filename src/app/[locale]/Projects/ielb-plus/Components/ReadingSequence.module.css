@@ -5,11 +5,11 @@
   padding: 8px 14px;
   min-height: 44px;
   font-weight: 700;
-  color: var(--sun);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  color: var(--ink);
+  border: 1px solid currentColor;
+  border-radius: 8px;
 }
-.reset:hover { background: var(--track); }
+.reset:hover { background: var(--sheet); }
 .caption { margin: 20px 0 24px; line-height: 1.55; color: var(--subtle); font-weight: 550; }
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 52px); }
 .compare h4 { font-weight: 750; margin-bottom: 12px; font-size: 1.125rem; }

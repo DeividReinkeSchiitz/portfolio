@@ -1,0 +1,164 @@
+.study {
+  --rule: color-mix(in srgb, var(--theme-ink) 30%, transparent);
+  --ink: var(--theme-card-ink);
+  --paper: #fff9ed;
+  --sheet: color-mix(in srgb, var(--paper) 84%, var(--theme-card));
+  --display: var(--font-righteous), sans-serif;
+  --inset: clamp(8px, 4vw, 56px);
+  --gutter: clamp(20px, 2.6vw, 32px);
+  position: relative;
+  width: min(calc(100% - 64px), 1112px);
+  margin: 0 auto;
+  padding: 104px 0 64px;
+  color: var(--theme-ink);
+  font-variant-numeric: lining-nums;
+}
+
+.study a, .breadcrumb, .end, .brand, .intro a span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.study a { min-height: 44px; text-underline-offset: 5px; }
+.study a:hover { text-decoration: underline 2px; }
+.study a svg { flex: none; }
+.breadcrumb, .end {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-weight: 650;
+  font-size: .9375rem;
+}
+.breadcrumb { margin: 0 4px 16px; }
+.breadcrumb span {
+  color: var(--theme-page-accent);
+  font-size: .75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.end { margin: 64px var(--inset) 0; padding-top: 24px; border-top: 1px solid var(--rule); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  overflow: hidden;
+}
+.intro { align-self: center; padding: clamp(32px, 4vw, 52px); }
+.brand { gap: 12px; font-weight: 700; line-height: 1.35; }
+.brand img { flex: none; border-radius: 22%; }
+.intro h1 {
+  font: 400 clamp(4.25rem, 8vw, 6.5rem)/1 var(--display);
+  letter-spacing: -.045em;
+  margin: 20px 0;
+}
+.intro p {
+  font-size: clamp(1.0625rem, 1.55vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--theme-card-muted);
+  font-weight: 500;
+  text-wrap: pretty;
+}
+.intro strong { display: block; margin-top: 16px; font-weight: 750; }
+.intro a { font-weight: 750; margin-top: 24px; font-size: .9625rem; }
+.intro a span { padding: 12px 20px; justify-content: center; }
+.intro a:hover { text-decoration: none; }
+.cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--project-color);
+  border-left: 2px solid var(--theme-border);
+  overflow: hidden;
+}
+.cover > svg { width: 100%; }
+
+/* A common frame for the interactive illustrations. Only the canvas changes by project. */
+.study figure {
+  --focus-color: var(--theme-card-focus);
+  scroll-margin-top: 104px;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 2px solid var(--theme-border);
+  box-shadow: 4px 4px 0 var(--theme-shadow);
+}
+.study figcaption {
+  --focus-color: var(--theme-card-focus);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 16px var(--gutter);
+  color: var(--ink);
+  background: var(--theme-card);
+  border-bottom: 2px solid var(--theme-border);
+}
+.study figcaption h3, .study figcaption > span {
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.study :where(figcaption > [role="group"]) {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--sheet);
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  max-width: 100%;
+}
+.study :where(figcaption > [role="group"]) button {
+  flex: auto;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.25;
+  font-weight: 750;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.study figcaption button[aria-pressed="false"]:hover {
+  background: color-mix(in srgb, var(--project-color) 14%, var(--sheet));
+}
+.study figcaption button[aria-pressed="true"] {
+  background: var(--project-color);
+  color: var(--on-project, white);
+  border-color: var(--ink);
+}
+.study figcaption button:focus-visible { outline-offset: 1px; }
+
+@media (max-width: 740px) {
+  .study { width: calc(100% - 40px); --inset: 0px; --gutter: 16px; padding: 92px 0 36px; }
+  .breadcrumb { margin: 0 0 8px; font-size: .875rem; }
+  .breadcrumb span { font-size: .6875rem; letter-spacing: .07em; }
+  .end { margin-top: 40px; padding-top: 16px; font-size: .875rem; }
+  .hero { grid-template-columns: 1fr; }
+  .intro { padding: 24px; }
+  .brand { font-size: .9rem; }
+  .brand img { width: 32px; }
+  .intro h1 { font-size: clamp(3.75rem, 16vw, 5rem); margin: 12px 0; }
+  .intro p { font-size: 1rem; }
+  .intro strong { font-size: .875rem; margin-top: 12px; }
+  .intro a { margin-top: 20px; font-size: .9rem; }
+  .intro a span { padding: 10px 14px; min-height: 44px; }
+  .cover { border: 0; border-top: 2px solid var(--theme-border); }
+  .cover > svg { max-width: 418px; }
+  .study figcaption { gap: 12px; }
+  .study figcaption > [role="group"] { width: 100%; }
+  .study :where(figcaption > [role="group"]) button { font-size: .875rem; padding: 8px 5px; }
+}
+@media (max-width: 374px) {
+  .study { width: calc(100% - 28px); --gutter: 12px; }
+  .intro { padding: 20px 16px; }
+  .breadcrumb { gap: 6px; }
+  .breadcrumb span { font-size: .625rem; }
+}
