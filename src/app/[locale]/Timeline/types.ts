@@ -1,5 +1,10 @@
+import type pt from "./locales/pt.json";
+
+export type TimelineAnchor = keyof typeof pt.page.entries;
+
 export interface TimelineEvent {
   id: number;
+  anchor: TimelineAnchor;
   section: "professional" | "education" | "training";
   year: string;
   title: string;
@@ -21,11 +26,6 @@ export interface TimelineEvent {
   };
 }
 
-export interface TimelineCardProps {
-  event: TimelineEvent;
-  onOpenDetails?: (event: TimelineEvent) => void;
-}
-
 export interface TimelineEventCopy {
   year: string;
   title: string;
@@ -38,11 +38,4 @@ export interface TimelineEventCopy {
     achievements?: string[];
     linkLabels?: string[];
   };
-}
-
-export interface TypeColors {
-  solid: string;
-  rgb: string;
-  tailwind: string;
-  border: string;
 }

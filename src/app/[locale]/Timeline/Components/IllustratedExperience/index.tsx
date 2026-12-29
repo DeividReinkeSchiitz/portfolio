@@ -31,7 +31,7 @@ interface IllustratedExperienceProps extends ExperienceProps {
   employer: keyof typeof experiences;
 }
 
-export default function IllustratedExperience({ employer, event, onOpenDetails }: IllustratedExperienceProps) {
+export default function IllustratedExperience({ employer, event, locale }: IllustratedExperienceProps) {
   // Translation
   const { t } = useTranslation();
 
@@ -43,12 +43,9 @@ export default function IllustratedExperience({ employer, event, onOpenDetails }
     <WorkExperience
       employer={employer}
       event={event}
+      locale={locale}
       technologies={technologies}
-      roleSummary={{
-        title: t(`timeline.${employer}.roleTitle`),
-        linkLabel: t("timeline.labels.roleLink"),
-      }}
-      onOpenDetails={onOpenDetails}
+      count={contributions.length}
     >
       {contributions.map(({ topic, Illustration }) => (
         <Contribution

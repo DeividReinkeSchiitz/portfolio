@@ -1,23 +1,4 @@
-import { BriefcaseBusiness, FolderKanban, GraduationCap, Trophy, type LucideIcon } from "lucide-react";
-import { colors } from "@/app/colors";
-import type { IconConfig } from "@/app/components/PageHeader/types";
 import type { TimelineEvent } from "./types";
-
-export const TIMELINE_HEADER_ICONS = [
-  {
-    src: "/path.svg",
-    className: "absolute -right-20 -top-4 hidden h-16 w-20 md:block",
-  },
-] satisfies readonly IconConfig[];
-
-export const TIMELINE_EVENT_ICONS = {
-  work: BriefcaseBusiness,
-  education: GraduationCap,
-  project: FolderKanban,
-  achievement: Trophy,
-} satisfies Record<TimelineEvent["type"], LucideIcon>;
-
-export const technologyColors: Record<string, string> = colors;
 
 export const FLEYE_EVENT_ID = 0;
 export const FLEYE_CORE_TECHNOLOGIES = ["TypeScript", "Node.js", "NestJS", "AWS", "MongoDB", "React Native"];
@@ -34,6 +15,7 @@ export const AZON_CORE_TECHNOLOGIES = ["React", "Node.js", "TypeScript", "WordPr
 export const timelineData: TimelineEvent[] = [
   {
     id: FLEYE_EVENT_ID,
+    anchor: "fleye",
     section: "professional",
     year: "2025 – Present",
     title: "Full-Stack Developer",
@@ -119,6 +101,7 @@ export const timelineData: TimelineEvent[] = [
   },
   {
     id: SANTANDER_EVENT_ID,
+    anchor: "santander-coders",
     section: "training",
     year: "Jul 2024 – Aug 2024",
     title: "Santander Coders",
@@ -135,6 +118,7 @@ export const timelineData: TimelineEvent[] = [
   },
   {
     id: UFMS_EVENT_ID,
+    anchor: "ufms",
     section: "education",
     year: "Jan 2022 – Aug 2026",
     title: "Computer Science",
@@ -147,6 +131,7 @@ export const timelineData: TimelineEvent[] = [
   },
   {
     id: BRBYTE_EVENT_ID,
+    anchor: "brbyte",
     section: "professional",
     year: "Dec 2021 – Aug 2022",
     title: "Junior Software Developer",
@@ -188,6 +173,7 @@ export const timelineData: TimelineEvent[] = [
   },
   {
     id: AZON_EVENT_ID,
+    anchor: "azon",
     section: "professional",
     year: "Jan 2020 – Apr 2021",
     title: "Web Developer",
@@ -288,6 +274,7 @@ export const timelineData: TimelineEvent[] = [
   // },
   {
     id: IFMT_ENGINEERING_EVENT_ID,
+    anchor: "ifmt-engineering",
     section: "education",
     year: "2021",
     title: "Control and Automation Engineering",
@@ -300,6 +287,7 @@ export const timelineData: TimelineEvent[] = [
   },
   {
     id: IFMT_TECHNICIAN_EVENT_ID,
+    anchor: "ifmt-technician",
     section: "education",
     year: "2018 – 2020",
     title: "Electromechanics Technician",
@@ -312,6 +300,7 @@ export const timelineData: TimelineEvent[] = [
   },
   {
     id: INFLUX_EVENT_ID,
+    anchor: "influx",
     section: "training",
     year: "2018 – 2021",
     title: "Advanced English",

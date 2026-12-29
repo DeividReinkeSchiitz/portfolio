@@ -10,13 +10,14 @@ export function getTimelineProjects(locale: Locale) {
 
   const fleyeProjects = FLEYE_PROJECT_IDS.map((id) => {
     const project = catalog.find((entry) => entry.id === id);
-    if (!project?.caseStudy || !project.cover || !project.coverCrop) {
+    if (!project?.icon || !project.caseStudy || !project.cover || !project.coverCrop) {
       throw new Error(`Missing Fleye case study or cover: ${id}`);
     }
 
     return {
       id,
       name: project.card?.title ?? project.name,
+      icon: project.icon,
       card: project.card,
       color: project.color,
       cover: project.cover,
