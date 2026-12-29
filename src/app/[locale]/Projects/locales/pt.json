@@ -149,15 +149,15 @@
     "pill-dispenser": {
       "name": "Pill Dispenser",
       "tagline": "Gerenciamento de medicamentos com IoT e integração com hardware",
-      "description": "O aplicativo Pill Dispenser é um projeto <span>mobile</span> com backend em <span>Firebase Functions</span>. Foi projetado para integrar dispensadores físicos com <span>hardware</span> baseado em ESP32, Arduino ou processadores ARM, para um gerenciamento de medicamentos <span>eficiente</span> e confiável. O app gerencia horários, notificações push, acompanhamento de doses e sincronização em tempo real com os dispensadores, conectando software e sistemas embarcados.",
+      "description": "Desenvolvi o aplicativo em <span>React Native</span> e o backend com <span>Firebase Functions</span> para agendar doses, enviar lembretes e acompanhar o histórico. Usei o <span>ESP8266</span> e o <span>ESP32</span> em versões diferentes do dispensador físico.",
       "role": "Desenvolvedor Full-Stack e IoT",
       "context": "",
       "fullDescription": "",
       "highlights": [
-        "Integrei dispensadores ESP32 / Arduino pelo banco de dados em tempo real do Firebase",
+        "Integrei o aplicativo a duas versões do dispensador, uma com ESP8266 e outra com ESP32",
         "Construí um backend serverless com Firebase Functions para agendamentos e notificações push",
         "Implementei gerenciamento de horários de medicamentos com doses recorrentes",
-        "Sincronização em tempo real entre o app e o dispensador físico",
+        "Sincronizei os horários entre o aplicativo e o firmware pelo Firebase Realtime Database",
         "Projetei uma interface intuitiva com histórico de medicamentos e acompanhamento da adesão",
         "Desenvolvimento com Expo para iterações rápidas e atualizações OTA"
       ],

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useTranslation } from "@/services/i18n";
 import type { ShowcaseProject } from "../../types";
 import { getProjectDetailsButtonId } from "../../utils";
-import CaseStudyCover from "./CaseStudyCover";
+import CaseStudyCover from "@/app/components/CaseStudyCover";
 
 interface CaseStudyCardProps {
   project: ShowcaseProject;

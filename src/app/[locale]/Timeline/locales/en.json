@@ -1,9 +1,183 @@
 {
   "page": {
-    "title": "My <span>Journey</span>",
-    "description": "A timeline of my <span>professional experience</span>, education, and key <span>achievements</span> throughout my career."
+    "title": "Professional <span>experience</span>",
+    "education": "Academic <strong>background</strong>",
+    "training": "Additional <strong>training</strong>"
+  },
+  "fleye": {
+    "summary": "I build NestJS APIs on AWS and mobile apps with React Native. I help make architectural decisions and investigate production issues.",
+    "capela": {
+      "context": "Over 350,000 users",
+      "contribution": "I implemented reminder rescheduling on AWS and <strong>reduced UI hangs on iOS by 64%</strong>.",
+      "question": "What changes when someone edits a recurring prayer?",
+      "decision": "I worked on Capela from the start and helped define the recurrence rules. I implemented series editing so a new schedule applies to upcoming prayers while preserving the history of completed ones.",
+      "result": "Before sending a reminder, an AWS Lambda function checks whether the person has already completed the day’s prayer. If so, it skips today’s reminder and keeps tomorrow’s on the schedule.",
+      "volume": "According to Fleye, the Life Plan sends <strong>over 11 million notifications per month</strong>."
+    },
+    "ielb-plus": {
+      "context": "Digital library",
+      "contribution": "I built the batch importer. In a test with <strong>2,000 names</strong>, looking up existing templates took <strong>20 MongoDB queries</strong>.",
+      "question": "How can an import resume after a failure?",
+      "decision": "I grouped the names from the CSV into batches of up to 100 for MongoDB lookups. When writing records, I logged the result of each row before moving on so I could identify where the import stopped.",
+      "result": "I also worked on the service document generator. An AWS Lambda function uses Chromium to convert HTML to PDF and stores the file in S3 for subsequent requests."
+    },
+    "int6": {
+      "context": "Fiber installation",
+      "contribution": "I used Node.js <strong>AsyncLocalStorage</strong> to keep each installation’s language consistent when several technicians query the API at the same time.",
+      "question": "What if the second request finishes first?",
+      "decision": "I implemented the app’s translation system and stored the language in each request’s context. While one installation waits for a response, the API can handle another without mixing up the technicians’ languages.",
+      "result": "I tested concurrent requests with <strong>Promise.all</strong> and checked the language of each response, even when the responses came back in reverse order."
+    }
+  },
+  "brbyte": {
+    "summary": "I worked on <strong>Controllr</strong>, a management platform for internet service providers with a <strong>backend written entirely in C</strong>. I also built features for the web, Android and iOS.",
+    "monitoring": {
+      "name": "Network monitoring",
+      "context": "Controllr",
+      "contribution": "I built data pipelines and <strong>real-time dashboards</strong> so teams at internet service providers could monitor their networks.",
+      "question": "How did the data reach the teams?",
+      "answer": "I processed network monitoring data and displayed it on web dashboards using <strong>React and TypeScript</strong>. I also built features for the mobile apps in <strong>React Native</strong>."
+    },
+    "backend": {
+      "name": "Backend in C",
+      "context": "PostgreSQL",
+      "contribution": "I built and maintained <strong>REST APIs in C</strong> that queried PostgreSQL and served data to Controllr’s applications.",
+      "question": "What did I build beyond the APIs?",
+      "answer": "I implemented <strong>data structures in C</strong> to organize and process the platform’s data. I also built and maintained the data pipelines used for network monitoring."
+    },
+    "infrastructure": {
+      "name": "Networks and servers",
+      "context": "Linux",
+      "contribution": "I managed Linux servers and helped provision and troubleshoot <strong>NAS and OLT equipment</strong>.",
+      "question": "What did I do on the providers’ networks?",
+      "answer": "I used SSH and Bash to manage servers. I helped set up new network equipment and investigated faults in devices that were already in service."
+    },
+    "roleTitle": "From the application to the provider’s network"
+  },
+  "azon": {
+    "summary": "I delivered <strong>more than 10 websites and projects</strong> for local businesses. I handled every stage, from the first conversation with each client to launch.",
+    "websites": {
+      "name": "Business websites",
+      "context": "WordPress",
+      "contribution": "I designed pages in <strong>Figma</strong> and built websites in <strong>WordPress</strong> to showcase each business and its services.",
+      "question": "How did I decide what to include on each site?",
+      "answer": "I talked to each client about what visitors needed to find. That guided how I organized the content and planned the navigation between pages."
+    },
+    "applications": {
+      "name": "Custom applications",
+      "context": "Full stack",
+      "contribution": "For more complex applications, including internal tools, I built the <strong>frontend in React</strong> and the <strong>backend in Node.js</strong>.",
+      "question": "What changed when a team needed an internal tool?",
+      "answer": "I needed to understand how the team worked to decide what users could do on each screen and which rules the server should enforce. When an application needed real-time updates, I used <strong>Firebase’s NoSQL database</strong> to keep the data in sync."
+    },
+    "hosting": {
+      "name": "Deployment and hosting",
+      "context": "cPanel and Firebase",
+      "contribution": "I set up <strong>production environments</strong> and deployed clients’ websites and applications.",
+      "question": "What did I do after launch?",
+      "answer": "I managed hosting with <strong>cPanel and Firebase</strong> and continued to maintain clients’ WordPress sites and internal tools."
+    },
+    "roleTitle": "My first role as a developer"
+  },
+  "ufms": {
+    "rank": "Ranked <strong>1st</strong> in the UFMS entrance exam",
+    "scholarship": "PIBIC scholarship recipient",
+    "integra2026": {
+      "venue": "Integra UFMS 2026",
+      "name": "Resource-constrained shortest paths",
+      "summary": "At LEXA, I studied the <strong>shortest path problem with resource constraints (SPPRC)</strong> on directed graphs. The goal was to minimize path cost while staying within each resource limit.",
+      "link": "View the poster session",
+      "title": "The shortest path problem with resource constraints",
+      "byline": "Deivid Reinke Schutz · Abstract and poster · Session 10, booth 135",
+      "description": "In a dynamic programming labeling algorithm, each partial path has a label that records its accumulated cost and a vector of resource usage. Two paths reaching the same vertex can lead to different decisions about which arcs to explore next.",
+      "funding": "I presented this research at Integra UFMS as a <strong>PIBIC</strong> scholarship recipient, with support from <strong>FUNDECT</strong> and supervision by Professor Edna Ayako Hoshino."
+    },
+    "sbpo": {
+      "venue": "SBPO 2026",
+      "name": "Multiphase dynamic programming for the SPPRC",
+      "summary": "I proposed a heuristic to <strong>prioritize label extensions</strong> and relax dominance tests within each partition of the solution space.",
+      "link": "Read the SBPO abstract",
+      "title": "Heuristics based on partitioning the space of solutions to the least path problem with resource constraint in multiphase algorithms",
+      "byline": "Deivid Reinke Schutz and Edna A. Hoshino · Abstract and poster",
+      "description": "I investigated the computational cost of label extension and local search in the multiphase algorithm. Limiting the number of labels per vertex reduces the work per phase but can eliminate promising paths."
+    },
+    "integra2025": {
+      "venue": "Integra UFMS 2025",
+      "name": "Matheuristics for course assignment",
+      "summary": "We combined <strong>Large Neighborhood Search</strong> (LNS) and integer programming to reoptimize course assignments for faculty selected by subject expertise and teaching load.",
+      "link": "Read the published abstract · p. 829",
+      "title": "Matheuristics for the course assignment problem",
+      "byline": "Deivid Reinke Schutz and Jhonathan Duarte Barreto · Abstract and poster",
+      "description": "We started with a feasible solution and fixed most assignments. The subproblem allowed us to redistribute courses among selected instructors. We validated any improvements in the main model."
+    },
+    "thesis": {
+      "venue": "Undergraduate thesis · UFMS 2026",
+      "context": "Combinatorial optimization",
+      "name": "A primal heuristic in C for SCIP",
+      "summary": "I extended my PIVIC research by integrating LNS into SCIP’s <strong>branch-and-bound</strong> algorithm. I compared four methods across <strong>43 course assignment instances</strong>.",
+      "link": "Read the thesis in the UFMS repository",
+      "title": "A matheuristic approach based on Large Neighborhood Search for the course assignment problem",
+      "byline": "Deivid Reinke Schutz · Supervised by Edna Ayako Hoshino",
+      "description": "<strong>FACOM/UFMS</strong> uses the solution to assign courses to faculty. I formulated the problem as a <strong>binary integer linear program</strong>. The objective balances instructor preferences and subject expertise. Constraints cover every course and enforce teaching load limits.",
+      "approach": "I implemented a <strong>fix-and-optimize</strong> strategy in SCIP. Starting from the incumbent solution, I selected variables based on instructor versatility and reoptimized the neighborhood by solving a mixed-integer subproblem (sub-MIP)."
+    },
+    "route": {
+      "title": "Minimum cost from A to D",
+      "caption": "Illustrative example · Time available",
+      "graph": "The route via B costs R$ 8 and takes 14 minutes. The route via C costs R$ 12 and takes 9 minutes.",
+      "viaC": "The route via B costs less but exceeds the time limit by 4 minutes.",
+      "viaB": "With 15 minutes available, both routes are feasible. Going via B saves R$ 4."
+    },
+    "labels": {
+      "title": "Which labels should we keep exploring?",
+      "caption": "Illustrative example · Same vertex and partition",
+      "dominance": "Dominance",
+      "cap": "Up to 2 labels",
+      "label": "Label",
+      "cost": "Cost",
+      "time": "Time",
+      "decision": "Decision",
+      "keep": "Keep",
+      "drop": "Discard",
+      "exactResult": "B dominates D because it costs less and takes less time. A, B and C offer different combinations of cost and time.",
+      "cappedResult": "Keeping only the two cheapest labels discards C, the fastest. If the next leg takes longer, we could lose the only feasible solution."
+    },
+    "tree": {
+      "title": "Search tree size",
+      "caption": "Two results from Integra UFMS 2025 · Node count",
+      "synthetic": "One synthetic test",
+      "real": "Real-world instance",
+      "reduction": "{{percentage}}% fewer nodes",
+      "finding": "The reduction varied by instance. The time spent building and solving subproblems could offset the benefit of exploring fewer nodes."
+    },
+    "comparison": {
+      "title": "Comparing four methods",
+      "caption": "Thesis experiments · 400 s time limit per instance",
+      "real": "Real case",
+      "all": "43 instances",
+      "realSample": "224 courses and 61 instructors",
+      "allSamples": "42 synthetic instances and one real instance",
+      "method": "Method",
+      "baseline": "Pure B&B",
+      "time": "Time (s)",
+      "meanTime": "Mean time (s)",
+      "gap": "Gap (%)",
+      "meanGap": "Mean gap (%)",
+      "optimal": "Optimal",
+      "realFinding": "Both LNS and pure branch-and-bound proved optimality. In this instance, LNS finished <strong>2.93 s earlier</strong>. Both GRASP variants reached the time limit.",
+      "allFinding": "Across all instances, pure branch-and-bound had the lowest mean time and mean gap. GRASP|LNS left <strong>54.9% fewer open nodes</strong> than the exact method."
+    },
+    "more": "More about my degree",
+    "degree": "Bachelor’s degree in Computer Science",
+    "lab": "Explore LEXA at FACOM",
+    "vm": "Virtual machine in C",
+    "vmDescription": "I implemented a Unix-inspired virtual machine and wrote its tests and documentation.",
+    "code": "View code on GitHub"
   },
   "labels": {
+    "roleLink": "View responsibilities and technologies",
+    "technologies": "Core technologies",
+    "roleDetails": "More about my role",
     "viewDetails": "View details",
     "openDetails": "View details: {{title}} at {{company}}",
     "closeDetails": "Close details",
@@ -25,13 +199,145 @@
     "invitation": "Want to be part of my journey?",
     "connect": "Let’s connect"
   },
+  "ifmt": {
+    "admission": "I ranked <strong>2nd</strong> in the admissions process based on high school grades.",
+    "conemi": {
+      "congress": "21st <strong>International</strong> Congress on Mechanical and Industrial Engineering",
+      "place": "Belo Horizonte, MG, Brazil",
+      "dates": "October 18–21, 2021",
+      "venue": "Published in the proceedings",
+      "date": "Feb 21, 2022",
+      "name": "PID control of a multirotor drone",
+      "summary": "I coauthored a paper on drone roll control. In 2021, we tuned a PID controller in <strong>MATLAB</strong> and tested it on a two-motor rig.",
+      "pdf": "Full paper (PDF, 18 pages)",
+      "proceedings": "View in the CONEMI proceedings",
+      "byline": "Deniver Reinke Schutz, Altair de Araújo Franca and Deivid Reinke Schutz",
+      "setup": "The test rig consisted of a beam with a motor at each end that rotated about a central pivot. An Arduino Uno read the <strong>MPU-9250</strong> inertial sensor over I²C and adjusted the motor speeds to correct the tilt.",
+      "gains": "PID controller gains",
+      "model": "Model",
+      "bench": "Test rig",
+      "proportional": "Proportional",
+      "integral": "Integral",
+      "derivative": "Derivative",
+      "modelFinding": "We used <strong>pidtune</strong> in MATLAB and evaluated the mathematical model’s response to a unit step. These gains served as a starting point for the experiments.",
+      "benchFinding": "On the test rig, we increased the <strong>proportional and derivative gains</strong> and kept the integral gain unchanged. The simplified model did not capture all the dynamics of the physical system.",
+      "result": "Motor vibrations introduced measurement noise. We used a Kalman filter and programmed a 2° tolerance. On the test rig, the largest deviation we observed from the reference angle was <strong>2°</strong>.",
+      "reference": "Publication details",
+      "development": "Research",
+      "institutions": "Institutions",
+      "affiliations": "USP and IFMT – Primavera do Leste campus",
+      "publication": "Online publication",
+      "published": "February 21, 2022 · CONEMI 21 proceedings"
+    },
+    "silver": "<strong>Silver</strong> at the Brazilian Robotics Olympiad",
+    "award": "I placed 2nd regionally in the practical category of the OBR in 2019. I also received two honorable mentions in the theoretical category.",
+    "code": "View code on GitHub",
+    "source": "View the {{name}} code on GitHub",
+    "pill-dispenser": {
+      "venue": "Embedded systems",
+      "context": "React Native",
+      "summary": "I built an app to schedule doses on a physical pill dispenser. I used the <strong>ESP8266</strong> and the <strong>ESP32</strong> in different versions of the device.",
+      "question": "How did I keep the phone and dispenser on the same schedule?",
+      "description": "I used <strong>Firebase Realtime Database</strong> to synchronize the schedule between the app and the firmware. Changes made on the phone reached the dispenser without having to reprogram the board.",
+      "title": "Dose schedule",
+      "first": "New alarm",
+      "second": "Alarms",
+      "firstAlt": "Alarm setup with time and weekday selectors",
+      "firstTitle": "Schedule a recurring dose",
+      "firstText": "The user enters the medication name, chooses a time and selects the days of the week when the alarm should repeat.",
+      "secondAlt": "Alarms with their scheduled times and switches",
+      "secondTitle": "Enable or pause an alarm",
+      "secondText": "The app lists times and repeat days. Users can turn off individual alarms without deleting the schedule."
+    },
+    "qacademic": {
+      "venue": "Student app",
+      "context": "Node.js and React Native",
+      "summary": "I built an app and a <strong>REST API in TypeScript</strong> to extract data from IFMT’s student portal so my classmates could check grades and download course materials on their phones.",
+      "question": "From the student portal to a mobile app",
+      "description": "I kept data extraction on the server. The API used <strong>Puppeteer</strong> to navigate the student portal and organize the content by course. The mobile app could use the data without parsing the portal’s HTML.",
+      "title": "Student portal",
+      "first": "Grades",
+      "second": "Materials",
+      "firstAlt": "Qacademic showing a list of courses and grades",
+      "firstTitle": "Grades by course",
+      "firstText": "Students can choose a term and check their grades across courses on a single screen.",
+      "secondAlt": "Course materials with links to download PDF files",
+      "secondTitle": "Offline reading",
+      "secondText": "Downloaded PDFs stay on the device so students can study without connecting to the portal."
+    },
+    "comportc": {
+      "venue": "Serial communication",
+      "context": "Electron and C++",
+      "summary": "I built a Windows serial monitor to test firmware on Arduino, ESP and ARM boards. I connected Electron to COM ports through a <strong>native C++ addon</strong>.",
+      "question": "From JavaScript to the Windows serial port",
+      "description": "I separated the monitor interface from the read and write operations. Users select the port and baud rate in Electron. The native Node.js addon accesses the COM port through the Windows APIs.",
+      "title": "Data flow",
+      "send": "Send",
+      "receive": "Read",
+      "addon": "C++ addon",
+      "board": "Board via COM",
+      "write": "<strong>Writing to the COM port.</strong> The interface passes the message to the C++ addon, which writes the bytes to the selected port. The firmware receives the data.",
+      "read": "<strong>Reading from the COM port.</strong> When the firmware sends a response, the addon reads the bytes and returns them to the app for display."
+    },
+    "robotics": {
+      "venue": "Teaching and outreach",
+      "name": "Teaching assistant and robotics workshops",
+      "summary": "I was a <strong>teaching assistant for the Robotics course</strong> at IFMT. I also helped organize JENPEX and taught robotics workshops in 2018 and 2019.",
+      "workshops": "Workshops I taught at JENPEX",
+      "basic": "Introduction to Robotics",
+      "lego": "LEGO Robotics for teens and adults"
+    },
+    "degree": "Technical training integrated with high school",
+    "more": "More about the program",
+    "institute": "Visit IFMT"
+  },
+  "santander": {
+    "selection": "Selected for the <strong>back-end track</strong>",
+    "topics": "Santander Coders topics and technologies",
+    "frameworks": {
+      "label": "Frameworks",
+      "content": "Spring Framework, Spring Boot, and Spring MVC"
+    },
+    "persistence": {
+      "label": "Persistence",
+      "content": "JPA, Hibernate, and JDBC"
+    },
+    "architecture": {
+      "label": "Architecture",
+      "content": "SOLID principles and design patterns"
+    },
+    "testing": {
+      "label": "Testing",
+      "content": "JUnit and Mockito"
+    },
+    "build": {
+      "label": "Build",
+      "content": "Maven and Gradle"
+    },
+    "versionControl": {
+      "label": "Version control",
+      "content": "Git"
+    },
+    "infrastructure": {
+      "label": "Infrastructure",
+      "content": "Fundamentals of networking and distributed systems"
+    }
+  },
+  "influx": {
+    "completion": "I completed the course at <strong>level C1</strong>",
+    "skills": "Skills practiced in the English course",
+    "speaking": "Speaking",
+    "listening": "Listening",
+    "reading": "Reading",
+    "writing": "Writing"
+  },
   "events": {
     "0": {
-      "year": "2025 - Present",
+      "year": "2025 – Present",
       "title": "Full-Stack Developer",
       "company": "Fleye",
       "description": "Full-stack development for digital products, covering cross-platform mobile apps (React Native/Expo), serverless NestJS backends on AWS, monorepo architecture, CI/CD pipelines, and observability practices. Contributed to the development and release of Capela (350K+ users), contributed extensively to IELB+, and developed a translation system for INT6’s technician provisioning app.",
-      "location": "Remote / Brazil",
+      "location": "Remote · Brazil",
       "details": {
         "fullDescription": "Working as a Full Stack Developer at Fleye, a digital product studio specialized in community-driven applications. The role spans the entire software delivery lifecycle: architecting and building cross-platform mobile apps with React Native and Expo Router, developing NestJS backends following Domain-Driven Design and Clean Architecture, and managing cloud infrastructure with AWS CDK. Operating within a Turborepo monorepo, with multi-environment deployments (dev / staging / production) on a serverless AWS stack. Project work includes substantial contributions to both Capela and IELB+, as well as development of a translation system for INT6’s technician provisioning app. Daily work includes trade-off analysis, code reviews, writing unit and integration tests with TDD practices, configuring CI/CD pipelines, and monitoring production health through Sentry and PostHog.",
         "responsibilities": [
@@ -72,208 +378,81 @@
       }
     },
     "1": {
-      "year": "Jul 2024 - Aug 2024",
-      "title": "Santander Coders — Coding Tank",
-      "company": "Ada Tech / Santander",
-      "description": "Selected for the Santander Coders Back-End professionalization program, covering Java, OOP, Design Patterns, Networking, and Git.",
-      "details": {
-        "fullDescription": "Selected to participate in the Santander Coders program in partnership with Ada Tech, an intensive back-end professionalization bootcamp. The program covered modern back-end development practices, with a focus on Java ecosystem, software architecture, and collaborative development workflows.",
-        "responsibilities": [
-          "Intensive back-end development training with Java",
-          "Object-Oriented Programming and Design Patterns",
-          "Networking fundamentals and distributed systems concepts",
-          "Git versioning and collaborative development workflows",
-          "Building back-end projects applying learned concepts"
-        ],
-        "achievements": [
-          "Successfully completed the intensive Santander Coders Back-End track",
-          "Strengthened back-end development skills with Java and OOP",
-          "Applied design patterns to real-world project exercises",
-          "Expanded knowledge of networking and systems architecture"
-        ]
-      }
+      "year": "Jul 2024 – Aug 2024",
+      "title": "Santander Coders",
+      "company": "Coding Tank · Ada Tech",
+      "description": "I studied object-oriented programming (OOP), Collections, Generics, and the Stream API in Java."
     },
     "2": {
-      "year": "Jan 2022 - Aug 2026",
+      "year": "Jan 2022 – Aug 2026",
       "title": "Computer Science",
-      "company": "Federal University of Mato Grosso do Sul (UFMS)",
-      "description": "Bachelor's degree in Computer Science at FACOM. Deepened knowledge in algorithms, data structures, software engineering, and distributed systems. Conducted undergraduate research on resource-constrained shortest paths using multiphase dynamic programming, with an abstract published at SBPO 2026 and in-person poster presentations at SBPO 2026 and Integra UFMS 2026. Research and institutional affiliation ended in August 2026.",
-      "location": "Campo Grande, Brazil",
-      "details": {
-        "fullDescription": "Completed a Bachelor's degree in Computer Science at FACOM — UFMS, one of the leading public universities in Brazil. The program provided a rigorous foundation in theoretical and applied computer science, covering areas from algorithms and data structures to systems programming, networking, and software architecture. Studied resource-constrained shortest paths. Proposed and analyzed strategies for prioritizing partial paths and dominance criteria for pruning states in multiphase dynamic programming, under the supervision of Edna Ayako Hoshino. The research concluded in August 2026 with Fundect support (TO 1702/2025). Abstract published at SBPO 2026 and posters presented in person at SBPO 2026 and Integra UFMS 2026. Institutional affiliation with UFMS ended in August 2026.",
-        "responsibilities": [
-          "Core coursework in algorithms, data structures, operating systems, and computer networks",
-          "Software engineering projects applying design patterns and agile methodologies",
-          "Systems programming with C/C++ including virtual machines and low-level development",
-          "Database design and management with PostgreSQL and Oracle",
-          "Collaborative projects involving full-stack web and mobile development"
-        ],
-        "achievements": [
-          "Ranked 1st in the UFMS entrance examination and participated in LEXA (Algorithmic Experimentation Laboratory)",
-          "Built a Unix-like virtual machine system in C with full documentation and testing",
-          "Developed multiple full-stack applications as part of coursework and personal projects",
-          "Gained hands-on experience with cloud platforms, DevOps practices, and Linux servers",
-          "Applied theoretical knowledge to real-world SaaS and embedded system projects",
-          "Published an undergraduate research abstract on resource-constrained shortest paths at SBPO 2026 and presented posters in person at SBPO 2026 and Integra UFMS 2026"
-        ],
-        "linkLabels": [
-          "UFMS",
-          "LEXA: Algorithmic Experimentation Laboratory",
-          "SBPO 2026: Research Abstract",
-          "FACOM"
-        ]
-      }
+      "company": "Federal University of Mato Grosso do Sul",
+      "description": "I graduated from FACOM/UFMS in August 2026. During my degree, I worked with the Algorithmic Experimentation Laboratory (LEXA) and studied data structures, operating systems and computer networks.",
+      "location": "Campo Grande, MS, Brazil"
     },
     "3": {
-      "year": "Dec 2021 - Aug 2022",
+      "year": "Dec 2021 – Aug 2022",
       "title": "Junior Software Developer",
-      "company": "Brbyte",
-      "description": "Full-stack development for a SaaS platform across web, Android, iOS, and backend services. Managed Linux servers and network infrastructure (NAS, OLT).",
-      "location": "Remote / Campo Grande, Brazil",
+      "company": "BrByte",
+      "description": "I built REST APIs for Controllr, an ISP management platform with a backend written entirely in C. I also worked on network monitoring and the web and mobile apps.",
+      "location": "Remote · Campo Grande",
       "details": {
-        "fullDescription": "Worked as a Software Developer at Brbyte, a company specializing in ISP management solutions. Contributed to full-stack development of their SaaS platform, building web and mobile applications, developing backend services, and supporting network infrastructure including NAS and OLT systems. Gained deep experience with systems programming, data structures, and Linux server administration.",
+        "fullDescription": "I helped make architectural decisions about how the web, Android and iOS apps would connect to the C backend. I also worked with the team to support the providers’ servers and networks.",
         "responsibilities": [
-          "Full-stack development of SaaS web applications with React and TypeScript",
-          "Building and maintaining mobile applications with React Native",
-          "Backend development with Node.js and PostgreSQL",
-          "Systems-level programming in C for performance-critical components",
-          "Linux server administration and network support (NAS, OLT)",
-          "Building and maintaining REST APIs, data pipelines, and real-time dashboards",
-          "Implementing data structures for efficient data handling"
+          "Built and maintained REST APIs in C that queried PostgreSQL.",
+          "Implemented data structures in C to process network data.",
+          "Built web interfaces with React and TypeScript and features for Android and iOS with React Native.",
+          "Managed Linux servers with SSH and Bash and helped provision and troubleshoot NAS and OLT equipment."
         ],
         "achievements": [
-          "Contributed to the full-stack architecture of the company's SaaS platform, connecting web, Android, iOS, and backend capabilities",
-          "Built and maintained REST APIs, data pipelines, and real-time dashboards used in ISP management workflows",
-          "Handled Linux server administration and network infrastructure support across NAS and OLT environments",
-          "Strengthened systems programming skills with C and Linux environments"
+          "Connected monitoring data pipelines to the real-time dashboards used by the providers’ teams.",
+          "Made PostgreSQL data available to Controllr’s applications through the platform’s APIs."
         ],
         "linkLabels": [
-          "Brbyte"
-        ]
-      }
-    },
-    "4": {
-      "year": "2022 - 2026",
-      "title": "Undergraduate Thesis",
-      "company": "Federal University of Mato Grosso do Sul (UFMS)",
-      "description": "Implemented a Large Neighborhood Search matheuristic in C, integrated with SCIP and integer programming, to assign courses to faculty. The solution is used by FACOM/UFMS. Evaluated exact and heuristic methods on synthetic and real instances.",
-      "location": "Campo Grande, Brazil",
-      "details": {
-        "fullDescription": "Developed an undergraduate thesis at UFMS in combinatorial optimization applied to course assignment. Designed and implemented a Large Neighborhood Search (LNS) matheuristic in C for assigning courses to faculty, integrating SCIP and integer programming. The solution is used by FACOM/UFMS. Evaluated the exact method, GRASP (Greedy Randomized Adaptive Search Procedure), LNS, and the GRASP|LNS hybrid on synthetic and real instances.",
-        "responsibilities": [
-          "Designing and implementing a Large Neighborhood Search (LNS) matheuristic for assigning courses to faculty",
-          "Developing destroy-and-repair operators tailored to the Course Discipline Allocation Problem",
-          "Integrating exact solving within the LNS framework to improve solution quality",
-          "Comparing the exact method, GRASP, LNS, and GRASP|LNS on synthetic and real course-assignment instances"
-        ],
-        "achievements": [
-          "Implemented an LNS matheuristic in C with SCIP and integer-programming subproblems; the solution is used by FACOM/UFMS",
-          "Applied combinatorial optimization techniques to a real-world course-assignment problem",
-          "Gained deep expertise in metaheuristics, mathematical programming, and algorithm design"
+          "Controllr",
+          "BrByte"
         ]
       }
     },
     "5": {
-      "year": "Jan 2020 - Apr 2021",
+      "year": "Jan 2020 – Apr 2021",
       "title": "Web Developer",
       "company": "Azon",
-      "description": "Full-stack web development, project planning, and hosting management for local businesses. Built and delivered more than 10 websites and projects with React, Node.js, WordPress, and Firebase.",
+      "description": "I built business websites in WordPress for local clients. For more complex applications, including internal tools, I used React for the frontend and Node.js for the backend.",
       "location": "Primavera do Leste, Brazil",
       "details": {
-        "fullDescription": "First professional role as a Web Developer at Azon. Took on end-to-end responsibility for project planning, full-stack development, and hosting management. Built web applications using modern JavaScript technologies, managed WordPress sites, and handled server infrastructure through cPanel and Firebase.",
+        "fullDescription": "At Azon, I worked directly with clients to define the scope of each project. Alongside development, I planned deliveries and handled hosting and maintenance after launch.",
         "responsibilities": [
-          "Full-stack web development using HTML, CSS, JavaScript/TypeScript",
-          "Building interactive web applications with React and Node.js",
-          "Managing hosting infrastructure with cPanel and Firebase",
-          "UI/UX design and prototyping with Figma",
-          "WordPress development and site management",
-          "Project planning and execution from concept to delivery"
+          "Planned navigation and created prototypes in Figma before building business websites in WordPress.",
+          "For more complex applications, I built the frontend in React and the backend in Node.js.",
+          "Used Firebase’s NoSQL database to synchronize data in real time.",
+          "Set up and managed hosting with cPanel and Firebase."
         ],
         "achievements": [
-          "Delivered more than 10 websites and projects from planning to production for local-business clients",
-          "Owned client delivery end to end, from requirements and interface planning through hosting configuration and launch",
-          "Built and managed full hosting infrastructure for client applications",
-          "Gained hands-on experience with Firebase for real-time NoSQL databases",
-          "Developed strong project management and client communication skills"
+          "Delivered more than 10 websites and projects for local businesses, from gathering requirements to launch.",
+          "Built and maintained internal tools tailored to the way each client’s team worked."
         ]
       }
     },
     "10": {
-      "year": "2018 - 2020",
-      "title": "Electromechanical Technician & High School",
+      "year": "2018 – 2020",
+      "title": "Electromechanics Technician",
       "company": "Federal Institute of Mato Grosso (IFMT)",
-      "description": "Integrated high school and electromechanical technician course. Served as a teaching assistant for Robotics and Machine Elements and placed 2nd regionally (silver medal) in the practical category of the Brazilian Robotics Olympiad (OBR) in 2019. Also received two honorable mentions in the theoretical category.",
-      "location": "Mato Grosso, Brazil",
-      "details": {
-        "fullDescription": "Completed an integrated high school and electromechanical technician program at the Federal Institute of Mato Grosso (IFMT). The program combined traditional high school education with hands-on technical training in electromechanics. Served as a teaching assistant for Robotics and Machine Elements during integrated high school. Placed 2nd regionally (silver medal) in the practical category of the Brazilian Robotics Olympiad (OBR) in 2019. Also received two honorable mentions in the theoretical category. Helped organize JENPEX in 2018 and 2019, teaching Basic Robotics in 2018 and LEGO Robotics for young people and adults in 2019.",
-        "responsibilities": [
-          "Integrated high school curriculum with electromechanical specialization",
-          "Hands-on training in mechanical and electrical systems",
-          "Teaching assistant for Robotics and Machine Elements",
-          "Laboratory practices in electromechanical systems",
-          "Technical drawing and engineering fundamentals"
-        ],
-        "achievements": [
-          "Successfully completed the integrated technician program",
-          "Served as a teaching assistant for Robotics and Machine Elements, assisting fellow students",
-          "Built a strong foundation in engineering and technical problem-solving",
-          "Coauthored the full paper 'Controlador de velocidade de drone multirrotor embarcado em uma plataforma de simulação em hardware' with Deniver Reinke Schutz and Altair de Araújo Franca, published in the CONEMI21 proceedings (event: 2021; publication: 2022)",
-          "Developed discipline and work ethic through rigorous technical curriculum"
-        ],
-        "linkLabels": [
-          "IFMT",
-          "CONEMI21: Full Paper"
-        ]
-      }
+      "description": "I completed my technical training alongside high school at IFMT’s Primavera do Leste campus. Technical drawing classes and hands-on work with mechanical and electrical systems prepared me to build projects with sensors, motors and microcontrollers.",
+      "location": "Primavera do Leste, MT, Brazil"
     },
     "11": {
-      "year": "2018 - 2021",
-      "title": "Advanced English Course",
-      "company": "Influx Language School",
-      "description": "Completed an advanced English course, reaching C1 proficiency level. Strengthened communication skills for international collaboration.",
-      "location": "Brazil",
-      "details": {
-        "fullDescription": "Attended and completed an intensive Advanced English course at Influx Language School, achieving C1 (Advanced) proficiency. The program covered all language skills including speaking, writing, reading, and listening, preparing for professional and academic communication in English.",
-        "responsibilities": [
-          "Intensive study of English grammar, vocabulary, and pronunciation",
-          "Developing professional writing and communication skills",
-          "Practicing conversational English for real-world scenarios",
-          "Preparing for technical and professional communication in English"
-        ],
-        "achievements": [
-          "Achieved C1 (Advanced) English proficiency level",
-          "Built confidence in professional English communication",
-          "Enabled participation in international tech communities and projects"
-        ]
-      }
+      "year": "2018 – 2021",
+      "title": "Advanced English",
+      "company": "inFlux Language School",
+      "description": "I practiced everyday conversation and worked on my pronunciation, grammar, and vocabulary."
     },
     "12": {
       "year": "2021",
-      "title": "Control and Automation Engineering (Not Completed)",
+      "title": "Control and Automation Engineering",
       "company": "Federal Institute of Mato Grosso (IFMT)",
-      "description": "Completed one year of undergraduate coursework at the Primavera do Leste campus. Discontinued the program to pursue Computer Science at UFMS. Ranked 2nd in the admission process based on high-school grades.",
-      "location": "Primavera do Leste, Brazil",
-      "details": {
-        "fullDescription": "Studied Control and Automation Engineering at IFMT's Primavera do Leste campus in 2021. The program was not completed: enrollment was discontinued to pursue a Bachelor's degree in Computer Science at UFMS. Ranked 2nd in the admission process based on high-school grades."
-      }
-    },
-    "13": {
-      "year": "2025",
-      "title": "Matheuristics for Course Assignment",
-      "company": "Federal University of Mato Grosso do Sul (UFMS)",
-      "description": "Conducted research with fellow student Jhonathan Duarte Barreto under the supervision of Edna Ayako Hoshino. An abstract was published in the Integra UFMS 2025 proceedings, page 829, and presented in person as a poster.",
-      "location": "Campo Grande, Brazil",
-      "details": {
-        "fullDescription": "Research on a Large Neighborhood Search matheuristic integrated with an integer-programming solver for course assignment, conducted in 2025 with Jhonathan Duarte Barreto under the supervision of Edna Ayako Hoshino. The published abstract reports computational evaluation and discusses the limitations of reducing the search tree when subproblem overhead offsets time gains.",
-        "achievements": [
-          "Coauthored 'Matheurísticas para o problema da alocação de disciplinas' with Jhonathan Duarte Barreto",
-          "Published in Integra UFMS: anais 2025, page 829, ISSN 2675-5904",
-          "Presented the work in person as a poster at Integra UFMS 2025"
-        ],
-        "linkLabels": [
-          "Integra UFMS 2025: Published Abstract, p. 829"
-        ]
-      }
+      "description": "After one year, I left the program to pursue a Computer Science degree at UFMS.",
+      "location": "Primavera do Leste, MT, Brazil"
     }
   },
   "technologyLabels": {
@@ -284,6 +463,11 @@
     "Linux Server": "Linux Server",
     "Data Structures": "Data Structures",
     "Combinatorial Optimization": "Combinatorial Optimization",
-    "Integer Programming": "Integer Programming"
+    "Integer Programming": "Integer Programming",
+    "Graphs": "Graphs",
+    "Electronics": "Electronics",
+    "Automation": "Automation",
+    "PID control": "PID control",
+    "Kalman filter": "Kalman filter"
   }
 }

@@ -1,9 +1,183 @@
 {
   "page": {
-    "title": "Minha <span>Trajetória</span>",
-    "description": "Uma linha do tempo da minha <span>experiência profissional</span>, formação e principais <span>conquistas</span> ao longo da carreira."
+    "title": "Experiência <span>profissional</span>",
+    "education": "Formação <strong>acadêmica</strong>",
+    "training": "Formação <strong>complementar</strong>"
+  },
+  "fleye": {
+    "summary": "Desenvolvo APIs com NestJS na AWS e aplicativos em React Native. Participo das decisões de arquitetura e investigo falhas em produção.",
+    "capela": {
+      "context": "Mais de 350 mil usuários",
+      "contribution": "Implementei o reagendamento de lembretes na AWS. No iOS, reduzi em <strong>64% os travamentos da interface</strong>.",
+      "question": "O que muda quando alguém edita uma série de orações?",
+      "decision": "Participei da concepção do Capela e da definição das regras de recorrência. Implementei a edição de séries para que o novo horário se aplique às próximas orações e o histórico das práticas concluídas fique intacto.",
+      "result": "Antes do envio, uma função AWS Lambda verifica se a pessoa já concluiu a oração do dia. Nesse caso, o lembrete de hoje é dispensado e o de amanhã continua agendado.",
+      "volume": "Segundo a Fleye, o Plano de Vida envia <strong>mais de 11 milhões de notificações por mês</strong>."
+    },
+    "ielb-plus": {
+      "context": "Biblioteca digital",
+      "contribution": "Desenvolvi a importação em lotes. No teste com <strong>2.000 nomes</strong>, a busca por modelos existentes exigiu <strong>20 consultas ao MongoDB</strong>.",
+      "question": "Como retomar a importação depois de uma falha?",
+      "decision": "Agrupei os nomes do CSV em lotes de até 100 para consultar o MongoDB. Na gravação, registrei o resultado de cada linha antes de avançar. Assim, consigo identificar onde a importação parou.",
+      "result": "Também trabalhei no gerador de documentos da liturgia. Uma função AWS Lambda converte o HTML em PDF com o Chromium e armazena o arquivo no S3 para as próximas leituras."
+    },
+    "int6": {
+      "context": "Instalação de fibra óptica",
+      "contribution": "Usei o <strong>AsyncLocalStorage</strong> do Node.js para manter o idioma de cada instalação quando vários técnicos consultam a API ao mesmo tempo.",
+      "question": "E se a segunda chamada terminar primeiro?",
+      "decision": "Implementei a tradução do aplicativo e mantive o idioma no contexto de cada requisição. Enquanto uma instalação aguarda uma resposta, a API pode atender outra sem misturar os idiomas dos técnicos.",
+      "result": "Testei consultas simultâneas com <strong>Promise.all</strong> e conferi o idioma de cada resposta, inclusive quando elas voltavam em ordem inversa."
+    }
+  },
+  "brbyte": {
+    "summary": "Trabalhei no <strong>Controllr</strong>, plataforma de gestão para provedores de internet com <strong>backend inteiramente escrito em C</strong>. Também desenvolvi funcionalidades para a web, Android e iOS.",
+    "monitoring": {
+      "name": "Monitoramento de rede",
+      "context": "Controllr",
+      "contribution": "Criei fluxos de dados e <strong>painéis em tempo real</strong> para que as equipes dos provedores pudessem acompanhar a rede.",
+      "question": "Como as informações chegavam às equipes?",
+      "answer": "Trabalhei no processamento dos dados de monitoramento e na apresentação dessas informações nos painéis web, com <strong>React e TypeScript</strong>. Também desenvolvi funcionalidades dos aplicativos móveis em <strong>React Native</strong>."
+    },
+    "backend": {
+      "name": "Backend em C",
+      "context": "PostgreSQL",
+      "contribution": "Desenvolvi e mantive <strong>APIs REST em C</strong> que consultavam o PostgreSQL e disponibilizavam os dados às aplicações do Controllr.",
+      "question": "O que implementei além das APIs?",
+      "answer": "Implementei <strong>estruturas de dados em C</strong> para organizar e processar as informações da plataforma. Também desenvolvi e mantive os fluxos de dados usados no monitoramento da rede."
+    },
+    "infrastructure": {
+      "name": "Redes e servidores",
+      "context": "Linux",
+      "contribution": "Administrei servidores Linux e atuei no provisionamento e diagnóstico de <strong>equipamentos NAS e OLT</strong>.",
+      "question": "Como era o trabalho no ambiente do provedor?",
+      "answer": "Usei SSH e Bash na administração dos servidores. Na rede, ajudei a preparar os equipamentos para entrar em operação e a investigar falhas nos que já estavam em uso."
+    },
+    "roleTitle": "Da aplicação à rede do provedor"
+  },
+  "azon": {
+    "summary": "Entreguei <strong>mais de 10 sites e projetos</strong> para empresas locais. Cuidei de cada etapa, da primeira conversa com o cliente à publicação.",
+    "websites": {
+      "name": "Sites institucionais",
+      "context": "WordPress",
+      "contribution": "Para apresentar as empresas e seus serviços, desenhei as páginas no <strong>Figma</strong> e desenvolvi os sites em <strong>WordPress</strong>.",
+      "question": "Como eu definia o que entrava no site?",
+      "answer": "Conversei com cada cliente para identificar o que os visitantes precisavam encontrar. Com base nisso, organizei o conteúdo e planejei a navegação entre as páginas."
+    },
+    "applications": {
+      "name": "Aplicações sob medida",
+      "context": "Full stack",
+      "contribution": "Nas aplicações mais complexas, como as ferramentas internas, desenvolvi a <strong>interface em React</strong> e o <strong>backend em Node.js</strong>.",
+      "question": "O que mudava quando a equipe precisava de uma ferramenta interna?",
+      "answer": "Eu precisava entender como a equipe trabalhava para definir o que cada tela deveria permitir e quais regras o servidor deveria aplicar. Quando a aplicação exigia atualizações em tempo real, usei o <strong>banco de dados NoSQL do Firebase</strong> para sincronizar os dados."
+    },
+    "hosting": {
+      "name": "Publicação e hospedagem",
+      "context": "cPanel e Firebase",
+      "contribution": "Configurei os <strong>ambientes de produção</strong> e coloquei os sites e as aplicações dos clientes no ar.",
+      "question": "O que eu fazia depois da publicação?",
+      "answer": "Administrei a hospedagem com <strong>cPanel e Firebase</strong> e continuei dando manutenção aos sites em WordPress e às ferramentas internas das empresas."
+    },
+    "roleTitle": "Minha primeira experiência como desenvolvedor"
+  },
+  "ufms": {
+    "rank": "<strong>1º lugar</strong> no vestibular da UFMS",
+    "scholarship": "Bolsista PIBIC",
+    "integra2026": {
+      "venue": "Integra UFMS 2026",
+      "name": "Caminho mínimo com restrição de recursos",
+      "summary": "No LEXA, estudei o <strong>SPPRC</strong> em grafos orientados. O objetivo era minimizar o custo do caminho sem exceder os limites de consumo de cada recurso.",
+      "link": "Ver sessão do pôster",
+      "title": "O problema de caminho mínimo com restrição de recursos",
+      "byline": "Deivid Reinke Schutz · Resumo e pôster · Sessão 10, estande 135",
+      "description": "Na programação dinâmica por rotulagem, cada caminho parcial gera um rótulo com seu custo acumulado e um vetor de consumo de recursos. Dois caminhos que chegam ao mesmo vértice podem exigir decisões diferentes nas próximas extensões.",
+      "funding": "Apresentei a pesquisa no Integra UFMS como bolsista do <strong>PIBIC</strong>, com apoio da <strong>FUNDECT</strong> e orientação da professora Edna Ayako Hoshino."
+    },
+    "sbpo": {
+      "venue": "SBPO 2026",
+      "name": "Programação dinâmica multifásica para o SPPRC",
+      "summary": "Propus uma heurística para <strong>priorizar a extensão de rótulos</strong> e relaxar os testes de dominância em cada partição do espaço de soluções.",
+      "link": "Ler resumo nos anais do SBPO",
+      "title": "Heurística baseada na partição do espaço de soluções para o problema do caminho mínimo com restrição de recursos em algoritmos multifásicos",
+      "byline": "Deivid Reinke Schutz e Edna A. Hoshino · Resumo e pôster",
+      "description": "Investiguei o custo computacional da extensão de rótulos e da busca local no algoritmo multifásico. Limitar o número de rótulos por vértice reduz o trabalho por fase, mas pode descartar caminhos ainda promissores."
+    },
+    "integra2025": {
+      "venue": "Integra UFMS 2025",
+      "name": "Matheurísticas para alocação de disciplinas",
+      "summary": "Combinamos <strong>Large Neighborhood Search</strong> (LNS) e programação inteira para reotimizar as atribuições de docentes selecionados por afinidade e carga horária.",
+      "link": "Ler resumo nos anais · p. 829",
+      "title": "Matheurísticas para o problema da alocação de disciplinas",
+      "byline": "Deivid Reinke Schutz e Jhonathan Duarte Barreto · Resumo e pôster",
+      "description": "Partimos de uma solução viável e fixamos a maior parte das atribuições. O subproblema permitia redistribuir as disciplinas entre os professores selecionados. Validamos as melhorias no modelo principal."
+    },
+    "thesis": {
+      "venue": "TCC · UFMS 2026",
+      "context": "Otimização combinatória",
+      "name": "Heurística primal em C para o SCIP",
+      "summary": "Aprofundei o trabalho do PIVIC ao integrar a LNS ao <strong>Branch-and-Bound</strong> do SCIP. Comparei quatro métodos em <strong>43 instâncias</strong> de distribuição de disciplinas.",
+      "link": "Ler TCC no repositório da UFMS",
+      "title": "Uma abordagem matheurística baseada em Large Neighborhood Search para o problema da distribuição de disciplinas",
+      "byline": "Deivid Reinke Schutz · Orientação de Edna Ayako Hoshino",
+      "description": "A <strong>FACOM/UFMS</strong> usa a solução para distribuir disciplinas entre professores. Modelei o problema com <strong>programação linear inteira binária</strong>. A função objetivo combina preferências docentes e compatibilidade de área. As restrições garantem a cobertura das disciplinas e os limites de carga horária.",
+      "approach": "Implementei uma estratégia <strong>fix-and-optimize</strong> no SCIP. A partir da solução incumbente, selecionei variáveis pela versatilidade dos docentes e reotimizei a vizinhança em um subproblema inteiro misto (sub-MIP)."
+    },
+    "route": {
+      "title": "Menor custo de A até D",
+      "caption": "Exemplo didático · Tempo disponível",
+      "graph": "Por B, o percurso custa R$ 8 e leva 14 minutos. Por C, custa R$ 12 e leva 9 minutos.",
+      "viaC": "A rota por B custa menos, mas excede o limite em 4 minutos.",
+      "viaB": "Com 15 minutos disponíveis, as duas rotas são viáveis. Passar por B economiza R$ 4."
+    },
+    "labels": {
+      "title": "Quais rótulos continuar explorando?",
+      "caption": "Exemplo didático · Mesmo vértice e mesma partição",
+      "dominance": "Dominância",
+      "cap": "Até 2 rótulos",
+      "label": "Rótulo",
+      "cost": "Custo",
+      "time": "Tempo",
+      "decision": "Decisão",
+      "keep": "Manter",
+      "drop": "Descartar",
+      "exactResult": "B domina D porque custa menos e consome menos tempo. A, B e C oferecem combinações distintas de custo e tempo.",
+      "cappedResult": "Ao manter só os dois rótulos de menor custo, descartamos C, o mais rápido. Se o próximo trecho exigir mais tempo, podemos perder a única solução viável."
+    },
+    "tree": {
+      "title": "Tamanho da árvore de busca",
+      "caption": "Dois resultados do Integra UFMS 2025 · Número de nós",
+      "synthetic": "Um teste sintético",
+      "real": "Instância real",
+      "reduction": "{{percentage}}% menos nós",
+      "finding": "A redução variou conforme a instância. O tempo gasto na construção e na resolução dos subproblemas podia anular o ganho de explorar menos nós."
+    },
+    "comparison": {
+      "title": "Comparação de quatro métodos",
+      "caption": "Experimentos do TCC · Limite de 400 s por instância",
+      "real": "Caso real",
+      "all": "43 instâncias",
+      "realSample": "224 disciplinas e 61 professores",
+      "allSamples": "42 instâncias sintéticas e uma real",
+      "method": "Método",
+      "baseline": "B&B puro",
+      "time": "Tempo (s)",
+      "meanTime": "Tempo médio (s)",
+      "gap": "Gap (%)",
+      "meanGap": "Gap médio (%)",
+      "optimal": "Ótimos",
+      "realFinding": "A LNS e o Branch-and-Bound puro provaram a otimalidade. Nesta instância, a LNS terminou <strong>2,93 s antes</strong>. As duas variantes com GRASP atingiram o limite de tempo.",
+      "allFinding": "No conjunto completo, o Branch-and-Bound puro obteve o menor tempo médio e o menor gap médio. A variante GRASP|LNS deixou <strong>54,9% menos nós em aberto</strong> que o método exato."
+    },
+    "more": "Mais sobre a formação",
+    "degree": "Bacharelado em Ciência da Computação",
+    "lab": "Conhecer o LEXA na FACOM",
+    "vm": "Máquina virtual em C",
+    "vmDescription": "Implementei uma máquina virtual inspirada no Unix e escrevi os testes e a documentação do projeto.",
+    "code": "Ver código no GitHub"
   },
   "labels": {
+    "roleLink": "Ver responsabilidades e tecnologias",
+    "technologies": "Principais tecnologias",
+    "roleDetails": "Mais sobre a função",
     "viewDetails": "Ver detalhes",
     "openDetails": "Ver detalhes: {{title}} em {{company}}",
     "closeDetails": "Fechar detalhes",
@@ -25,13 +199,145 @@
     "invitation": "Quer fazer parte da minha trajetória?",
     "connect": "Vamos conversar"
   },
+  "ifmt": {
+    "admission": "Fiquei em <strong>2º lugar</strong> na seleção pelas notas do ensino médio.",
+    "conemi": {
+      "congress": "XXI Congresso <strong>Internacional</strong> de Engenharia Mecânica e Industrial",
+      "place": "Belo Horizonte, MG",
+      "dates": "18 a 21 de outubro de 2021",
+      "venue": "Artigo publicado nos anais",
+      "date": "21 fev. 2022",
+      "name": "Controle PID de um drone multirrotor",
+      "summary": "Fui coautor de um estudo sobre o controle de rolagem de drones. Em 2021, ajustamos o controlador PID no <strong>MATLAB</strong> e o testamos em uma bancada com dois motores.",
+      "pdf": "Artigo completo (PDF, 18 páginas)",
+      "proceedings": "Ver nos anais do CONEMI",
+      "byline": "Deniver Reinke Schutz, Altair de Araújo Franca e Deivid Reinke Schutz",
+      "setup": "Na bancada, uma barra com um motor em cada ponta girava em torno de um eixo central. O Arduino Uno lia o sensor inercial <strong>MPU-9250</strong> via I²C e ajustava a velocidade dos motores para corrigir a inclinação.",
+      "gains": "Ganhos do controlador PID",
+      "model": "Modelo",
+      "bench": "Bancada",
+      "proportional": "Proporcional",
+      "integral": "Integral",
+      "derivative": "Derivativo",
+      "modelFinding": "No MATLAB, usamos o <strong>pidtune</strong> e avaliamos a resposta do modelo matemático a um degrau unitário. Esses ganhos serviram de ponto de partida para os ensaios.",
+      "benchFinding": "Na bancada, aumentamos os ganhos <strong>proporcional e derivativo</strong> e mantivemos o integral. O modelo simplificado não reproduzia toda a dinâmica da estrutura física.",
+      "result": "As vibrações dos motores introduziam ruído na medição. Usamos um filtro de Kalman e programamos uma tolerância de 2°. Nos ensaios de bancada, a variação máxima observada em torno da referência foi de <strong>2°</strong>.",
+      "reference": "Dados da publicação",
+      "development": "Desenvolvimento",
+      "institutions": "Instituições",
+      "affiliations": "USP e IFMT – Campus Primavera do Leste",
+      "publication": "Publicação online",
+      "published": "21 de fevereiro de 2022 · Anais do CONEMI 21"
+    },
+    "silver": "<strong>Prata</strong> na Olimpíada Brasileira de Robótica",
+    "award": "Conquistei o 2º lugar regional na modalidade prática da OBR em 2019. Na modalidade teórica, recebi duas honras ao mérito.",
+    "code": "Ver código no GitHub",
+    "source": "Ver código do {{name}} no GitHub",
+    "pill-dispenser": {
+      "venue": "Sistemas embarcados",
+      "context": "React Native",
+      "summary": "Desenvolvi um app para programar os horários das doses em um dispensador físico. Usei o <strong>ESP8266</strong> e o <strong>ESP32</strong> em versões diferentes do dispositivo.",
+      "question": "Como manter a mesma agenda no celular e no dispensador?",
+      "description": "Sincronizei a agenda do aplicativo com o firmware pelo <strong>Firebase Realtime Database</strong>. Assim, uma mudança de horário no celular chegava ao dispensador sem precisar reprogramar a placa.",
+      "title": "Agenda de doses",
+      "first": "Novo alarme",
+      "second": "Alarmes",
+      "firstAlt": "Cadastro de um alarme com seleção de horário e dias da semana",
+      "firstTitle": "Programar a recorrência",
+      "firstText": "No celular, a pessoa identifica o medicamento, escolhe o horário e marca os dias da semana em que o alarme deve se repetir.",
+      "secondAlt": "Lista de alarmes com os horários e os controles de ativação",
+      "secondTitle": "Ativar ou pausar um alarme",
+      "secondText": "O app reúne os horários e os dias de repetição. Cada alarme pode ser desativado sem apagar a programação."
+    },
+    "qacademic": {
+      "venue": "Aplicativo acadêmico",
+      "context": "Node.js e React Native",
+      "summary": "Para que meus colegas pudessem consultar notas e baixar materiais pelo celular, desenvolvi um app e uma <strong>API REST em TypeScript</strong> que extraía os dados do portal do IFMT.",
+      "question": "Do portal acadêmico à consulta no celular",
+      "description": "Concentrei a extração dos dados no servidor. Com o <strong>Puppeteer</strong>, a API navegava pelas páginas do sistema acadêmico e organizava o conteúdo por disciplina. O aplicativo consumia esses dados sem precisar interpretar o HTML do portal.",
+      "title": "Portal do aluno",
+      "first": "Notas",
+      "second": "Materiais",
+      "firstAlt": "Tela de notas do Qacademic com a lista de disciplinas",
+      "firstTitle": "Notas por disciplina",
+      "firstText": "O aluno escolhe o período e consulta as notas de várias disciplinas na mesma tela.",
+      "secondAlt": "Lista de materiais das aulas com opção de baixar os arquivos PDF",
+      "secondTitle": "Leitura offline",
+      "secondText": "Os PDFs baixados ficam no dispositivo. Depois do download, o aluno pode estudar sem conexão com o portal."
+    },
+    "comportc": {
+      "venue": "Comunicação serial",
+      "context": "Electron e C++",
+      "summary": "Para testar firmware em placas Arduino, ESP e ARM, criei um monitor serial para Windows. Integrei o Electron às portas COM com um <strong>módulo nativo em C++</strong>.",
+      "question": "Do JavaScript à porta serial do Windows",
+      "description": "Separei a interface do monitor das operações de leitura e escrita. O aplicativo em Electron permite selecionar a porta e a taxa de transmissão. O módulo nativo do Node.js acessa a porta COM pelas APIs do Windows.",
+      "title": "Caminho dos dados",
+      "send": "Envio",
+      "receive": "Leitura",
+      "addon": "Módulo C++",
+      "board": "Placa via COM",
+      "write": "<strong>Escrita na porta COM.</strong> A interface entrega a mensagem ao módulo em C++, que escreve os bytes na porta selecionada. O firmware recebe os dados.",
+      "read": "<strong>Leitura da porta COM.</strong> Quando o firmware transmite uma resposta, o módulo lê os bytes e os devolve ao aplicativo para exibição no monitor."
+    },
+    "robotics": {
+      "venue": "Ensino e extensão",
+      "name": "Monitoria e oficinas de robótica",
+      "summary": "Fui <strong>monitor da disciplina de Robótica</strong> no IFMT. Também ajudei a organizar a JENPEX e ministrei oficinas de robótica nas edições de 2018 e 2019.",
+      "workshops": "Oficinas que ministrei na JENPEX",
+      "basic": "Robótica Básica",
+      "lego": "Robótica LEGO para jovens e adultos"
+    },
+    "degree": "Curso técnico integrado ao ensino médio",
+    "more": "Mais sobre a formação",
+    "institute": "Conhecer o IFMT"
+  },
+  "santander": {
+    "selection": "Selecionado para a <strong>trilha de back-end</strong>",
+    "topics": "Conteúdos e tecnologias do Santander Coders",
+    "frameworks": {
+      "label": "Frameworks",
+      "content": "Spring Framework, Spring Boot e Spring MVC"
+    },
+    "persistence": {
+      "label": "Persistência",
+      "content": "JPA, Hibernate e JDBC"
+    },
+    "architecture": {
+      "label": "Arquitetura",
+      "content": "Princípios SOLID e Design Patterns"
+    },
+    "testing": {
+      "label": "Testes",
+      "content": "JUnit e Mockito"
+    },
+    "build": {
+      "label": "Build",
+      "content": "Maven e Gradle"
+    },
+    "versionControl": {
+      "label": "Versionamento",
+      "content": "Git"
+    },
+    "infrastructure": {
+      "label": "Infraestrutura",
+      "content": "Fundamentos de redes e sistemas distribuídos"
+    }
+  },
+  "influx": {
+    "completion": "Concluí o curso com <strong>nível C1</strong>",
+    "skills": "Habilidades trabalhadas no curso de inglês",
+    "speaking": "Conversação",
+    "listening": "Compreensão oral",
+    "reading": "Leitura",
+    "writing": "Escrita"
+  },
   "events": {
     "0": {
-      "year": "2025 - Atual",
+      "year": "2025 – Atual",
       "title": "Desenvolvedor Full Stack",
       "company": "Fleye",
       "description": "Desenvolvimento full stack de produtos digitais, incluindo aplicativos móveis multiplataforma (React Native/Expo), backends NestJS serverless na AWS, arquitetura de monorepo, pipelines de CI/CD e práticas de observabilidade. Contribuí para o desenvolvimento e lançamento do Capela (350K+ usuários), participei amplamente do IELB+ e desenvolvi um sistema de tradução para o aplicativo de provisionamento para técnicos da INT6.",
-      "location": "Remoto / Brasil",
+      "location": "Remoto · Brasil",
       "details": {
         "fullDescription": "Atuação como Desenvolvedor Full Stack na Fleye, um estúdio de produtos digitais especializado em aplicativos voltados a comunidades. O trabalho abrange todo o ciclo de entrega de software: arquitetura e desenvolvimento de aplicativos móveis multiplataforma com React Native e Expo Router, desenvolvimento de backends NestJS seguindo Domain-Driven Design e Clean Architecture e gestão de infraestrutura em nuvem com AWS CDK. Atuação em um monorepo Turborepo, com implantações em múltiplos ambientes (desenvolvimento, homologação e produção) em uma infraestrutura AWS serverless. Os projetos incluem contribuições substanciais para Capela e IELB+, além do desenvolvimento de um sistema de tradução para o aplicativo de provisionamento para técnicos da INT6. O trabalho diário inclui análise de alternativas e suas implicações, revisão de código, testes unitários e de integração com práticas de TDD, configuração de pipelines de CI/CD e monitoramento da saúde da produção com Sentry e PostHog.",
         "responsibilities": [
@@ -72,208 +378,81 @@
       }
     },
     "1": {
-      "year": "Jul 2024 - Ago 2024",
-      "title": "Santander Coders — Coding Tank",
-      "company": "Ada Tech / Santander",
-      "description": "Selecionado para o programa de profissionalização Back-End Santander Coders, com Java, programação orientada a objetos, padrões de projeto, redes e Git.",
-      "details": {
-        "fullDescription": "Selecionado para participar do programa Santander Coders em parceria com a Ada Tech, uma formação intensiva de profissionalização em desenvolvimento de backend. O programa abordou práticas modernas de desenvolvimento de backend, com foco no ecossistema Java, arquitetura de software e fluxos de desenvolvimento colaborativo.",
-        "responsibilities": [
-          "Formação intensiva em desenvolvimento de backend com Java",
-          "Programação orientada a objetos e padrões de projeto",
-          "Fundamentos de redes e conceitos de sistemas distribuídos",
-          "Versionamento com Git e fluxos de desenvolvimento colaborativo",
-          "Desenvolvimento de projetos de backend aplicando os conceitos aprendidos"
-        ],
-        "achievements": [
-          "Concluí a trilha intensiva de Back-End do Santander Coders",
-          "Fortaleci habilidades de desenvolvimento de backend com Java e programação orientada a objetos",
-          "Apliquei padrões de projeto em exercícios práticos",
-          "Ampliei conhecimentos em redes e arquitetura de sistemas"
-        ]
-      }
+      "year": "Jul 2024 – Ago 2024",
+      "title": "Santander Coders",
+      "company": "Coding Tank · Ada Tech",
+      "description": "Em Java, estudei programação orientada a objetos (POO), Collections, Generics e Stream API."
     },
     "2": {
-      "year": "Jan 2022 - Ago 2026",
+      "year": "Jan 2022 – Ago 2026",
       "title": "Ciência da Computação",
-      "company": "Universidade Federal de Mato Grosso do Sul (UFMS)",
-      "description": "Bacharelado em Ciência da Computação na FACOM. Aprofundei conhecimentos em algoritmos, estruturas de dados, engenharia de software e sistemas distribuídos. Realizei iniciação científica sobre caminhos mínimos com restrições de recursos usando programação dinâmica multifásica, com resumo publicado no SBPO 2026 e apresentações presenciais de pôsteres no SBPO 2026 e no Integra UFMS 2026. A pesquisa e o vínculo institucional terminaram em agosto de 2026.",
-      "location": "Campo Grande, Brasil",
-      "details": {
-        "fullDescription": "Concluí o bacharelado em Ciência da Computação na FACOM — UFMS, uma das principais universidades públicas do Brasil. A formação ofereceu uma base rigorosa em computação teórica e aplicada, de algoritmos e estruturas de dados a programação de sistemas, redes e arquitetura de software. Estudei caminhos mínimos com restrições de recursos. Propus e analisei estratégias para priorização de caminhos parciais e critérios de dominância para poda de estados em programação dinâmica multifásica, sob orientação de Edna Ayako Hoshino. A pesquisa foi concluída em agosto de 2026 com apoio da Fundect (TO 1702/2025). O resumo foi publicado no SBPO 2026, e os pôsteres foram apresentados presencialmente no SBPO 2026 e no Integra UFMS 2026. O vínculo institucional com a UFMS terminou em agosto de 2026.",
-        "responsibilities": [
-          "Disciplinas fundamentais de algoritmos, estruturas de dados, sistemas operacionais e redes de computadores",
-          "Projetos de engenharia de software com aplicação de padrões de projeto e metodologias ágeis",
-          "Programação de sistemas em C/C++, incluindo máquinas virtuais e desenvolvimento de baixo nível",
-          "Modelagem e gestão de bancos de dados com PostgreSQL e Oracle",
-          "Projetos colaborativos de desenvolvimento full stack para web e dispositivos móveis"
-        ],
-        "achievements": [
-          "Alcancei o 1º lugar no vestibular da UFMS e participei do LEXA (Laboratório de Experimentação em Algoritmos)",
-          "Construí um sistema de máquina virtual semelhante ao Unix em C, com documentação e testes completos",
-          "Desenvolvi diversas aplicações full stack em disciplinas e projetos pessoais",
-          "Adquiri experiência prática com plataformas de nuvem, práticas de DevOps e servidores Linux",
-          "Apliquei conhecimentos teóricos a projetos de SaaS e sistemas embarcados",
-          "Publiquei um resumo de iniciação científica sobre caminhos mínimos com restrições de recursos no SBPO 2026 e apresentei pôsteres presencialmente no SBPO 2026 e no Integra UFMS 2026"
-        ],
-        "linkLabels": [
-          "UFMS",
-          "LEXA: Laboratório de Experimentação em Algoritmos",
-          "SBPO 2026: Resumo da pesquisa",
-          "FACOM"
-        ]
-      }
+      "company": "Universidade Federal de Mato Grosso do Sul",
+      "description": "Concluí o bacharelado na Faculdade de Computação da UFMS em agosto de 2026. Durante o curso, participei do Laboratório de Experimentação Algorítmica (LEXA) e estudei estruturas de dados, sistemas operacionais e redes de computadores.",
+      "location": "Campo Grande, MS"
     },
     "3": {
-      "year": "Dez 2021 - Ago 2022",
+      "year": "Dez 2021 – Ago 2022",
       "title": "Desenvolvedor de Software Júnior",
-      "company": "Brbyte",
-      "description": "Desenvolvimento full stack de uma plataforma SaaS para web, Android, iOS e serviços de backend. Administração de servidores Linux e infraestrutura de rede (NAS, OLT).",
-      "location": "Remoto / Campo Grande, Brasil",
+      "company": "BrByte",
+      "description": "Desenvolvi APIs REST no Controllr, plataforma de gestão para provedores de internet com backend inteiramente escrito em C. Também trabalhei no monitoramento da rede e nas aplicações web e móveis.",
+      "location": "Remoto · Campo Grande",
       "details": {
-        "fullDescription": "Atuei como Desenvolvedor de Software na Brbyte, empresa especializada em soluções de gestão para provedores de internet. Contribuí para o desenvolvimento full stack da plataforma SaaS, construindo aplicações web e móveis, desenvolvendo serviços de backend e dando suporte à infraestrutura de rede, incluindo sistemas NAS e OLT. Aprofundei a experiência em programação de sistemas, estruturas de dados e administração de servidores Linux.",
+        "fullDescription": "Participei das decisões de arquitetura que conectavam o backend em C à versão web e aos aplicativos para Android e iOS. Também trabalhei com a equipe no suporte aos servidores e à rede dos provedores.",
         "responsibilities": [
-          "Desenvolvimento full stack de aplicações web SaaS com React e TypeScript",
-          "Desenvolvimento e manutenção de aplicativos móveis com React Native",
-          "Desenvolvimento de backend com Node.js e PostgreSQL",
-          "Programação de sistemas em C para componentes críticos de desempenho",
-          "Administração de servidores Linux e suporte de redes (NAS, OLT)",
-          "Desenvolvimento e manutenção de APIs REST, pipelines de dados e painéis em tempo real",
-          "Implementação de estruturas de dados para processamento eficiente"
+          "Desenvolvi e mantive APIs REST em C com consultas ao PostgreSQL.",
+          "Implementei estruturas de dados em C para processar informações da rede.",
+          "Desenvolvi interfaces web em React e TypeScript e funcionalidades para Android e iOS em React Native.",
+          "Administrei servidores Linux com SSH e Bash e ajudei a provisionar e diagnosticar equipamentos NAS e OLT."
         ],
         "achievements": [
-          "Contribuí para a arquitetura full stack da plataforma SaaS da empresa, conectando recursos web, Android, iOS e backend",
-          "Desenvolvi e mantive APIs REST, pipelines de dados e painéis em tempo real usados na gestão de provedores de internet",
-          "Atuei na administração de servidores Linux e no suporte à infraestrutura de rede em ambientes NAS e OLT",
-          "Fortaleci habilidades de programação de sistemas com C e ambientes Linux"
+          "Conectei os fluxos de dados do monitoramento aos painéis em tempo real usados pelas equipes dos provedores.",
+          "Disponibilizei dados do PostgreSQL para as aplicações do Controllr por meio das APIs da plataforma."
         ],
         "linkLabels": [
-          "Brbyte"
-        ]
-      }
-    },
-    "4": {
-      "year": "2022 - 2026",
-      "title": "Trabalho de Conclusão de Curso",
-      "company": "Universidade Federal de Mato Grosso do Sul (UFMS)",
-      "description": "Implementei uma matheurística Large Neighborhood Search em C, integrada ao SCIP e à programação inteira, para alocar disciplinas a professores. A solução é utilizada pela FACOM/UFMS. Avaliei métodos exatos e heurísticos em instâncias sintéticas e reais.",
-      "location": "Campo Grande, Brasil",
-      "details": {
-        "fullDescription": "Desenvolvi um trabalho de conclusão de curso na UFMS sobre otimização combinatória aplicada à alocação de disciplinas. Projetei e implementei uma matheurística Large Neighborhood Search (LNS) em C para alocar disciplinas a professores, integrando SCIP e programação inteira. A solução é utilizada pela FACOM/UFMS. Avaliei o método exato, GRASP (Greedy Randomized Adaptive Search Procedure), LNS e o híbrido GRASP|LNS em instâncias sintéticas e reais.",
-        "responsibilities": [
-          "Projeto e implementação de uma matheurística Large Neighborhood Search (LNS) para alocação de disciplinas a professores",
-          "Desenvolvimento de operadores de destruição e reparação adaptados ao problema de alocação de disciplinas",
-          "Integração de resolução exata à estrutura LNS para melhorar a qualidade das soluções",
-          "Comparação do método exato, GRASP, LNS e GRASP|LNS em instâncias sintéticas e reais de alocação de disciplinas"
-        ],
-        "achievements": [
-          "Implementei uma matheurística LNS em C com SCIP e subproblemas de programação inteira; a solução é utilizada pela FACOM/UFMS",
-          "Apliquei técnicas de otimização combinatória a um problema real de alocação de disciplinas",
-          "Aprofundei conhecimentos em metaheurísticas, programação matemática e projeto de algoritmos"
+          "Controllr",
+          "BrByte"
         ]
       }
     },
     "5": {
-      "year": "Jan 2020 - Abr 2021",
+      "year": "Jan 2020 – Abr 2021",
       "title": "Desenvolvedor Web",
       "company": "Azon",
-      "description": "Desenvolvimento web full stack, planejamento de projetos e gestão de hospedagem para empresas locais. Construí e entreguei mais de 10 sites e projetos com React, Node.js, WordPress e Firebase.",
-      "location": "Primavera do Leste, Brasil",
+      "description": "Desenvolvi sites institucionais em WordPress para empresas locais. Nas aplicações mais complexas, como as ferramentas internas, usei React na interface e Node.js no backend.",
+      "location": "Primavera do Leste, MT",
       "details": {
-        "fullDescription": "Primeira atuação profissional como Desenvolvedor Web na Azon. Assumi a responsabilidade de ponta a ponta pelo planejamento de projetos, desenvolvimento full stack e gestão de hospedagem. Desenvolvi aplicações web com tecnologias JavaScript modernas, gerenciei sites WordPress e cuidei da infraestrutura de servidores com cPanel e Firebase.",
+        "fullDescription": "Na Azon, eu conversava diretamente com os clientes para definir o escopo de cada projeto. Além de programar, planejava as entregas e cuidava da hospedagem e da manutenção depois da publicação.",
         "responsibilities": [
-          "Desenvolvimento web full stack com HTML, CSS e JavaScript/TypeScript",
-          "Desenvolvimento de aplicações web interativas com React e Node.js",
-          "Gestão de infraestrutura de hospedagem com cPanel e Firebase",
-          "Design de interfaces e experiência do usuário e prototipação com Figma",
-          "Desenvolvimento em WordPress e gestão de sites",
-          "Planejamento e execução de projetos, da concepção à entrega"
+          "Planejei a navegação e criei protótipos no Figma antes de desenvolver os sites institucionais em WordPress.",
+          "Nas aplicações mais complexas, desenvolvi a interface em React e o backend em Node.js.",
+          "Usei o banco de dados NoSQL do Firebase para sincronizar dados em tempo real.",
+          "Configurei e administrei a hospedagem com cPanel e Firebase."
         ],
         "achievements": [
-          "Entreguei mais de 10 sites e projetos, do planejamento à produção, para clientes de empresas locais",
-          "Conduzi entregas de ponta a ponta, dos requisitos e planejamento de interfaces à configuração de hospedagem e lançamento",
-          "Construí e gerenciei toda a infraestrutura de hospedagem das aplicações de clientes",
-          "Adquiri experiência prática com bancos de dados NoSQL em tempo real no Firebase",
-          "Desenvolvi habilidades de gestão de projetos e comunicação com clientes"
+          "Entreguei mais de 10 sites e projetos para empresas locais, desde o levantamento de requisitos até a publicação.",
+          "Desenvolvi e mantive ferramentas internas de acordo com a rotina das equipes dos clientes."
         ]
       }
     },
     "10": {
-      "year": "2018 - 2020",
-      "title": "Técnico em Eletromecânica e Ensino Médio",
+      "year": "2018 – 2020",
+      "title": "Técnico em Eletromecânica",
       "company": "Instituto Federal de Mato Grosso (IFMT)",
-      "description": "Ensino médio integrado ao curso técnico em Eletromecânica. Atuei como monitor de Robótica e Elementos de Máquinas e alcancei o 2º lugar regional (medalha de prata) na modalidade prática da Olimpíada Brasileira de Robótica (OBR) em 2019. Também recebi duas honras ao mérito na modalidade teórica.",
-      "location": "Mato Grosso, Brasil",
-      "details": {
-        "fullDescription": "Concluí o ensino médio integrado ao curso técnico em Eletromecânica no Instituto Federal de Mato Grosso (IFMT). O programa combinou a formação do ensino médio com treinamento técnico prático em eletromecânica. Atuei como monitor de Robótica e Elementos de Máquinas durante o ensino médio integrado. Alcancei o 2º lugar regional (medalha de prata) na modalidade prática da Olimpíada Brasileira de Robótica (OBR) em 2019. Também recebi duas honras ao mérito na modalidade teórica. Ajudei na organização da JENPEX em 2018 e 2019, ministrando Robótica Básica em 2018 e Robótica LEGO para jovens e adultos em 2019.",
-        "responsibilities": [
-          "Ensino médio integrado com especialização em eletromecânica",
-          "Treinamento prático em sistemas mecânicos e elétricos",
-          "Monitoria de Robótica e Elementos de Máquinas",
-          "Práticas de laboratório em sistemas eletromecânicos",
-          "Desenho técnico e fundamentos de engenharia"
-        ],
-        "achievements": [
-          "Concluí o curso técnico integrado ao ensino médio",
-          "Atuei como monitor de Robótica e Elementos de Máquinas, auxiliando colegas",
-          "Construí uma base sólida em engenharia e resolução de problemas técnicos",
-          "Fui coautor do artigo completo 'Controlador de velocidade de drone multirrotor embarcado em uma plataforma de simulação em hardware' com Deniver Reinke Schutz e Altair de Araújo Franca, publicado nos anais do CONEMI21 (evento: 2021; publicação: 2022)",
-          "Desenvolvi disciplina e ética de trabalho por meio de uma formação técnica rigorosa"
-        ],
-        "linkLabels": [
-          "IFMT",
-          "CONEMI21: Artigo completo"
-        ]
-      }
+      "description": "Concluí o ensino médio junto com a formação técnica no campus Primavera do Leste do IFMT. As aulas de desenho técnico e as práticas de laboratório em sistemas mecânicos e elétricos deram base aos meus projetos com sensores, motores e microcontroladores.",
+      "location": "Primavera do Leste, MT"
     },
     "11": {
-      "year": "2018 - 2021",
-      "title": "Curso de Inglês Avançado",
-      "company": "Escola de Idiomas Influx",
-      "description": "Concluí o curso de inglês avançado, alcançando proficiência C1. Fortaleci habilidades de comunicação para colaboração internacional.",
-      "location": "Brasil",
-      "details": {
-        "fullDescription": "Cursei e concluí o curso intensivo de Inglês Avançado na Escola de Idiomas Influx, alcançando proficiência C1 (avançado). O programa abordou todas as habilidades do idioma, incluindo conversação, escrita, leitura e compreensão oral, com preparação para comunicação profissional e acadêmica em inglês.",
-        "responsibilities": [
-          "Estudo intensivo de gramática, vocabulário e pronúncia do inglês",
-          "Desenvolvimento de habilidades de escrita e comunicação profissional",
-          "Prática de conversação em inglês em situações do cotidiano",
-          "Preparação para comunicação técnica e profissional em inglês"
-        ],
-        "achievements": [
-          "Alcancei proficiência C1 (avançado) em inglês",
-          "Desenvolvi confiança na comunicação profissional em inglês",
-          "Viabilizei minha participação em comunidades e projetos internacionais de tecnologia"
-        ]
-      }
+      "year": "2018 – 2021",
+      "title": "Inglês avançado",
+      "company": "inFlux Escola de Idiomas",
+      "description": "Pratiquei conversação em situações do dia a dia e aprofundei meus estudos de pronúncia, gramática e vocabulário."
     },
     "12": {
       "year": "2021",
-      "title": "Engenharia de Controle e Automação (Não Concluída)",
+      "title": "Engenharia de Controle e Automação",
       "company": "Instituto Federal de Mato Grosso (IFMT)",
-      "description": "Cursei um ano da graduação no campus Primavera do Leste. Interrompi o curso para cursar Ciência da Computação na UFMS. Alcancei o 2º lugar no processo seletivo baseado nas notas do ensino médio.",
-      "location": "Primavera do Leste, Brasil",
-      "details": {
-        "fullDescription": "Cursei Engenharia de Controle e Automação no campus Primavera do Leste do IFMT em 2021. O curso não foi concluído: interrompi a matrícula para cursar o bacharelado em Ciência da Computação na UFMS. Alcancei o 2º lugar no processo seletivo baseado nas notas do ensino médio."
-      }
-    },
-    "13": {
-      "year": "2025",
-      "title": "Matheurísticas para Alocação de Disciplinas",
-      "company": "Universidade Federal de Mato Grosso do Sul (UFMS)",
-      "description": "Realizei pesquisa com o colega Jhonathan Duarte Barreto, sob orientação de Edna Ayako Hoshino. Um resumo foi publicado nos anais do Integra UFMS 2025, página 829, e apresentado presencialmente como pôster.",
-      "location": "Campo Grande, Brasil",
-      "details": {
-        "fullDescription": "Pesquisa sobre uma matheurística Large Neighborhood Search integrada a um solucionador de programação inteira para alocação de disciplinas, realizada em 2025 com Jhonathan Duarte Barreto, sob orientação de Edna Ayako Hoshino. O resumo publicado apresenta uma avaliação computacional e discute as limitações da redução da árvore de busca quando o custo dos subproblemas anula os ganhos de tempo.",
-        "achievements": [
-          "Fui coautor de 'Matheurísticas para o problema da alocação de disciplinas' com Jhonathan Duarte Barreto",
-          "Publiquei no Integra UFMS: anais 2025, página 829, ISSN 2675-5904",
-          "Apresentei o trabalho presencialmente como pôster no Integra UFMS 2025"
-        ],
-        "linkLabels": [
-          "Integra UFMS 2025: Resumo publicado, p. 829"
-        ]
-      }
+      "description": "Após um ano, interrompi a graduação para cursar Ciência da Computação na UFMS.",
+      "location": "Primavera do Leste, MT"
     }
   },
   "technologyLabels": {
@@ -284,6 +463,11 @@
     "Linux Server": "Servidor Linux",
     "Data Structures": "Estruturas de Dados",
     "Combinatorial Optimization": "Otimização Combinatória",
-    "Integer Programming": "Programação Inteira"
+    "Integer Programming": "Programação Inteira",
+    "Graphs": "Grafos",
+    "Electronics": "Eletrônica",
+    "Automation": "Automação",
+    "PID control": "Controle PID",
+    "Kalman filter": "Filtro de Kalman"
   }
 }

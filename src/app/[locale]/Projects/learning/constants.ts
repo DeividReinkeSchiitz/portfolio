@@ -219,23 +219,19 @@ export const LEARNING_MOBILE_PROJECTS: LearningMobileProject[] = [
     name: "Pill Dispenser",
     tagline: "IoT medication management with hardware integration",
     description:
-      "The Pill Dispenser Medication App is a <span>Mobile</span> project built on a " +
-      "<span>Firebase Function</span> backend. It is designed to integrate " +
-      "seamlessly with <span>hardware</span> dispensers powered by " +
-      "ESP32, Arduino, or ARM processors, ensuring <span>efficient</span> and " +
-      "reliable medication management. The app handles scheduling, push notifications, " +
-      "dosage tracking, and real-time syncing with physical dispenser units — bridging " +
-      "the gap between software and embedded systems.",
+      "I built the app in <span>React Native</span> and the backend with <span>Firebase Functions</span>" +
+      " to schedule doses, send reminders and track dose history. I used the <span>ESP8266</span> and <span>ESP32</span>" +
+      " in different versions of the physical dispenser.",
     icon: "pill_icon.svg",
     images: ["/pill1.svg", "/pill2.svg", "/pill3.svg"],
     github: "https://github.com/DeividReinkeSchiitz/PillDispenser",
     color: "#2274A1",
     role: "Full-Stack & IoT Developer",
     highlights: [
-      "Integrated with ESP32 / Arduino hardware dispensers via Firebase real-time database",
+      "Integrated the app with two dispenser versions, one using the ESP8266 and the other the ESP32",
       "Built serverless backend with Firebase Functions for scheduling and push notifications",
       "Implemented medication schedule management with recurring dosage support",
-      "Real-time sync between the app and physical dispenser hardware",
+      "Synchronized the schedule between the app and the firmware using Firebase Realtime Database",
       "Designed intuitive UI with medication history and adherence tracking",
       "Expo-based development for rapid iteration and OTA updates",
     ],

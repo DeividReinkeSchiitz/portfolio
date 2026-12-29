@@ -60,7 +60,7 @@ const HeroSection = ({ event, colors }: HeroSectionProps) => {
         <motion.div
           layout
           layoutId={`company-${event.id}`}
-          className="flex flex-wrap items-center gap-3 mb-4"
+          className="mb-4 flex flex-col items-start gap-1 min-[380px]:flex-row min-[380px]:flex-wrap min-[380px]:items-center min-[380px]:gap-3"
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
         >
           <Text className="!text-lg font-semibold">
@@ -68,7 +68,7 @@ const HeroSection = ({ event, colors }: HeroSectionProps) => {
           </Text>
           {event.location && (
             <>
-              <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ backgroundColor: colors.solid }} />
+              <span aria-hidden="true" className="hidden size-2 rounded-full min-[380px]:block" style={{ backgroundColor: colors.solid }} />
               <Text className="text-[var(--theme-card-muted)]">{event.location}</Text>
             </>
           )}

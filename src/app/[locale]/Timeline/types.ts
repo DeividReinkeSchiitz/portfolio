@@ -1,5 +1,6 @@
 export interface TimelineEvent {
   id: number;
+  section: "professional" | "education" | "training";
   year: string;
   title: string;
   company: string;
@@ -22,8 +23,6 @@ export interface TimelineEvent {
 
 export interface TimelineCardProps {
   event: TimelineEvent;
-  isLeft: boolean;
-  index: number;
   onOpenDetails?: (event: TimelineEvent) => void;
 }
 

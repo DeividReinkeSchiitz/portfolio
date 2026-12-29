@@ -1,7 +1,12 @@
 import Image from "next/image";
 import { useTranslation } from "@/services/i18n";
-import { messages } from "../../int6/language";
-import type { ShowcaseProject } from "../../types";
+import { messages } from "@/app/[locale]/Projects/int6/language";
+import type { ShowcaseProject } from "@/app/[locale]/Projects/types";
+
+interface CaseStudyCoverProps {
+  project: Pick<ShowcaseProject, "id" | "name" | "cover" | "coverCrop" | "card" | "color">;
+  variant?: "card" | "thumbnail";
+}
 
 const PrayerReminders = () => (
   <>
@@ -101,24 +106,27 @@ const InstallationMessages = () => (
   </g>
 );
 
-const CaseStudyCover = ({ project }: { project: ShowcaseProject }) => {
+function CaseStudyCover({ project, variant = "card" }: CaseStudyCoverProps) {
+  // Derived/Memoized
   const { cover, coverCrop: crop, card, color, id } = project;
+  const thumbnail = variant === "thumbnail";
+
+  // Render
   if (!cover || !crop) return null;
 
   return (
     <div
-      className="
-        relative aspect-[33/25] shrink-0 overflow-hidden border-b border-[var(--theme-border)]
-        min-[512px]:max-md:aspect-auto min-[512px]:max-md:w-[43%]
-        min-[512px]:max-md:border-b-0 min-[512px]:max-md:border-r
-      "
+      className={`relative aspect-[33/25] shrink-0 overflow-hidden border-[var(--theme-border)] ${
+        thumbnail
+          ? "rounded-xl border shadow-[2px_2px_0_var(--theme-card-ink)]"
+          : "border-b min-[512px]:max-md:aspect-auto min-[512px]:max-md:w-[43%] min-[512px]:max-md:border-b-0 min-[512px]:max-md:border-r"
+      }`}
       style={{ backgroundColor: color }}
     >
       <div
-        className="
-          absolute left-[10%] top-[11%] aspect-[1/2] w-[55%] overflow-hidden shadow-[3px_4px_0_#182533b0]
-          min-[512px]:max-md:left-[8%] min-[512px]:max-md:top-[8%] min-[512px]:max-md:w-[65%]
-        "
+        className={`absolute left-[10%] top-[11%] aspect-[1/2] w-[55%] overflow-hidden shadow-[3px_4px_0_#182533b0] ${
+          thumbnail ? "" : "min-[512px]:max-md:left-[8%] min-[512px]:max-md:top-[8%] min-[512px]:max-md:w-[65%]"
+        }`}
         style={{ borderRadius: "14.8% 14.8% 0 0 / 7.4% 7.4% 0 0" }}
       >
         <Image
@@ -140,7 +148,7 @@ const CaseStudyCover = ({ project }: { project: ShowcaseProject }) => {
       <svg
         viewBox="0 0 330 250"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full min-[512px]:max-md:top-[6%]"
+        className={`pointer-events-none absolute inset-0 h-full w-full ${thumbnail ? "" : "min-[512px]:max-md:top-[6%]"}`}
       >
         {id === "capela" && <PrayerReminders />}
         {id === "ielb-plus" && <ServiceDocuments />}
@@ -148,6 +156,6 @@ const CaseStudyCover = ({ project }: { project: ShowcaseProject }) => {
       </svg>
     </div>
   );
-};
+}
 
 export default CaseStudyCover;
