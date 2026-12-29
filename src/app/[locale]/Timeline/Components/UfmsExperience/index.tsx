@@ -90,7 +90,7 @@ export default function UfmsExperience({ event, locale }: UfmsExperienceProps) {
           color="#147393"
           cover={<Illustration />}
           summary={<Trans i18nKey={`timeline.ufms.${key}.summary`} />}
-          link={{ href, label: t(`timeline.ufms.${key}.link`), external: true }}
+          links={[{ href, label: t(`timeline.ufms.${key}.link`), external: true }]}
           detailTitle={t(`timeline.ufms.${key}.title`)}
         >
           <p className="font-semibold text-[#0a5a78]">{t(`timeline.ufms.${key}.byline`)}</p>

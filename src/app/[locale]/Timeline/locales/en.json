@@ -199,6 +199,98 @@
     "invitation": "Want to be part of my journey?",
     "connect": "Let’s connect"
   },
+  "ifmt": {
+    "admission": "I ranked <strong>2nd</strong> in the admissions process based on high school grades.",
+    "conemi": {
+      "congress": "21st <strong>International</strong> Congress on Mechanical and Industrial Engineering",
+      "place": "Belo Horizonte, MG, Brazil",
+      "dates": "October 18–21, 2021",
+      "venue": "Published in the proceedings",
+      "date": "Feb 21, 2022",
+      "name": "PID control of a multirotor drone",
+      "summary": "I coauthored a paper on drone roll control. In 2021, we tuned a PID controller in <strong>MATLAB</strong> and tested it on a two-motor rig.",
+      "pdf": "Full paper (PDF, 18 pages)",
+      "proceedings": "View in the CONEMI proceedings",
+      "byline": "Deniver Reinke Schutz, Altair de Araújo Franca and Deivid Reinke Schutz",
+      "setup": "The test rig consisted of a beam with a motor at each end that rotated about a central pivot. An Arduino Uno read the <strong>MPU-9250</strong> inertial sensor over I²C and adjusted the motor speeds to correct the tilt.",
+      "gains": "PID controller gains",
+      "model": "Model",
+      "bench": "Test rig",
+      "proportional": "Proportional",
+      "integral": "Integral",
+      "derivative": "Derivative",
+      "modelFinding": "We used <strong>pidtune</strong> in MATLAB and evaluated the mathematical model’s response to a unit step. These gains served as a starting point for the experiments.",
+      "benchFinding": "On the test rig, we increased the <strong>proportional and derivative gains</strong> and kept the integral gain unchanged. The simplified model did not capture all the dynamics of the physical system.",
+      "result": "Motor vibrations introduced measurement noise. We used a Kalman filter and programmed a 2° tolerance. On the test rig, the largest deviation we observed from the reference angle was <strong>2°</strong>.",
+      "reference": "Publication details",
+      "development": "Research",
+      "institutions": "Institutions",
+      "affiliations": "USP and IFMT – Primavera do Leste campus",
+      "publication": "Online publication",
+      "published": "February 21, 2022 · CONEMI 21 proceedings"
+    },
+    "silver": "<strong>Silver</strong> at the Brazilian Robotics Olympiad",
+    "award": "I placed 2nd regionally in the practical category of the OBR in 2019. I also received two honorable mentions in the theoretical category.",
+    "code": "View code on GitHub",
+    "source": "View the {{name}} code on GitHub",
+    "pill-dispenser": {
+      "venue": "Embedded systems",
+      "context": "React Native",
+      "summary": "I built an app to schedule doses on a physical pill dispenser. I used the <strong>ESP8266</strong> and the <strong>ESP32</strong> in different versions of the device.",
+      "question": "How did I keep the phone and dispenser on the same schedule?",
+      "description": "I used <strong>Firebase Realtime Database</strong> to synchronize the schedule between the app and the firmware. Changes made on the phone reached the dispenser without having to reprogram the board.",
+      "title": "Dose schedule",
+      "first": "New alarm",
+      "second": "Alarms",
+      "firstAlt": "Alarm setup with time and weekday selectors",
+      "firstTitle": "Schedule a recurring dose",
+      "firstText": "The user enters the medication name, chooses a time and selects the days of the week when the alarm should repeat.",
+      "secondAlt": "Alarms with their scheduled times and switches",
+      "secondTitle": "Enable or pause an alarm",
+      "secondText": "The app lists times and repeat days. Users can turn off individual alarms without deleting the schedule."
+    },
+    "qacademic": {
+      "venue": "Student app",
+      "context": "Node.js and React Native",
+      "summary": "I built an app and a <strong>REST API in TypeScript</strong> to extract data from IFMT’s student portal so my classmates could check grades and download course materials on their phones.",
+      "question": "From the student portal to a mobile app",
+      "description": "I kept data extraction on the server. The API used <strong>Puppeteer</strong> to navigate the student portal and organize the content by course. The mobile app could use the data without parsing the portal’s HTML.",
+      "title": "Student portal",
+      "first": "Grades",
+      "second": "Materials",
+      "firstAlt": "Qacademic showing a list of courses and grades",
+      "firstTitle": "Grades by course",
+      "firstText": "Students can choose a term and check their grades across courses on a single screen.",
+      "secondAlt": "Course materials with links to download PDF files",
+      "secondTitle": "Offline reading",
+      "secondText": "Downloaded PDFs stay on the device so students can study without connecting to the portal."
+    },
+    "comportc": {
+      "venue": "Serial communication",
+      "context": "Electron and C++",
+      "summary": "I built a Windows serial monitor to test firmware on Arduino, ESP and ARM boards. I connected Electron to COM ports through a <strong>native C++ addon</strong>.",
+      "question": "From JavaScript to the Windows serial port",
+      "description": "I separated the monitor interface from the read and write operations. Users select the port and baud rate in Electron. The native Node.js addon accesses the COM port through the Windows APIs.",
+      "title": "Data flow",
+      "send": "Send",
+      "receive": "Read",
+      "addon": "C++ addon",
+      "board": "Board via COM",
+      "write": "<strong>Writing to the COM port.</strong> The interface passes the message to the C++ addon, which writes the bytes to the selected port. The firmware receives the data.",
+      "read": "<strong>Reading from the COM port.</strong> When the firmware sends a response, the addon reads the bytes and returns them to the app for display."
+    },
+    "robotics": {
+      "venue": "Teaching and outreach",
+      "name": "Teaching assistant and robotics workshops",
+      "summary": "I was a <strong>teaching assistant for the Robotics course</strong> at IFMT. I also helped organize JENPEX and taught robotics workshops in 2018 and 2019.",
+      "workshops": "Workshops I taught at JENPEX",
+      "basic": "Introduction to Robotics",
+      "lego": "LEGO Robotics for teens and adults"
+    },
+    "degree": "Technical training integrated with high school",
+    "more": "More about the program",
+    "institute": "Visit IFMT"
+  },
   "events": {
     "0": {
       "year": "2025 – Present",
@@ -319,32 +411,11 @@
       }
     },
     "10": {
-      "year": "2018 - 2020",
-      "title": "Electromechanical Technician & High School",
+      "year": "2018 – 2020",
+      "title": "Electromechanics Technician",
       "company": "Federal Institute of Mato Grosso (IFMT)",
-      "description": "Integrated high school and electromechanical technician course. Served as a teaching assistant for Robotics and Machine Elements and placed 2nd regionally (silver medal) in the practical category of the Brazilian Robotics Olympiad (OBR) in 2019. Also received two honorable mentions in the theoretical category.",
-      "location": "Mato Grosso, Brazil",
-      "details": {
-        "fullDescription": "Completed an integrated high school and electromechanical technician program at the Federal Institute of Mato Grosso (IFMT). The program combined traditional high school education with hands-on technical training in electromechanics. Served as a teaching assistant for Robotics and Machine Elements during integrated high school. Placed 2nd regionally (silver medal) in the practical category of the Brazilian Robotics Olympiad (OBR) in 2019. Also received two honorable mentions in the theoretical category. Helped organize JENPEX in 2018 and 2019, teaching Basic Robotics in 2018 and LEGO Robotics for young people and adults in 2019.",
-        "responsibilities": [
-          "Integrated high school curriculum with electromechanical specialization",
-          "Hands-on training in mechanical and electrical systems",
-          "Teaching assistant for Robotics and Machine Elements",
-          "Laboratory practices in electromechanical systems",
-          "Technical drawing and engineering fundamentals"
-        ],
-        "achievements": [
-          "Successfully completed the integrated technician program",
-          "Served as a teaching assistant for Robotics and Machine Elements, assisting fellow students",
-          "Built a strong foundation in engineering and technical problem-solving",
-          "Coauthored the full paper 'Controlador de velocidade de drone multirrotor embarcado em uma plataforma de simulação em hardware' with Deniver Reinke Schutz and Altair de Araújo Franca, published in the CONEMI21 proceedings (event: 2021; publication: 2022)",
-          "Developed discipline and work ethic through rigorous technical curriculum"
-        ],
-        "linkLabels": [
-          "IFMT",
-          "CONEMI21: Full Paper"
-        ]
-      }
+      "description": "I completed my technical training alongside high school at IFMT’s Primavera do Leste campus. Technical drawing classes and hands-on work with mechanical and electrical systems prepared me to build projects with sensors, motors and microcontrollers.",
+      "location": "Primavera do Leste, MT, Brazil"
     },
     "11": {
       "year": "2018 - 2021",
@@ -369,13 +440,10 @@
     },
     "12": {
       "year": "2021",
-      "title": "Control and Automation Engineering (Not Completed)",
+      "title": "Control and Automation Engineering",
       "company": "Federal Institute of Mato Grosso (IFMT)",
-      "description": "Completed one year of undergraduate coursework at the Primavera do Leste campus. Discontinued the program to pursue Computer Science at UFMS. Ranked 2nd in the admission process based on high-school grades.",
-      "location": "Primavera do Leste, Brazil",
-      "details": {
-        "fullDescription": "Studied Control and Automation Engineering at IFMT's Primavera do Leste campus in 2021. The program was not completed: enrollment was discontinued to pursue a Bachelor's degree in Computer Science at UFMS. Ranked 2nd in the admission process based on high-school grades."
-      }
+      "description": "After one year, I left the program to pursue a Computer Science degree at UFMS.",
+      "location": "Primavera do Leste, MT, Brazil"
     }
   },
   "technologyLabels": {
@@ -387,6 +455,10 @@
     "Data Structures": "Data Structures",
     "Combinatorial Optimization": "Combinatorial Optimization",
     "Integer Programming": "Integer Programming",
-    "Graphs": "Graphs"
+    "Graphs": "Graphs",
+    "Electronics": "Electronics",
+    "Automation": "Automation",
+    "PID control": "PID control",
+    "Kalman filter": "Kalman filter"
   }
 }

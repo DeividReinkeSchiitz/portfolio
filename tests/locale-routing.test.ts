@@ -630,6 +630,72 @@ test("UFMS exposes each study and its source in both languages before expanding 
   }
 });
 
+test("IFMT keeps the congress and both paper links visible under Engineering only", async () => {
+  for (const { locale } of LOCALES) {
+    const pt = locale === "pt";
+    const html = await getHtml(`/${locale}/Timeline`);
+    const engineering = html.match(/<article\b[^>]*aria-labelledby="ifmt-engineering-title"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    const technical = html.match(/<article\b[^>]*aria-labelledby="ifmt-technician-title"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(engineering && technical, locale);
+    const text = (markup: string) => decodeHtml(markup.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ");
+    assert.match(text(engineering), pt ? /interrompi a graduação/ : /left the program/);
+    assert.doesNotMatch(technical, /CONEMI|401069|multirrotor/i);
+
+    const panel = engineering.match(/<div\b[^>]*id="ifmt-conemi"[^>]*>/)?.[0];
+    assert.ok(panel && panel.includes("hidden"), locale);
+    const visible = engineering.slice(0, engineering.indexOf(panel));
+    const headings = [...visible.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)].map(([, value]) => text(value));
+    const congress = pt
+      ? "XXI Congresso Internacional de Engenharia Mecânica e Industrial"
+      : "21st International Congress on Mechanical and Industrial Engineering";
+    assert.ok(headings.includes(congress), locale);
+    assert.match(text(visible), pt ? /18 a 21 de outubro de 2021/ : /October 18–21, 2021/);
+    assert.match(text(visible), pt ? /21 fev. 2022/ : /Feb 21, 2022/);
+    assert.deepEqual([...visible.matchAll(/<a\b[^>]*>/g)].map(([tag]) => getAttribute(tag, "href")), [
+      "https://static.even3.com/anais/401069.pdf",
+      "https://www.even3.com.br/Anais/aconemi/401069",
+    ]);
+    assert.ok(engineering.includes("https://doi.org/10.29327/aconemi.401069"));
+    assert.ok(engineering.includes("2764-4294"));
+    assert.ok(engineering.includes(pt ? "8,085" : "8.085"));
+    assert.match(engineering, pt ? /aria-pressed="false"[^>]*>Bancada/ : /aria-pressed="false"[^>]*>Test rig/);
+  }
+});
+
+test("IFMT technical training includes the three project sources, robotics award and workshops", async () => {
+  for (const { locale } of LOCALES) {
+    const pt = locale === "pt";
+    const html = await getHtml(`/${locale}/Timeline`);
+    const card = html.match(/<article\b[^>]*aria-labelledby="ifmt-technician-title"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(card, locale);
+    assert.match(card, pt ? /2º lugar regional/ : /2nd regionally/);
+    assert.match(card, pt ? /duas honras ao mérito/ : /two honorable mentions/);
+    assert.match(card, pt ? /monitor da disciplina de Robótica/ : /teaching assistant for the Robotics course/);
+    assert.doesNotMatch(card, /Elementos de Máquinas|Machine Elements/i);
+    assert.match(card, /JENPEX[\s\S]*2018[\s\S]*2019[\s\S]*LEGO/);
+    assert.match(card, /ESP8266[\s\S]+ESP32/);
+    const rows = [...card.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)];
+    assert.equal(rows.length, 4);
+    const projects = [
+      ["pill-dispenser", "PillDispenser", "/ifmt/pill-dispenser.webp", pt ? "Novo alarme" : "New alarm"],
+      ["qacademic", "Qacademic", "/ifmt/qacademic.webp", pt ? "Notas" : "Grades"],
+      ["comportc", "Comportc", "/comportc.png", pt ? "Envio" : "Send"],
+    ];
+    for (const [index, [id, repo, cover, choice]] of projects.entries()) {
+      const row = rows[index][1];
+      const [summary, body] = row.split(`id="ifmt-${id}"`);
+      assert.ok(body && summary.includes(`aria-controls="ifmt-${id}"`), id);
+      assert.ok(summary.includes(`href="https://github.com/DeividReinkeSchiitz/${repo}"`), id);
+      assert.ok(summary.includes(`src="${cover}"`), id);
+      assert.ok(body.includes(`>${choice}</button>`), id);
+      assert.equal((body.match(/aria-pressed="true"/g) ?? []).length, 1);
+      assert.equal((body.match(/aria-pressed="false"/g) ?? []).length, 1);
+    }
+    assert.ok(rows[3][1].includes('aria-controls="ifmt-robotics"'));
+    assert.ok(card.includes('aria-controls="ifmt-program"'));
+  }
+});
+
 test("contact keeps its public destinations and the localized email message", async () => {
   for (const { locale } of LOCALES) {
     const html = await getHtml(`/${locale}/Contact`);

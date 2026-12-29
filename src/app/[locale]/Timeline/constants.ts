@@ -22,6 +22,8 @@ export const technologyColors: Record<string, string> = colors;
 export const FLEYE_EVENT_ID = 0;
 export const FLEYE_CORE_TECHNOLOGIES = ["TypeScript", "Node.js", "NestJS", "AWS", "MongoDB", "React Native"];
 export const UFMS_EVENT_ID = 2;
+export const IFMT_ENGINEERING_EVENT_ID = 12;
+export const IFMT_TECHNICIAN_EVENT_ID = 10;
 export const BRBYTE_EVENT_ID = 3;
 export const BRBYTE_CORE_TECHNOLOGIES = ["C", "PostgreSQL", "Linux", "TypeScript", "React", "React Native"];
 export const AZON_EVENT_ID = 5;
@@ -221,75 +223,6 @@ export const timelineData: TimelineEvent[] = [
     },
   },
   // {
-  //   id: 6,
-  //   year: "2020",
-  //   title: "Pill Dispenser",
-  //   company: "Personal Project",
-  //   description:
-  //     "Automatic remote pill dispenser with real-time Firebase server, designed to integrate with ESP32/Arduino hardware for medication management.",
-  //   type: "project",
-  //   technologies: ["Node.js", "Firebase", "React Native", "TypeScript"],
-  //   details: {
-  //     fullDescription:
-  //       "Designed and built a server-side system for an automatic remote pill dispenser. The project uses a real-time Firebase server to manage medication schedules and aims to integrate with hardware dispensers using ESP32, Arduino, or ARM processors. Includes a mobile companion app for remote monitoring and control.",
-  //     responsibilities: [
-  //       "Designing the server-side architecture with Node.js and Firebase",
-  //       "Implementing real-time medication scheduling and notifications",
-  //       "Building RESTful web services for hardware-server communication",
-  //       "Developing a React Native mobile app for remote monitoring",
-  //       "Applying MVC architecture and clean code principles",
-  //       "Designing the user interface and experience in Figma",
-  //     ],
-  //     achievements: [
-  //       "Built a fully functional real-time server for medication management",
-  //       "Created a cross-platform mobile app for remote pill dispenser control",
-  //       "Designed a scalable architecture supporting ESP32 and Arduino hardware",
-  //       "Applied professional patterns: MVC, RESTful APIs, and Cloud Firestore",
-  //     ],
-  //     links: [
-  //       {
-  //         label: "GitHub",
-  //         url: "https://github.com/DeividReinkeSchiitz/PillDispenser",
-  //         linkType: "external",
-  //       },
-  //     ],
-  //   },
-  // },
-  // {
-  //   id: 7,
-  //   year: "2020",
-  //   title: "Qacademic",
-  //   company: "Personal Project",
-  //   description:
-  //     "CRUD web scraping API in Node.js that pulls student grades and materials from IFMT's academic system, with a React Native mobile app.",
-  //   type: "project",
-  //   technologies: ["Node.js", "React Native", "TypeScript"],
-  //   details: {
-  //     fullDescription:
-  //       "Built a complete system to web-scrape and serve student academic data from IFMT's academic portal (academico.ifmt.edu.br). The back-end is a Node.js server that performs web scraping and exposes a CRUD API, while the front-end is a React Native mobile application allowing students to easily view their grades and course materials.",
-  //     responsibilities: [
-  //       "Developing the web scraping engine with Node.js",
-  //       "Building a RESTful CRUD API to serve scraped academic data",
-  //       "Creating a React Native mobile app for data visualization",
-  //       "Managing NoSQL data storage and hosting services",
-  //       "Handling back-end operations and server deployment",
-  //     ],
-  //     achievements: [
-  //       "Delivered a working tool used by fellow students at IFMT",
-  //       "Implemented reliable web scraping of dynamic academic portal content",
-  //       "Built a polished React Native mobile interface for student data",
-  //       "Gained deep experience with back-end operations and web scraping techniques",
-  //     ],
-  //     links: [
-  //       {
-  //         label: "GitHub",
-  //         url: "https://github.com/DeividReinkeSchiitz/Qacademic",
-  //         linkType: "external",
-  //       },
-  //     ],
-  //   },
-  // },
-  // {
   //   id: 8,
   //   year: "2021",
   //   title: "Admin Panel",
@@ -364,55 +297,28 @@ export const timelineData: TimelineEvent[] = [
   //   },
   // },
   {
-    id: 12,
+    id: IFMT_ENGINEERING_EVENT_ID,
     section: "education",
     year: "2021",
-    title: "Control and Automation Engineering (Not Completed)",
+    title: "Control and Automation Engineering",
     company: "Federal Institute of Mato Grosso (IFMT)",
     description:
-      "Completed one year of undergraduate coursework at the Primavera do Leste campus. Discontinued the program to pursue Computer Science at UFMS. Ranked 2nd in the admission process based on high-school grades.",
+      "After one year, I left the program to pursue a Computer Science degree at UFMS.",
     type: "education",
-    location: "Primavera do Leste, Brazil",
-    details: {
-      fullDescription:
-        "Studied Control and Automation Engineering at IFMT's Primavera do Leste campus in 2021. The program was not completed: enrollment was discontinued to pursue a Bachelor's degree in Computer Science at UFMS. Ranked 2nd in the admission process based on high-school grades.",
-    },
+    location: "Primavera do Leste, MT, Brazil",
+    technologies: ["PID control", "MATLAB", "Arduino Uno", "Kalman filter"],
   },
   {
-    id: 10,
+    id: IFMT_TECHNICIAN_EVENT_ID,
     section: "education",
-    year: "2018 - 2020",
-    title: "Electromechanical Technician & High School",
+    year: "2018 – 2020",
+    title: "Electromechanics Technician",
     company: "Federal Institute of Mato Grosso (IFMT)",
     description:
-      "Integrated high school and electromechanical technician course. Served as a teaching assistant for Robotics and Machine Elements and placed 2nd regionally (silver medal) in the practical category of the Brazilian Robotics Olympiad (OBR) in 2019. Also received two honorable mentions in the theoretical category.",
+      "I completed my technical training alongside high school at IFMT’s Primavera do Leste campus. Technical drawing classes and hands-on work with mechanical and electrical systems prepared me to build projects with sensors, motors and microcontrollers.",
     type: "education",
-    location: "Mato Grosso, Brazil",
-    details: {
-      fullDescription:
-        "Completed an integrated high school and electromechanical technician program at the Federal Institute of Mato Grosso (IFMT). The program combined traditional high school education with hands-on technical training in electromechanics. Served as a teaching assistant for Robotics and Machine Elements during integrated high school. Placed 2nd regionally (silver medal) in the practical category of the Brazilian Robotics Olympiad (OBR) in 2019. Also received two honorable mentions in the theoretical category. Helped organize JENPEX in 2018 and 2019, teaching Basic Robotics in 2018 and LEGO Robotics for young people and adults in 2019.",
-      responsibilities: [
-        "Integrated high school curriculum with electromechanical specialization",
-        "Hands-on training in mechanical and electrical systems",
-        "Teaching assistant for Robotics and Machine Elements",
-        "Laboratory practices in electromechanical systems",
-        "Technical drawing and engineering fundamentals",
-      ],
-      achievements: [
-        "Successfully completed the integrated technician program",
-        "Served as a teaching assistant for Robotics and Machine Elements, assisting fellow students",
-        "Built a strong foundation in engineering and technical problem-solving",
-        "Coauthored the full paper 'Controlador de velocidade de drone multirrotor embarcado em uma plataforma de simulação em hardware' with Deniver Reinke Schutz and Altair de Araújo Franca, published in the CONEMI21 proceedings (event: 2021; publication: 2022)",
-        "Developed discipline and work ethic through rigorous technical curriculum",
-      ],
-      links: [
-        { label: "IFMT", url: "https://ifmt.edu.br/" },
-        {
-          label: "CONEMI21: Full Paper",
-          url: "https://doi.org/10.29327/aconemi.401069",
-        },
-      ],
-    },
+    location: "Primavera do Leste, MT, Brazil",
+    technologies: ["C++", "Arduino", "Electronics", "Automation"],
   },
   {
     id: 11,

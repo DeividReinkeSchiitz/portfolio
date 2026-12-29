@@ -1,6 +1,14 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown, FileText } from "lucide-react";
+
+interface ContributionLink {
+  href: string;
+  label: string;
+  ariaLabel?: string;
+  external?: boolean;
+  pdf?: boolean;
+}
 
 interface ContributionProps {
   detailsId: string;
@@ -12,7 +20,9 @@ interface ContributionProps {
   detailTitle: string;
   children: ReactNode;
   venue?: string;
-  link?: { href: string; label: string; ariaLabel?: string; external?: boolean };
+  links?: ContributionLink[];
+  heading?: ReactNode;
+  ink?: string;
 }
 
 export default function Contribution({
@@ -25,13 +35,15 @@ export default function Contribution({
   detailTitle,
   children,
   venue,
-  link,
+  links = [],
+  heading,
+  ink,
 }: ContributionProps) {
   // State Hooks
   const [expanded, setExpanded] = useState(false);
 
   // Derived/Memoized
-  const theme = { "--project-color": color } as CSSProperties;
+  const theme = { "--project-color": color, "--project-ink": ink ?? "#0a5a78", "--figure-ink": ink } as CSSProperties;
 
   // Render
   return (
@@ -39,13 +51,14 @@ export default function Contribution({
       style={theme}
       className="border-t border-[color-mix(in_srgb,currentColor_25%,transparent)] py-4 sm:py-5 lg:py-6"
     >
+      {heading}
       <div
         className="
           relative grid grid-cols-[clamp(68px,23vw,106px)_minmax(0,1fr)] items-center gap-x-3 gap-y-2
           sm:grid-cols-[clamp(112px,18vw,158px)_minmax(0,1fr)] sm:gap-x-5 sm:gap-y-1.5 sm:pr-9 lg:gap-x-6
         "
       >
-        <div className={link ? "sm:row-span-3" : "sm:row-span-2"}>{cover}</div>
+        <div className={links.length ? "sm:row-span-3" : "sm:row-span-2"}>{cover}</div>
         <h3 className="sm:self-end">
           <button
             type="button"
@@ -59,7 +72,7 @@ export default function Contribution({
           >
             <span className={venue ? "flex flex-col gap-1" : "flex flex-col gap-x-3 gap-y-0.5 sm:flex-row sm:flex-wrap sm:items-baseline"}>
               {venue && (
-                <span className="flex flex-col gap-x-2 text-[13px] font-bold leading-snug text-[#0a5a78] min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-baseline sm:text-[15px]">
+                <span className="flex flex-col gap-x-2 text-[13px] font-bold leading-snug text-[var(--project-ink)] min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-baseline sm:text-[15px]">
                   {venue}
                   <span className="flex items-center gap-2 text-xs font-semibold text-[var(--theme-card-muted)] before:rounded-full before:bg-current min-[480px]:before:size-1 sm:text-sm">
                     {context}
@@ -90,22 +103,27 @@ export default function Contribution({
         >
           {summary}
         </p>
-        {link && (
-          <Link
-            href={link.href}
-            aria-label={link.ariaLabel}
-            target={link.external ? "_blank" : undefined}
-            rel={link.external ? "noopener noreferrer" : undefined}
-            className={`
-              relative col-span-full -my-2 inline-flex min-h-11 scroll-mt-28 items-center gap-1.5 justify-self-start
-              text-sm font-bold underline decoration-[var(--project-color)] underline-offset-4
-              hover:decoration-current sm:col-start-2 sm:self-start
-              ${link.external ? "text-[#0a5a78] hover:decoration-2" : "decoration-2"}
-            `}
-          >
-            {link.label}
-            <ArrowUpRight size={16} aria-hidden />
-          </Link>
+        {links.length > 0 && (
+          <div className="col-span-full -my-2 flex flex-wrap gap-x-4 sm:col-start-2 sm:self-start">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-label={link.ariaLabel}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                className={`
+                  relative inline-flex min-h-11 scroll-mt-28 items-center gap-1.5
+                  text-sm font-bold underline decoration-[var(--project-color)] underline-offset-4 hover:decoration-current
+                  ${link.external ? "text-[var(--project-ink)] hover:decoration-2" : "decoration-2"}
+                `}
+              >
+                {link.pdf && <FileText size={16} aria-hidden className="shrink-0" />}
+                {link.label}
+                {!link.pdf && <ArrowUpRight size={16} aria-hidden className="shrink-0" />}
+              </Link>
+            ))}
+          </div>
         )}
       </div>
 

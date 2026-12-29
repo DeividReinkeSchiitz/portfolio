@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { useTranslation } from "@/services/i18n";
-import { TIMELINE_EVENT_ICONS, UFMS_EVENT_ID } from "../../../constants";
+import {
+  IFMT_ENGINEERING_EVENT_ID, IFMT_TECHNICIAN_EVENT_ID, TIMELINE_EVENT_ICONS, UFMS_EVENT_ID,
+} from "../../../constants";
 import type { TimelineEvent, TypeColors } from "../../../types";
 
 interface TimelineDotProps {
@@ -9,6 +11,12 @@ interface TimelineDotProps {
   eventId: number;
   hasDetails: boolean;
 }
+
+const educationColors: Record<number, string> = {
+  [UFMS_EVENT_ID]: "bg-[#90d4e7]",
+  [IFMT_ENGINEERING_EVENT_ID]: "bg-[#ffc558]",
+  [IFMT_TECHNICIAN_EVENT_ID]: "bg-[#94d6bb]",
+};
 
 const TimelineDot = ({
   type,
@@ -21,9 +29,7 @@ const TimelineDot = ({
 
   // Derived/Memorized
   const EventIcon = TIMELINE_EVENT_ICONS[type];
-  const background = eventId === UFMS_EVENT_ID
-    ? "bg-[#90d4e7]"
-    : type === "work" ? "bg-[var(--theme-accent)]" : colors.tailwind;
+  const background = educationColors[eventId] ?? (type === "work" ? "bg-[var(--theme-accent)]" : colors.tailwind);
 
   // Render
   return (

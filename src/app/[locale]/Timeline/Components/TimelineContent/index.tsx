@@ -10,17 +10,21 @@ import TimelineCard from "../Card";
 import FleyeExperience from "../FleyeExperience";
 import IllustratedExperience from "../IllustratedExperience";
 import UfmsExperience from "../UfmsExperience";
+import { EngineeringExperience, TechnicianExperience } from "../IfmtExperience";
 import TimelineDot from "../TimelineCard/Components/TimelineDot";
 import TimelineFooter from "../TimelineFooter";
 import TimelineDetailModal from "../TimelineDetailModal";
-import { AZON_EVENT_ID, BRBYTE_EVENT_ID, FLEYE_EVENT_ID, TIMELINE_HEADER_ICONS, UFMS_EVENT_ID } from "../../constants";
+import {
+  AZON_EVENT_ID, BRBYTE_EVENT_ID, FLEYE_EVENT_ID, IFMT_ENGINEERING_EVENT_ID,
+  IFMT_TECHNICIAN_EVENT_ID, TIMELINE_HEADER_ICONS, UFMS_EVENT_ID,
+} from "../../constants";
 import type { TimelineEvent } from "../../types";
 import { getLocalizedTimelineEvents, getTypeColors } from "../../utils";
 import type { TimelineContentProps } from "./types";
 
 const sections = ["professional", "education", "training"] as const;
 
-function TimelineContent({ locale, fleyeProjects }: TimelineContentProps) {
+function TimelineContent({ locale, fleyeProjects, ifmtProjects }: TimelineContentProps) {
   // Translation
   const { t } = useTranslation();
 
@@ -45,6 +49,10 @@ function TimelineContent({ locale, fleyeProjects }: TimelineContentProps) {
         return <IllustratedExperience employer="azon" event={event} onOpenDetails={handleOpenDetails} />;
       case UFMS_EVENT_ID:
         return <UfmsExperience event={event} locale={locale} />;
+      case IFMT_ENGINEERING_EVENT_ID:
+        return <EngineeringExperience event={event} locale={locale} />;
+      case IFMT_TECHNICIAN_EVENT_ID:
+        return <TechnicianExperience event={event} locale={locale} projects={ifmtProjects} />;
       default:
         return <TimelineCard event={event} onOpenDetails={handleOpenDetails} />;
     }

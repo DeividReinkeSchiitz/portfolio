@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 interface ResearchFigureProps {
   title: string;
-  caption: string;
+  caption?: string;
   children: ReactNode;
   controls?: {
     choices: [string, string];
@@ -24,7 +24,7 @@ export default function ResearchFigure({ title, caption, controls, children }: R
       <figcaption className="flex flex-wrap items-center justify-between gap-3">
         <span className="grid gap-0.5">
           <strong className="text-sm sm:text-[15px]">{title}</strong>
-          <span className="text-xs text-[var(--theme-card-muted)] sm:text-[13px]">{caption}</span>
+          {caption && <span className="text-xs text-[var(--theme-card-muted)] sm:text-[13px]">{caption}</span>}
         </span>
         {controls && (
           <span role="group" aria-label={title} className="inline-flex flex-wrap gap-1 rounded-lg border border-current p-[3px]">
@@ -36,7 +36,7 @@ export default function ResearchFigure({ title, caption, controls, children }: R
                 onClick={() => controls.onChange(index === 1)}
                 className="
                   min-h-11 rounded-md px-1.5 text-xs font-bold leading-tight underline-offset-4
-                  hover:underline aria-pressed:bg-[#23435b] aria-pressed:text-[#fff9e9]
+                  hover:underline aria-pressed:bg-[var(--figure-ink,#23435b)] aria-pressed:text-[#fff9e9]
                   min-[400px]:px-2.5 sm:text-sm [@media(pointer:fine)]:min-h-8
                 "
               >

@@ -1,7 +1,6 @@
 import type { Locale } from "@/services/i18n/types";
-import type { FleyeProject } from "../../fleye";
+import type { TimelineProjects } from "../../projects";
 
-export interface TimelineContentProps {
+export interface TimelineContentProps extends TimelineProjects {
   locale: Locale;
-  fleyeProjects: FleyeProject[];
 }

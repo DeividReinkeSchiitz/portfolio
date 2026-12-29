@@ -199,6 +199,98 @@
     "invitation": "Quer fazer parte da minha trajetória?",
     "connect": "Vamos conversar"
   },
+  "ifmt": {
+    "admission": "Fiquei em <strong>2º lugar</strong> na seleção pelas notas do ensino médio.",
+    "conemi": {
+      "congress": "XXI Congresso <strong>Internacional</strong> de Engenharia Mecânica e Industrial",
+      "place": "Belo Horizonte, MG",
+      "dates": "18 a 21 de outubro de 2021",
+      "venue": "Artigo publicado nos anais",
+      "date": "21 fev. 2022",
+      "name": "Controle PID de um drone multirrotor",
+      "summary": "Fui coautor de um estudo sobre o controle de rolagem de drones. Em 2021, ajustamos o controlador PID no <strong>MATLAB</strong> e o testamos em uma bancada com dois motores.",
+      "pdf": "Artigo completo (PDF, 18 páginas)",
+      "proceedings": "Ver nos anais do CONEMI",
+      "byline": "Deniver Reinke Schutz, Altair de Araújo Franca e Deivid Reinke Schutz",
+      "setup": "Na bancada, uma barra com um motor em cada ponta girava em torno de um eixo central. O Arduino Uno lia o sensor inercial <strong>MPU-9250</strong> via I²C e ajustava a velocidade dos motores para corrigir a inclinação.",
+      "gains": "Ganhos do controlador PID",
+      "model": "Modelo",
+      "bench": "Bancada",
+      "proportional": "Proporcional",
+      "integral": "Integral",
+      "derivative": "Derivativo",
+      "modelFinding": "No MATLAB, usamos o <strong>pidtune</strong> e avaliamos a resposta do modelo matemático a um degrau unitário. Esses ganhos serviram de ponto de partida para os ensaios.",
+      "benchFinding": "Na bancada, aumentamos os ganhos <strong>proporcional e derivativo</strong> e mantivemos o integral. O modelo simplificado não reproduzia toda a dinâmica da estrutura física.",
+      "result": "As vibrações dos motores introduziam ruído na medição. Usamos um filtro de Kalman e programamos uma tolerância de 2°. Nos ensaios de bancada, a variação máxima observada em torno da referência foi de <strong>2°</strong>.",
+      "reference": "Dados da publicação",
+      "development": "Desenvolvimento",
+      "institutions": "Instituições",
+      "affiliations": "USP e IFMT – Campus Primavera do Leste",
+      "publication": "Publicação online",
+      "published": "21 de fevereiro de 2022 · Anais do CONEMI 21"
+    },
+    "silver": "<strong>Prata</strong> na Olimpíada Brasileira de Robótica",
+    "award": "Conquistei o 2º lugar regional na modalidade prática da OBR em 2019. Na modalidade teórica, recebi duas honras ao mérito.",
+    "code": "Ver código no GitHub",
+    "source": "Ver código do {{name}} no GitHub",
+    "pill-dispenser": {
+      "venue": "Sistemas embarcados",
+      "context": "React Native",
+      "summary": "Desenvolvi um app para programar os horários das doses em um dispensador físico. Usei o <strong>ESP8266</strong> e o <strong>ESP32</strong> em versões diferentes do dispositivo.",
+      "question": "Como manter a mesma agenda no celular e no dispensador?",
+      "description": "Sincronizei a agenda do aplicativo com o firmware pelo <strong>Firebase Realtime Database</strong>. Assim, uma mudança de horário no celular chegava ao dispensador sem precisar reprogramar a placa.",
+      "title": "Agenda de doses",
+      "first": "Novo alarme",
+      "second": "Alarmes",
+      "firstAlt": "Cadastro de um alarme com seleção de horário e dias da semana",
+      "firstTitle": "Programar a recorrência",
+      "firstText": "No celular, a pessoa identifica o medicamento, escolhe o horário e marca os dias da semana em que o alarme deve se repetir.",
+      "secondAlt": "Lista de alarmes com os horários e os controles de ativação",
+      "secondTitle": "Ativar ou pausar um alarme",
+      "secondText": "O app reúne os horários e os dias de repetição. Cada alarme pode ser desativado sem apagar a programação."
+    },
+    "qacademic": {
+      "venue": "Aplicativo acadêmico",
+      "context": "Node.js e React Native",
+      "summary": "Para que meus colegas pudessem consultar notas e baixar materiais pelo celular, desenvolvi um app e uma <strong>API REST em TypeScript</strong> que extraía os dados do portal do IFMT.",
+      "question": "Do portal acadêmico à consulta no celular",
+      "description": "Concentrei a extração dos dados no servidor. Com o <strong>Puppeteer</strong>, a API navegava pelas páginas do sistema acadêmico e organizava o conteúdo por disciplina. O aplicativo consumia esses dados sem precisar interpretar o HTML do portal.",
+      "title": "Portal do aluno",
+      "first": "Notas",
+      "second": "Materiais",
+      "firstAlt": "Tela de notas do Qacademic com a lista de disciplinas",
+      "firstTitle": "Notas por disciplina",
+      "firstText": "O aluno escolhe o período e consulta as notas de várias disciplinas na mesma tela.",
+      "secondAlt": "Lista de materiais das aulas com opção de baixar os arquivos PDF",
+      "secondTitle": "Leitura offline",
+      "secondText": "Os PDFs baixados ficam no dispositivo. Depois do download, o aluno pode estudar sem conexão com o portal."
+    },
+    "comportc": {
+      "venue": "Comunicação serial",
+      "context": "Electron e C++",
+      "summary": "Para testar firmware em placas Arduino, ESP e ARM, criei um monitor serial para Windows. Integrei o Electron às portas COM com um <strong>módulo nativo em C++</strong>.",
+      "question": "Do JavaScript à porta serial do Windows",
+      "description": "Separei a interface do monitor das operações de leitura e escrita. O aplicativo em Electron permite selecionar a porta e a taxa de transmissão. O módulo nativo do Node.js acessa a porta COM pelas APIs do Windows.",
+      "title": "Caminho dos dados",
+      "send": "Envio",
+      "receive": "Leitura",
+      "addon": "Módulo C++",
+      "board": "Placa via COM",
+      "write": "<strong>Escrita na porta COM.</strong> A interface entrega a mensagem ao módulo em C++, que escreve os bytes na porta selecionada. O firmware recebe os dados.",
+      "read": "<strong>Leitura da porta COM.</strong> Quando o firmware transmite uma resposta, o módulo lê os bytes e os devolve ao aplicativo para exibição no monitor."
+    },
+    "robotics": {
+      "venue": "Ensino e extensão",
+      "name": "Monitoria e oficinas de robótica",
+      "summary": "Fui <strong>monitor da disciplina de Robótica</strong> no IFMT. Também ajudei a organizar a JENPEX e ministrei oficinas de robótica nas edições de 2018 e 2019.",
+      "workshops": "Oficinas que ministrei na JENPEX",
+      "basic": "Robótica Básica",
+      "lego": "Robótica LEGO para jovens e adultos"
+    },
+    "degree": "Curso técnico integrado ao ensino médio",
+    "more": "Mais sobre a formação",
+    "institute": "Conhecer o IFMT"
+  },
   "events": {
     "0": {
       "year": "2025 – Atual",
@@ -319,32 +411,11 @@
       }
     },
     "10": {
-      "year": "2018 - 2020",
-      "title": "Técnico em Eletromecânica e Ensino Médio",
+      "year": "2018 – 2020",
+      "title": "Técnico em Eletromecânica",
       "company": "Instituto Federal de Mato Grosso (IFMT)",
-      "description": "Ensino médio integrado ao curso técnico em Eletromecânica. Atuei como monitor de Robótica e Elementos de Máquinas e alcancei o 2º lugar regional (medalha de prata) na modalidade prática da Olimpíada Brasileira de Robótica (OBR) em 2019. Também recebi duas honras ao mérito na modalidade teórica.",
-      "location": "Mato Grosso, Brasil",
-      "details": {
-        "fullDescription": "Concluí o ensino médio integrado ao curso técnico em Eletromecânica no Instituto Federal de Mato Grosso (IFMT). O programa combinou a formação do ensino médio com treinamento técnico prático em eletromecânica. Atuei como monitor de Robótica e Elementos de Máquinas durante o ensino médio integrado. Alcancei o 2º lugar regional (medalha de prata) na modalidade prática da Olimpíada Brasileira de Robótica (OBR) em 2019. Também recebi duas honras ao mérito na modalidade teórica. Ajudei na organização da JENPEX em 2018 e 2019, ministrando Robótica Básica em 2018 e Robótica LEGO para jovens e adultos em 2019.",
-        "responsibilities": [
-          "Ensino médio integrado com especialização em eletromecânica",
-          "Treinamento prático em sistemas mecânicos e elétricos",
-          "Monitoria de Robótica e Elementos de Máquinas",
-          "Práticas de laboratório em sistemas eletromecânicos",
-          "Desenho técnico e fundamentos de engenharia"
-        ],
-        "achievements": [
-          "Concluí o curso técnico integrado ao ensino médio",
-          "Atuei como monitor de Robótica e Elementos de Máquinas, auxiliando colegas",
-          "Construí uma base sólida em engenharia e resolução de problemas técnicos",
-          "Fui coautor do artigo completo 'Controlador de velocidade de drone multirrotor embarcado em uma plataforma de simulação em hardware' com Deniver Reinke Schutz e Altair de Araújo Franca, publicado nos anais do CONEMI21 (evento: 2021; publicação: 2022)",
-          "Desenvolvi disciplina e ética de trabalho por meio de uma formação técnica rigorosa"
-        ],
-        "linkLabels": [
-          "IFMT",
-          "CONEMI21: Artigo completo"
-        ]
-      }
+      "description": "Concluí o ensino médio junto com a formação técnica no campus Primavera do Leste do IFMT. As aulas de desenho técnico e as práticas de laboratório em sistemas mecânicos e elétricos deram base aos meus projetos com sensores, motores e microcontroladores.",
+      "location": "Primavera do Leste, MT"
     },
     "11": {
       "year": "2018 - 2021",
@@ -369,13 +440,10 @@
     },
     "12": {
       "year": "2021",
-      "title": "Engenharia de Controle e Automação (Não Concluída)",
+      "title": "Engenharia de Controle e Automação",
       "company": "Instituto Federal de Mato Grosso (IFMT)",
-      "description": "Cursei um ano da graduação no campus Primavera do Leste. Interrompi o curso para cursar Ciência da Computação na UFMS. Alcancei o 2º lugar no processo seletivo baseado nas notas do ensino médio.",
-      "location": "Primavera do Leste, Brasil",
-      "details": {
-        "fullDescription": "Cursei Engenharia de Controle e Automação no campus Primavera do Leste do IFMT em 2021. O curso não foi concluído: interrompi a matrícula para cursar o bacharelado em Ciência da Computação na UFMS. Alcancei o 2º lugar no processo seletivo baseado nas notas do ensino médio."
-      }
+      "description": "Após um ano, interrompi a graduação para cursar Ciência da Computação na UFMS.",
+      "location": "Primavera do Leste, MT"
     }
   },
   "technologyLabels": {
@@ -387,6 +455,10 @@
     "Data Structures": "Estruturas de Dados",
     "Combinatorial Optimization": "Otimização Combinatória",
     "Integer Programming": "Programação Inteira",
-    "Graphs": "Grafos"
+    "Graphs": "Grafos",
+    "Electronics": "Eletrônica",
+    "Automation": "Automação",
+    "PID control": "Controle PID",
+    "Kalman filter": "Filtro de Kalman"
   }
 }

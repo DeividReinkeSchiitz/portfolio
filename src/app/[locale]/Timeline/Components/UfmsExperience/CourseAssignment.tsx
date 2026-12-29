@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Trans } from "react-i18next";
 import { useTranslation, type Locale } from "@/services/i18n";
-import ResearchFigure, { Finding, ResultsTable } from "./ResearchFigure";
+import ResearchFigure, { Finding, ResultsTable } from "../ExperienceCard/ResearchFigure";
 
 interface CourseAssignmentProps {
   locale: Locale;

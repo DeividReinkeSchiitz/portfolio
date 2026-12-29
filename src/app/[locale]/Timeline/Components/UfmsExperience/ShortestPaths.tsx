@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "@/services/i18n";
-import ResearchFigure, { Finding, ResultsTable } from "./ResearchFigure";
+import ResearchFigure, { Finding, ResultsTable } from "../ExperienceCard/ResearchFigure";
 import { cheapestFeasible, retainLabels } from "./paths";
 
 const routes = [

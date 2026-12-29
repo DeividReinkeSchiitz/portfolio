@@ -3,7 +3,7 @@ import { getPageMetadata } from "@/services/i18n/metadata/utils";
 import type { LocaleRouteProps } from "@/services/i18n/types";
 import { isLocale } from "@/services/i18n/utils";
 import TimelineContent from "./Components/TimelineContent";
-import { getFleyeProjects } from "./fleye";
+import { getTimelineProjects } from "./projects";
 
 export const generateMetadata = async ({ params }: LocaleRouteProps) => {
   const { locale } = await params;
@@ -18,7 +18,7 @@ const Timeline = async ({ params }: LocaleRouteProps) => {
   if (!isLocale(locale)) notFound();
 
   // Render
-  return <TimelineContent locale={locale} fleyeProjects={getFleyeProjects(locale)} />;
+  return <TimelineContent locale={locale} {...getTimelineProjects(locale)} />;
 };
 
 export default Timeline;

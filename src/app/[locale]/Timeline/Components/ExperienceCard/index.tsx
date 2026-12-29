@@ -8,7 +8,7 @@ interface ExperienceCardProps {
   event: TimelineEvent;
   technologies: string[];
   children: ReactNode;
-  footer: ReactNode;
+  footer?: ReactNode;
 }
 
 export default function ExperienceCard({ id, event, technologies, children, footer }: ExperienceCardProps) {
