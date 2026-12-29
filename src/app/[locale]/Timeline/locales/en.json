@@ -291,6 +291,46 @@
     "more": "More about the program",
     "institute": "Visit IFMT"
   },
+  "santander": {
+    "selection": "Selected for the <strong>back-end track</strong>",
+    "topics": "Santander Coders topics and technologies",
+    "frameworks": {
+      "label": "Frameworks",
+      "content": "Spring Framework, Spring Boot, and Spring MVC"
+    },
+    "persistence": {
+      "label": "Persistence",
+      "content": "JPA, Hibernate, and JDBC"
+    },
+    "architecture": {
+      "label": "Architecture",
+      "content": "SOLID principles and design patterns"
+    },
+    "testing": {
+      "label": "Testing",
+      "content": "JUnit and Mockito"
+    },
+    "build": {
+      "label": "Build",
+      "content": "Maven and Gradle"
+    },
+    "versionControl": {
+      "label": "Version control",
+      "content": "Git"
+    },
+    "infrastructure": {
+      "label": "Infrastructure",
+      "content": "Fundamentals of networking and distributed systems"
+    }
+  },
+  "influx": {
+    "completion": "I completed the course at <strong>level C1</strong>",
+    "skills": "Skills practiced in the English course",
+    "speaking": "Speaking",
+    "listening": "Listening",
+    "reading": "Reading",
+    "writing": "Writing"
+  },
   "events": {
     "0": {
       "year": "2025 – Present",
@@ -338,26 +378,10 @@
       }
     },
     "1": {
-      "year": "Jul 2024 - Aug 2024",
-      "title": "Santander Coders — Coding Tank",
-      "company": "Ada Tech / Santander",
-      "description": "Selected for the Santander Coders Back-End professionalization program, covering Java, OOP, Design Patterns, Networking, and Git.",
-      "details": {
-        "fullDescription": "Selected to participate in the Santander Coders program in partnership with Ada Tech, an intensive back-end professionalization bootcamp. The program covered modern back-end development practices, with a focus on Java ecosystem, software architecture, and collaborative development workflows.",
-        "responsibilities": [
-          "Intensive back-end development training with Java",
-          "Object-Oriented Programming and Design Patterns",
-          "Networking fundamentals and distributed systems concepts",
-          "Git versioning and collaborative development workflows",
-          "Building back-end projects applying learned concepts"
-        ],
-        "achievements": [
-          "Successfully completed the intensive Santander Coders Back-End track",
-          "Strengthened back-end development skills with Java and OOP",
-          "Applied design patterns to real-world project exercises",
-          "Expanded knowledge of networking and systems architecture"
-        ]
-      }
+      "year": "Jul 2024 – Aug 2024",
+      "title": "Santander Coders",
+      "company": "Coding Tank · Ada Tech",
+      "description": "I studied object-oriented programming (OOP), Collections, Generics, and the Stream API in Java."
     },
     "2": {
       "year": "Jan 2022 – Aug 2026",
@@ -418,25 +442,10 @@
       "location": "Primavera do Leste, MT, Brazil"
     },
     "11": {
-      "year": "2018 - 2021",
-      "title": "Advanced English Course",
-      "company": "Influx Language School",
-      "description": "Completed an advanced English course, reaching C1 proficiency level. Strengthened communication skills for international collaboration.",
-      "location": "Brazil",
-      "details": {
-        "fullDescription": "Attended and completed an intensive Advanced English course at Influx Language School, achieving C1 (Advanced) proficiency. The program covered all language skills including speaking, writing, reading, and listening, preparing for professional and academic communication in English.",
-        "responsibilities": [
-          "Intensive study of English grammar, vocabulary, and pronunciation",
-          "Developing professional writing and communication skills",
-          "Practicing conversational English for real-world scenarios",
-          "Preparing for technical and professional communication in English"
-        ],
-        "achievements": [
-          "Achieved C1 (Advanced) English proficiency level",
-          "Built confidence in professional English communication",
-          "Enabled participation in international tech communities and projects"
-        ]
-      }
+      "year": "2018 – 2021",
+      "title": "Advanced English",
+      "company": "inFlux Language School",
+      "description": "I practiced everyday conversation and worked on my pronunciation, grammar, and vocabulary."
     },
     "12": {
       "year": "2021",

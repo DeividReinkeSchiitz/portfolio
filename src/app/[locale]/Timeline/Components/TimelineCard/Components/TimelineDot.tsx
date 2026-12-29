@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
+import { CodeXml, Languages, type LucideIcon } from "lucide-react";
 import { useTranslation } from "@/services/i18n";
 import {
-  IFMT_ENGINEERING_EVENT_ID, IFMT_TECHNICIAN_EVENT_ID, TIMELINE_EVENT_ICONS, UFMS_EVENT_ID,
+  IFMT_ENGINEERING_EVENT_ID, IFMT_TECHNICIAN_EVENT_ID, INFLUX_EVENT_ID,
+  SANTANDER_EVENT_ID, TIMELINE_EVENT_ICONS, UFMS_EVENT_ID,
 } from "../../../constants";
 import type { TimelineEvent, TypeColors } from "../../../types";
 
@@ -12,10 +14,12 @@ interface TimelineDotProps {
   hasDetails: boolean;
 }
 
-const educationColors: Record<number, string> = {
-  [UFMS_EVENT_ID]: "bg-[#90d4e7]",
-  [IFMT_ENGINEERING_EVENT_ID]: "bg-[#ffc558]",
-  [IFMT_TECHNICIAN_EVENT_ID]: "bg-[#94d6bb]",
+const studyMarkers: Partial<Record<number, { background: string; icon?: LucideIcon }>> = {
+  [UFMS_EVENT_ID]: { background: "bg-[#90d4e7]" },
+  [IFMT_ENGINEERING_EVENT_ID]: { background: "bg-[#ffc558]" },
+  [IFMT_TECHNICIAN_EVENT_ID]: { background: "bg-[#94d6bb]" },
+  [SANTANDER_EVENT_ID]: { background: "[background-color:light-dark(#ffb09a,#f6a28e)]", icon: CodeXml },
+  [INFLUX_EVENT_ID]: { background: "[background-color:light-dark(#9ac7f2,#93bce0)]", icon: Languages },
 };
 
 const TimelineDot = ({
@@ -27,9 +31,10 @@ const TimelineDot = ({
   // Translation
   const { t } = useTranslation();
 
-  // Derived/Memorized
-  const EventIcon = TIMELINE_EVENT_ICONS[type];
-  const background = educationColors[eventId] ?? (type === "work" ? "bg-[var(--theme-accent)]" : colors.tailwind);
+  // Derived/Memoized
+  const marker = studyMarkers[eventId];
+  const EventIcon = marker?.icon ?? TIMELINE_EVENT_ICONS[type];
+  const background = marker?.background ?? (type === "work" ? "bg-[var(--theme-accent)]" : colors.tailwind);
 
   // Render
   return (

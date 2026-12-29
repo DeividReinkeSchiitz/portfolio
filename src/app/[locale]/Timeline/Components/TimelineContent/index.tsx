@@ -11,12 +11,13 @@ import FleyeExperience from "../FleyeExperience";
 import IllustratedExperience from "../IllustratedExperience";
 import UfmsExperience from "../UfmsExperience";
 import { EngineeringExperience, TechnicianExperience } from "../IfmtExperience";
+import { InfluxExperience, SantanderExperience } from "../TrainingExperience";
 import TimelineDot from "../TimelineCard/Components/TimelineDot";
 import TimelineFooter from "../TimelineFooter";
 import TimelineDetailModal from "../TimelineDetailModal";
 import {
   AZON_EVENT_ID, BRBYTE_EVENT_ID, FLEYE_EVENT_ID, IFMT_ENGINEERING_EVENT_ID,
-  IFMT_TECHNICIAN_EVENT_ID, TIMELINE_HEADER_ICONS, UFMS_EVENT_ID,
+  IFMT_TECHNICIAN_EVENT_ID, INFLUX_EVENT_ID, SANTANDER_EVENT_ID, TIMELINE_HEADER_ICONS, UFMS_EVENT_ID,
 } from "../../constants";
 import type { TimelineEvent } from "../../types";
 import { getLocalizedTimelineEvents, getTypeColors } from "../../utils";
@@ -53,6 +54,10 @@ function TimelineContent({ locale, fleyeProjects, ifmtProjects }: TimelineConten
         return <EngineeringExperience event={event} locale={locale} />;
       case IFMT_TECHNICIAN_EVENT_ID:
         return <TechnicianExperience event={event} locale={locale} projects={ifmtProjects} />;
+      case SANTANDER_EVENT_ID:
+        return <SantanderExperience event={event} />;
+      case INFLUX_EVENT_ID:
+        return <InfluxExperience event={event} />;
       default:
         return <TimelineCard event={event} onOpenDetails={handleOpenDetails} />;
     }
@@ -71,7 +76,7 @@ function TimelineContent({ locale, fleyeProjects, ifmtProjects }: TimelineConten
                   <h2 className="text-balance text-center text-3xl [font-family:var(--font-righteous)] sm:text-[40px] sm:leading-tight [&_strong]:font-normal [&_strong]:underline [&_strong]:decoration-[var(--theme-page-accent)] [&_strong]:underline-offset-4">
                     <Trans i18nKey={`timeline.page.${section}`} />
                   </h2>
-                  {section === "education" && <FloatingIcons icons={TIMELINE_HEADER_ICONS} />}
+                  <FloatingIcons icons={TIMELINE_HEADER_ICONS} />
                 </div>
               )}
               <ol className="space-y-8 sm:space-y-10">

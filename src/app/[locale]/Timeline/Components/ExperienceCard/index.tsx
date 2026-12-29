@@ -6,17 +6,19 @@ import type { TimelineEvent } from "../../types";
 interface ExperienceCardProps {
   id: string;
   event: TimelineEvent;
-  technologies: string[];
+  technologies?: string[];
   children: ReactNode;
   footer?: ReactNode;
 }
 
-export default function ExperienceCard({ id, event, technologies, children, footer }: ExperienceCardProps) {
+export default function ExperienceCard({ id, event, technologies = [], children, footer }: ExperienceCardProps) {
   // Translation
   const { t } = useTranslation();
 
   // Derived/Memoized
-  const education = event.type === "education";
+  const education = event.section !== "professional";
+  const training = event.section === "training";
+  const showTechnologies = technologies.length > 0;
   const titleId = `${id}-title`;
 
   // Render
@@ -29,7 +31,9 @@ export default function ExperienceCard({ id, event, technologies, children, foot
         [background-color:light-dark(#fff9ee,var(--theme-card))] sm:px-6 sm:pt-6 lg:px-8 lg:pt-8
       "
     >
-      <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <header className={`flex flex-col md:flex-row md:justify-between ${
+        training ? "gap-2 md:items-start" : "gap-4 md:items-center"
+      }`}>
         <div className="pl-12 sm:pl-0">
           <h2
             id={titleId}
@@ -46,36 +50,44 @@ export default function ExperienceCard({ id, event, technologies, children, foot
             {education ? event.company : event.title}
           </p>
         </div>
-        <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium sm:text-sm md:shrink-0 md:flex-col lg:text-[15px]">
+        <div className={`flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium sm:text-sm md:shrink-0 md:flex-col lg:text-[15px] ${
+          training ? "pl-12 sm:pl-0 md:pt-1" : ""
+        }`}>
           <span className="inline-flex items-center gap-1.5 font-bold">
             <CalendarDays aria-hidden size={16} />{event.year}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[var(--theme-card-muted)]">
-            <MapPin aria-hidden size={16} />{event.location}
-          </span>
+          {event.location && (
+            <span className="inline-flex items-center gap-1.5 text-[var(--theme-card-muted)]">
+              <MapPin aria-hidden size={16} />{event.location}
+            </span>
+          )}
         </div>
       </header>
       {children}
 
-      <footer
-        className="
-          -mx-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[color-mix(in_srgb,currentColor_20%,transparent)]
-          bg-[color-mix(in_srgb,var(--theme-card-ink)_5%,transparent)] px-4 py-3
-          text-[13px] font-semibold text-[var(--theme-card-muted)] sm:-mx-6 sm:px-6 sm:text-sm lg:-mx-8 lg:px-8
-        "
-      >
-        <ul aria-label={t("timeline.labels.technologies")} className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          {technologies.map((technology) => (
-            <li
-              key={technology}
-              className="flex items-center gap-2.5 after:size-[3px] after:rounded-full after:bg-current after:opacity-75 last:after:hidden"
-            >
-              {technology}
-            </li>
-          ))}
-        </ul>
-        {footer}
-      </footer>
+      {(showTechnologies || footer) && (
+        <footer
+          className="
+            -mx-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[color-mix(in_srgb,currentColor_20%,transparent)]
+            bg-[color-mix(in_srgb,var(--theme-card-ink)_5%,transparent)] px-4 py-3
+            text-[13px] font-semibold text-[var(--theme-card-muted)] sm:-mx-6 sm:px-6 sm:text-sm lg:-mx-8 lg:px-8
+          "
+        >
+          {showTechnologies && (
+            <ul aria-label={t("timeline.labels.technologies")} className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              {technologies.map((technology) => (
+                <li
+                  key={technology}
+                  className="flex items-center gap-2.5 after:size-[3px] after:rounded-full after:bg-current after:opacity-75 last:after:hidden"
+                >
+                  {technology}
+                </li>
+              ))}
+            </ul>
+          )}
+          {footer}
+        </footer>
+      )}
     </article>
   );
 }

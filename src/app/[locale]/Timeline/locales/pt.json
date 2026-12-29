@@ -291,6 +291,46 @@
     "more": "Mais sobre a formação",
     "institute": "Conhecer o IFMT"
   },
+  "santander": {
+    "selection": "Selecionado para a <strong>trilha de back-end</strong>",
+    "topics": "Conteúdos e tecnologias do Santander Coders",
+    "frameworks": {
+      "label": "Frameworks",
+      "content": "Spring Framework, Spring Boot e Spring MVC"
+    },
+    "persistence": {
+      "label": "Persistência",
+      "content": "JPA, Hibernate e JDBC"
+    },
+    "architecture": {
+      "label": "Arquitetura",
+      "content": "Princípios SOLID e Design Patterns"
+    },
+    "testing": {
+      "label": "Testes",
+      "content": "JUnit e Mockito"
+    },
+    "build": {
+      "label": "Build",
+      "content": "Maven e Gradle"
+    },
+    "versionControl": {
+      "label": "Versionamento",
+      "content": "Git"
+    },
+    "infrastructure": {
+      "label": "Infraestrutura",
+      "content": "Fundamentos de redes e sistemas distribuídos"
+    }
+  },
+  "influx": {
+    "completion": "Concluí o curso com <strong>nível C1</strong>",
+    "skills": "Habilidades trabalhadas no curso de inglês",
+    "speaking": "Conversação",
+    "listening": "Compreensão oral",
+    "reading": "Leitura",
+    "writing": "Escrita"
+  },
   "events": {
     "0": {
       "year": "2025 – Atual",
@@ -338,26 +378,10 @@
       }
     },
     "1": {
-      "year": "Jul 2024 - Ago 2024",
-      "title": "Santander Coders — Coding Tank",
-      "company": "Ada Tech / Santander",
-      "description": "Selecionado para o programa de profissionalização Back-End Santander Coders, com Java, programação orientada a objetos, padrões de projeto, redes e Git.",
-      "details": {
-        "fullDescription": "Selecionado para participar do programa Santander Coders em parceria com a Ada Tech, uma formação intensiva de profissionalização em desenvolvimento de backend. O programa abordou práticas modernas de desenvolvimento de backend, com foco no ecossistema Java, arquitetura de software e fluxos de desenvolvimento colaborativo.",
-        "responsibilities": [
-          "Formação intensiva em desenvolvimento de backend com Java",
-          "Programação orientada a objetos e padrões de projeto",
-          "Fundamentos de redes e conceitos de sistemas distribuídos",
-          "Versionamento com Git e fluxos de desenvolvimento colaborativo",
-          "Desenvolvimento de projetos de backend aplicando os conceitos aprendidos"
-        ],
-        "achievements": [
-          "Concluí a trilha intensiva de Back-End do Santander Coders",
-          "Fortaleci habilidades de desenvolvimento de backend com Java e programação orientada a objetos",
-          "Apliquei padrões de projeto em exercícios práticos",
-          "Ampliei conhecimentos em redes e arquitetura de sistemas"
-        ]
-      }
+      "year": "Jul 2024 – Ago 2024",
+      "title": "Santander Coders",
+      "company": "Coding Tank · Ada Tech",
+      "description": "Em Java, estudei programação orientada a objetos (POO), Collections, Generics e Stream API."
     },
     "2": {
       "year": "Jan 2022 – Ago 2026",
@@ -418,25 +442,10 @@
       "location": "Primavera do Leste, MT"
     },
     "11": {
-      "year": "2018 - 2021",
-      "title": "Curso de Inglês Avançado",
-      "company": "Escola de Idiomas Influx",
-      "description": "Concluí o curso de inglês avançado, alcançando proficiência C1. Fortaleci habilidades de comunicação para colaboração internacional.",
-      "location": "Brasil",
-      "details": {
-        "fullDescription": "Cursei e concluí o curso intensivo de Inglês Avançado na Escola de Idiomas Influx, alcançando proficiência C1 (avançado). O programa abordou todas as habilidades do idioma, incluindo conversação, escrita, leitura e compreensão oral, com preparação para comunicação profissional e acadêmica em inglês.",
-        "responsibilities": [
-          "Estudo intensivo de gramática, vocabulário e pronúncia do inglês",
-          "Desenvolvimento de habilidades de escrita e comunicação profissional",
-          "Prática de conversação em inglês em situações do cotidiano",
-          "Preparação para comunicação técnica e profissional em inglês"
-        ],
-        "achievements": [
-          "Alcancei proficiência C1 (avançado) em inglês",
-          "Desenvolvi confiança na comunicação profissional em inglês",
-          "Viabilizei minha participação em comunidades e projetos internacionais de tecnologia"
-        ]
-      }
+      "year": "2018 – 2021",
+      "title": "Inglês avançado",
+      "company": "inFlux Escola de Idiomas",
+      "description": "Pratiquei conversação em situações do dia a dia e aprofundei meus estudos de pronúncia, gramática e vocabulário."
     },
     "12": {
       "year": "2021",

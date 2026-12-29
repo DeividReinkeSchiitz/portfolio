@@ -696,6 +696,45 @@ test("IFMT technical training includes the three project sources, robotics award
   }
 });
 
+test("additional training shows the Java curriculum and inFlux skills directly in both languages", async () => {
+  for (const { locale } of LOCALES) {
+    const pt = locale === "pt";
+    const html = await getHtml(`/${locale}/Timeline`);
+    const santander = html.match(/<article\b[^>]*aria-labelledby="santander-coders-title"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    const influx = html.match(/<article\b[^>]*aria-labelledby="influx-title"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(santander && influx, locale);
+    for (const card of [santander, influx]) {
+      assert.match(card, /viewBox="0 0 244 184"/);
+      assert.doesNotMatch(card, /<button\b|<details\b|aria-haspopup|aria-expanded/);
+    }
+
+    const text = (markup: string) => decodeHtml(markup.replace(/<[^>]+>/g, "")).trim();
+    const items = (markup: string) => [...markup.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, row]) => text(row));
+    assert.match(santander, /Santander Coders[\s\S]*Coding Tank · Ada Tech/);
+    assert.match(santander, pt ? /Jul 2024 – Ago 2024/ : /Jul 2024 – Aug 2024/);
+    assert.match(text(santander), pt ? /Selecionado para a trilha de back-end/ : /Selected for the back-end track/);
+    assert.match(santander, pt ? /POO/ : /OOP/);
+    assert.match(santander, /Collections.*Generics.*Stream API/);
+    const topics = items(santander);
+    assert.equal(topics.length, 7);
+    assert.match(topics[0], /Spring Framework.*Spring Boot.*Spring MVC/);
+    assert.match(topics[1], /JPA.*Hibernate.*JDBC/);
+    assert.match(topics[2], /SOLID.*design patterns/i);
+    assert.match(topics[3], /JUnit.*Mockito/);
+    assert.match(topics[4], /Maven.*Gradle/);
+    assert.match(topics[5], /Git/);
+    assert.match(topics[6], pt ? /redes e sistemas distribuídos/ : /networking and distributed systems/);
+
+    assert.match(influx, pt ? /Inglês avançado[\s\S]*inFlux Escola de Idiomas/ : /Advanced English[\s\S]*inFlux Language School/);
+    assert.match(influx, /2018 – 2021/);
+    assert.match(influx, pt ? /nível C1/ : /level C1/);
+    assert.doesNotMatch(influx, /INT6|Fleye|Projects\/|<a\b/);
+    assert.deepEqual(items(influx), pt
+      ? ["Conversação", "Compreensão oral", "Leitura", "Escrita"]
+      : ["Speaking", "Listening", "Reading", "Writing"]);
+  }
+});
+
 test("contact keeps its public destinations and the localized email message", async () => {
   for (const { locale } of LOCALES) {
     const html = await getHtml(`/${locale}/Contact`);

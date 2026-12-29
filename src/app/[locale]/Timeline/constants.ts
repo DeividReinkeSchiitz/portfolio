@@ -24,6 +24,8 @@ export const FLEYE_CORE_TECHNOLOGIES = ["TypeScript", "Node.js", "NestJS", "AWS"
 export const UFMS_EVENT_ID = 2;
 export const IFMT_ENGINEERING_EVENT_ID = 12;
 export const IFMT_TECHNICIAN_EVENT_ID = 10;
+export const SANTANDER_EVENT_ID = 1;
+export const INFLUX_EVENT_ID = 11;
 export const BRBYTE_EVENT_ID = 3;
 export const BRBYTE_CORE_TECHNOLOGIES = ["C", "PostgreSQL", "Linux", "TypeScript", "React", "React Native"];
 export const AZON_EVENT_ID = 5;
@@ -116,32 +118,20 @@ export const timelineData: TimelineEvent[] = [
     },
   },
   {
-    id: 1,
+    id: SANTANDER_EVENT_ID,
     section: "training",
-    year: "Jul 2024 - Aug 2024",
-    title: "Santander Coders — Coding Tank",
-    company: "Ada Tech / Santander",
+    year: "Jul 2024 – Aug 2024",
+    title: "Santander Coders",
+    company: "Coding Tank · Ada Tech",
     description:
-      "Selected for the Santander Coders Back-End professionalization program, covering Java, OOP, Design Patterns, Networking, and Git.",
+      "I studied object-oriented programming (OOP), Collections, Generics, and the Stream API in Java.",
     type: "achievement",
-    technologies: ["Java", "OOP", "Design Patterns", "Git", "Networking"],
-    details: {
-      fullDescription:
-        "Selected to participate in the Santander Coders program in partnership with Ada Tech, an intensive back-end professionalization bootcamp. The program covered modern back-end development practices, with a focus on Java ecosystem, software architecture, and collaborative development workflows.",
-      responsibilities: [
-        "Intensive back-end development training with Java",
-        "Object-Oriented Programming and Design Patterns",
-        "Networking fundamentals and distributed systems concepts",
-        "Git versioning and collaborative development workflows",
-        "Building back-end projects applying learned concepts",
-      ],
-      achievements: [
-        "Successfully completed the intensive Santander Coders Back-End track",
-        "Strengthened back-end development skills with Java and OOP",
-        "Applied design patterns to real-world project exercises",
-        "Expanded knowledge of networking and systems architecture",
-      ],
-    },
+    technologies: [
+      "Java", "OOP", "Collections", "Generics", "Stream API",
+      "Spring Framework", "Spring Boot", "Spring MVC", "JPA", "Hibernate", "JDBC",
+      "SOLID", "Design Patterns", "JUnit", "Mockito", "Maven", "Gradle", "Git",
+      "Networking", "Distributed Systems",
+    ],
   },
   {
     id: UFMS_EVENT_ID,
@@ -321,29 +311,13 @@ export const timelineData: TimelineEvent[] = [
     technologies: ["C++", "Arduino", "Electronics", "Automation"],
   },
   {
-    id: 11,
+    id: INFLUX_EVENT_ID,
     section: "training",
-    year: "2018 - 2021",
-    title: "Advanced English Course",
-    company: "Influx Language School",
+    year: "2018 – 2021",
+    title: "Advanced English",
+    company: "inFlux Language School",
     description:
-      "Completed an advanced English course, reaching C1 proficiency level. Strengthened communication skills for international collaboration.",
+      "I practiced everyday conversation and worked on my pronunciation, grammar, and vocabulary.",
     type: "education",
-    location: "Brazil",
-    details: {
-      fullDescription:
-        "Attended and completed an intensive Advanced English course at Influx Language School, achieving C1 (Advanced) proficiency. The program covered all language skills including speaking, writing, reading, and listening, preparing for professional and academic communication in English.",
-      responsibilities: [
-        "Intensive study of English grammar, vocabulary, and pronunciation",
-        "Developing professional writing and communication skills",
-        "Practicing conversational English for real-world scenarios",
-        "Preparing for technical and professional communication in English",
-      ],
-      achievements: [
-        "Achieved C1 (Advanced) English proficiency level",
-        "Built confidence in professional English communication",
-        "Enabled participation in international tech communities and projects",
-      ],
-    },
   },
 ];
