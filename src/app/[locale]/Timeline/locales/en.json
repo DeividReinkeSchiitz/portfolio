@@ -4,8 +4,6 @@
   },
   "fleye": {
     "summary": "I build NestJS APIs on AWS and mobile apps with React Native. I help make architectural decisions and investigate production issues.",
-    "technologies": "Core technologies",
-    "roleDetails": "More about my role",
     "capela": {
       "context": "Over 350,000 users",
       "contribution": "I implemented reminder rescheduling on AWS and <strong>reduced UI hangs on iOS by 64%</strong>.",
@@ -29,7 +27,35 @@
       "result": "I tested concurrent requests with <strong>Promise.all</strong> and checked the language of each response, even when the responses came back in reverse order."
     }
   },
+  "brbyte": {
+    "summary": "I worked on <strong>Controllr</strong>, a management platform for internet service providers with a <strong>backend written entirely in C</strong>. I also built features for the web, Android and iOS.",
+    "monitoring": {
+      "name": "Network monitoring",
+      "context": "Controllr",
+      "contribution": "I built data pipelines and <strong>real-time dashboards</strong> so teams at internet service providers could monitor their networks.",
+      "question": "How did the data reach the teams?",
+      "answer": "I processed network monitoring data and displayed it on web dashboards using <strong>React and TypeScript</strong>. I also built features for the mobile apps in <strong>React Native</strong>."
+    },
+    "backend": {
+      "name": "Backend in C",
+      "context": "PostgreSQL",
+      "contribution": "I built and maintained <strong>REST APIs in C</strong> that queried PostgreSQL and served data to Controllr’s applications.",
+      "question": "What did I build beyond the APIs?",
+      "answer": "I implemented <strong>data structures in C</strong> to organize and process the platform’s data. I also built and maintained the data pipelines used for network monitoring."
+    },
+    "infrastructure": {
+      "name": "Networks and servers",
+      "context": "Linux",
+      "contribution": "I managed Linux servers and helped provision and troubleshoot <strong>NAS and OLT equipment</strong>.",
+      "question": "What did I do on the providers’ networks?",
+      "answer": "I used SSH and Bash to manage servers. I helped set up new network equipment and investigated faults in devices that were already in service."
+    },
+    "roleTitle": "From the application to the provider’s network",
+    "roleLink": "View responsibilities and technologies"
+  },
   "labels": {
+    "technologies": "Core technologies",
+    "roleDetails": "More about my role",
     "viewDetails": "View details",
     "openDetails": "View details: {{title}} at {{company}}",
     "closeDetails": "Close details",
@@ -151,30 +177,26 @@
       }
     },
     "3": {
-      "year": "Dec 2021 - Aug 2022",
+      "year": "Dec 2021 – Aug 2022",
       "title": "Junior Software Developer",
-      "company": "Brbyte",
-      "description": "Full-stack development for a SaaS platform across web, Android, iOS, and backend services. Managed Linux servers and network infrastructure (NAS, OLT).",
-      "location": "Remote / Campo Grande, Brazil",
+      "company": "BrByte",
+      "description": "I built REST APIs for Controllr, an ISP management platform with a backend written entirely in C. I also worked on network monitoring and the web and mobile apps.",
+      "location": "Remote · Campo Grande",
       "details": {
-        "fullDescription": "Worked as a Software Developer at Brbyte, a company specializing in ISP management solutions. Contributed to full-stack development of their SaaS platform, building web and mobile applications, developing backend services, and supporting network infrastructure including NAS and OLT systems. Gained deep experience with systems programming, data structures, and Linux server administration.",
+        "fullDescription": "I helped make architectural decisions about how the web, Android and iOS apps would connect to the C backend. I also worked with the team to support the providers’ servers and networks.",
         "responsibilities": [
-          "Full-stack development of SaaS web applications with React and TypeScript",
-          "Building and maintaining mobile applications with React Native",
-          "Backend development with Node.js and PostgreSQL",
-          "Systems-level programming in C for performance-critical components",
-          "Linux server administration and network support (NAS, OLT)",
-          "Building and maintaining REST APIs, data pipelines, and real-time dashboards",
-          "Implementing data structures for efficient data handling"
+          "Built and maintained REST APIs in C that queried PostgreSQL.",
+          "Implemented data structures in C to process network data.",
+          "Built web interfaces with React and TypeScript and features for Android and iOS with React Native.",
+          "Managed Linux servers with SSH and Bash and helped provision and troubleshoot NAS and OLT equipment."
         ],
         "achievements": [
-          "Contributed to the full-stack architecture of the company's SaaS platform, connecting web, Android, iOS, and backend capabilities",
-          "Built and maintained REST APIs, data pipelines, and real-time dashboards used in ISP management workflows",
-          "Handled Linux server administration and network infrastructure support across NAS and OLT environments",
-          "Strengthened systems programming skills with C and Linux environments"
+          "Connected monitoring data pipelines to the real-time dashboards used by the providers’ teams.",
+          "Made PostgreSQL data available to Controllr’s applications through the platform’s APIs."
         ],
         "linkLabels": [
-          "Brbyte"
+          "Controllr",
+          "BrByte"
         ]
       }
     },

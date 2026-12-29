@@ -5,7 +5,7 @@ import type { Locale } from "@/services/i18n/types";
 import type { TimelineEventCopy } from "./types";
 import en from "./locales/en.json";
 import pt from "./locales/pt.json";
-import { timelineData } from "./constants";
+import { BRBYTE_EVENT_ID, timelineData } from "./constants";
 import {
   getLocalizedTimelineEvents,
   getTimelineTechnologyLabel,
@@ -45,6 +45,17 @@ test("both languages cover every active event and no commented-out events", () =
 const locales: Locale[] = ["pt", "en"];
 
 for (const locale of locales) {
+  test(`${locale} describes the entire Controllr backend as C in the BrByte role details`, () => {
+    const event = getLocalizedTimelineEvents(locale).find(({ id }) => id === BRBYTE_EVENT_ID);
+    assert.ok(event?.details?.responsibilities);
+    assert.equal(event.company, "BrByte");
+    assert.match(event.description, /Controllr/);
+    assert.match(event.description, locale === "pt" ? /backend inteiramente escrito em C/ : /backend written entirely in C/);
+    assert.ok(event.details.responsibilities.some((item) => /REST.*\bC\b.*PostgreSQL/.test(item)));
+    assert.ok(event.technologies?.includes("C"));
+    assert.doesNotMatch(JSON.stringify(event), /node\.?js/i);
+  });
+
   test(`${locale} preserves event order, metadata, technologies, and public links`, () => {
     const baseline = JSON.stringify(timelineData);
     const localizedEvents = getLocalizedTimelineEvents(locale);

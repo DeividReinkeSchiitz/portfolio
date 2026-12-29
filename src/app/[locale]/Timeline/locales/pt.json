@@ -4,8 +4,6 @@
   },
   "fleye": {
     "summary": "Desenvolvo APIs com NestJS na AWS e aplicativos em React Native. Participo das decisões de arquitetura e investigo falhas em produção.",
-    "technologies": "Principais tecnologias",
-    "roleDetails": "Mais sobre a função",
     "capela": {
       "context": "Mais de 350 mil usuários",
       "contribution": "Implementei o reagendamento de lembretes na AWS. No iOS, reduzi em <strong>64% os travamentos da interface</strong>.",
@@ -29,7 +27,35 @@
       "result": "Testei consultas simultâneas com <strong>Promise.all</strong> e conferi o idioma de cada resposta, inclusive quando elas voltavam em ordem inversa."
     }
   },
+  "brbyte": {
+    "summary": "Trabalhei no <strong>Controllr</strong>, plataforma de gestão para provedores de internet com <strong>backend inteiramente escrito em C</strong>. Também desenvolvi funcionalidades para a web, Android e iOS.",
+    "monitoring": {
+      "name": "Monitoramento de rede",
+      "context": "Controllr",
+      "contribution": "Criei fluxos de dados e <strong>painéis em tempo real</strong> para que as equipes dos provedores pudessem acompanhar a rede.",
+      "question": "Como as informações chegavam às equipes?",
+      "answer": "Trabalhei no processamento dos dados de monitoramento e na apresentação dessas informações nos painéis web, com <strong>React e TypeScript</strong>. Também desenvolvi funcionalidades dos aplicativos móveis em <strong>React Native</strong>."
+    },
+    "backend": {
+      "name": "Backend em C",
+      "context": "PostgreSQL",
+      "contribution": "Desenvolvi e mantive <strong>APIs REST em C</strong> que consultavam o PostgreSQL e disponibilizavam os dados às aplicações do Controllr.",
+      "question": "O que implementei além das APIs?",
+      "answer": "Implementei <strong>estruturas de dados em C</strong> para organizar e processar as informações da plataforma. Também desenvolvi e mantive os fluxos de dados usados no monitoramento da rede."
+    },
+    "infrastructure": {
+      "name": "Redes e servidores",
+      "context": "Linux",
+      "contribution": "Administrei servidores Linux e atuei no provisionamento e diagnóstico de <strong>equipamentos NAS e OLT</strong>.",
+      "question": "Como era o trabalho no ambiente do provedor?",
+      "answer": "Usei SSH e Bash na administração dos servidores. Na rede, ajudei a preparar os equipamentos para entrar em operação e a investigar falhas nos que já estavam em uso."
+    },
+    "roleTitle": "Da aplicação à rede do provedor",
+    "roleLink": "Ver responsabilidades e tecnologias"
+  },
   "labels": {
+    "technologies": "Principais tecnologias",
+    "roleDetails": "Mais sobre a função",
     "viewDetails": "Ver detalhes",
     "openDetails": "Ver detalhes: {{title}} em {{company}}",
     "closeDetails": "Fechar detalhes",
@@ -151,30 +177,26 @@
       }
     },
     "3": {
-      "year": "Dez 2021 - Ago 2022",
+      "year": "Dez 2021 – Ago 2022",
       "title": "Desenvolvedor de Software Júnior",
-      "company": "Brbyte",
-      "description": "Desenvolvimento full stack de uma plataforma SaaS para web, Android, iOS e serviços de backend. Administração de servidores Linux e infraestrutura de rede (NAS, OLT).",
-      "location": "Remoto / Campo Grande, Brasil",
+      "company": "BrByte",
+      "description": "Desenvolvi APIs REST no Controllr, plataforma de gestão para provedores de internet com backend inteiramente escrito em C. Também trabalhei no monitoramento da rede e nas aplicações web e móveis.",
+      "location": "Remoto · Campo Grande",
       "details": {
-        "fullDescription": "Atuei como Desenvolvedor de Software na Brbyte, empresa especializada em soluções de gestão para provedores de internet. Contribuí para o desenvolvimento full stack da plataforma SaaS, construindo aplicações web e móveis, desenvolvendo serviços de backend e dando suporte à infraestrutura de rede, incluindo sistemas NAS e OLT. Aprofundei a experiência em programação de sistemas, estruturas de dados e administração de servidores Linux.",
+        "fullDescription": "Participei das decisões de arquitetura que conectavam o backend em C à versão web e aos aplicativos para Android e iOS. Também trabalhei com a equipe no suporte aos servidores e à rede dos provedores.",
         "responsibilities": [
-          "Desenvolvimento full stack de aplicações web SaaS com React e TypeScript",
-          "Desenvolvimento e manutenção de aplicativos móveis com React Native",
-          "Desenvolvimento de backend com Node.js e PostgreSQL",
-          "Programação de sistemas em C para componentes críticos de desempenho",
-          "Administração de servidores Linux e suporte de redes (NAS, OLT)",
-          "Desenvolvimento e manutenção de APIs REST, pipelines de dados e painéis em tempo real",
-          "Implementação de estruturas de dados para processamento eficiente"
+          "Desenvolvi e mantive APIs REST em C com consultas ao PostgreSQL.",
+          "Implementei estruturas de dados em C para processar informações da rede.",
+          "Desenvolvi interfaces web em React e TypeScript e funcionalidades para Android e iOS em React Native.",
+          "Administrei servidores Linux com SSH e Bash e ajudei a provisionar e diagnosticar equipamentos NAS e OLT."
         ],
         "achievements": [
-          "Contribuí para a arquitetura full stack da plataforma SaaS da empresa, conectando recursos web, Android, iOS e backend",
-          "Desenvolvi e mantive APIs REST, pipelines de dados e painéis em tempo real usados na gestão de provedores de internet",
-          "Atuei na administração de servidores Linux e no suporte à infraestrutura de rede em ambientes NAS e OLT",
-          "Fortaleci habilidades de programação de sistemas com C e ambientes Linux"
+          "Conectei os fluxos de dados do monitoramento aos painéis em tempo real usados pelas equipes dos provedores.",
+          "Disponibilizei dados do PostgreSQL para as aplicações do Controllr por meio das APIs da plataforma."
         ],
         "linkLabels": [
-          "Brbyte"
+          "Controllr",
+          "BrByte"
         ]
       }
     },

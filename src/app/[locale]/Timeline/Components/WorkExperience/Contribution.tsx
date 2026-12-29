@@ -1,16 +1,31 @@
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { Trans } from "react-i18next";
-import CaseStudyCover from "@/app/components/CaseStudyCover";
 import { useTranslation } from "@/services/i18n";
-import type { FleyeProject } from "../../fleye";
 
-interface ProjectContributionProps {
-  project: FleyeProject;
+interface ContributionProps {
+  detailsId: string;
+  name: string;
+  context: string;
+  color: string;
+  cover: ReactNode;
+  summary: ReactNode;
+  question: string;
+  children: ReactNode;
+  href?: string;
 }
 
-export default function ProjectContribution({ project }: ProjectContributionProps) {
+export default function Contribution({
+  detailsId,
+  name,
+  context,
+  color,
+  cover,
+  summary,
+  question,
+  children,
+  href,
+}: ContributionProps) {
   // Translation
   const { t } = useTranslation();
 
@@ -18,8 +33,6 @@ export default function ProjectContribution({ project }: ProjectContributionProp
   const [expanded, setExpanded] = useState(false);
 
   // Derived/Memoized
-  const { id, name, href, color } = project;
-  const detailsId = `fleye-${id}`;
   const theme = { "--project-color": color } as CSSProperties;
 
   // Render
@@ -30,13 +43,11 @@ export default function ProjectContribution({ project }: ProjectContributionProp
     >
       <div
         className="
-          relative grid grid-cols-[clamp(76px,23vw,106px)_minmax(0,1fr)] items-center gap-x-3 gap-y-2
+          relative grid grid-cols-[clamp(68px,23vw,106px)_minmax(0,1fr)] items-center gap-x-3 gap-y-2
           sm:grid-cols-[clamp(112px,18vw,158px)_minmax(0,1fr)] sm:gap-x-5 sm:gap-y-1.5 sm:pr-9 lg:gap-x-6
         "
       >
-        <div className="sm:row-span-3">
-          <CaseStudyCover project={project} variant="thumbnail" />
-        </div>
+        <div className={href ? "sm:row-span-3" : "sm:row-span-2"}>{cover}</div>
         <h3 className="sm:self-end">
           <button
             type="button"
@@ -51,14 +62,14 @@ export default function ProjectContribution({ project }: ProjectContributionProp
             <span className="flex flex-col gap-x-3 gap-y-0.5 sm:flex-row sm:flex-wrap sm:items-baseline">
               <span
                 className="
-                  text-lg font-bold leading-tight tracking-tight decoration-[var(--project-color)] decoration-2
+                  text-base min-[400px]:text-lg font-bold leading-tight tracking-tight decoration-[var(--project-color)] decoration-2
                   underline-offset-4 group-hover:underline group-aria-expanded:underline sm:text-xl lg:text-[22px]
                 "
               >
                 {name}
               </span>
               <span className="text-xs font-medium leading-snug text-[var(--theme-card-muted)] sm:text-sm">
-                {t(`timeline.fleye.${id}.context`)}
+                {context}
               </span>
             </span>
             <ChevronDown
@@ -70,23 +81,25 @@ export default function ProjectContribution({ project }: ProjectContributionProp
         <p
           className="
             col-span-full mt-1 text-pretty text-sm leading-normal text-[var(--theme-card-muted)]
-            sm:col-start-2 sm:mt-0 sm:text-base [&_strong]:text-[var(--theme-card-ink)]
+            sm:col-start-2 sm:mt-0 sm:self-start sm:text-base [&_strong]:text-[var(--theme-card-ink)]
           "
         >
-          <Trans i18nKey={`timeline.fleye.${id}.contribution`} />
+          {summary}
         </p>
-        <Link
-          href={href}
-          aria-label={t("projects.labels.caseStudyFor", { name })}
-          className="
-            relative col-span-full -my-2 inline-flex min-h-11 scroll-mt-28 items-center gap-1.5 justify-self-start
-            text-sm font-bold underline decoration-[var(--project-color)] decoration-2 underline-offset-4
-            hover:decoration-current sm:col-start-2 sm:self-start
-          "
-        >
-          {t("projects.labels.caseStudy")}
-          <ArrowUpRight size={16} aria-hidden />
-        </Link>
+        {href && (
+          <Link
+            href={href}
+            aria-label={t("projects.labels.caseStudyFor", { name })}
+            className="
+              relative col-span-full -my-2 inline-flex min-h-11 scroll-mt-28 items-center gap-1.5 justify-self-start
+              text-sm font-bold underline decoration-[var(--project-color)] decoration-2 underline-offset-4
+              hover:decoration-current sm:col-start-2 sm:self-start
+            "
+          >
+            {t("projects.labels.caseStudy")}
+            <ArrowUpRight size={16} aria-hidden />
+          </Link>
+        )}
       </div>
 
       <div
@@ -97,10 +110,8 @@ export default function ProjectContribution({ project }: ProjectContributionProp
           text-[var(--theme-card-muted)] sm:pl-5 sm:text-[15px] [&_strong]:text-[var(--theme-card-ink)]
         "
       >
-        <h4 className="text-base font-bold text-[var(--theme-card-ink)]">{t(`timeline.fleye.${id}.question`)}</h4>
-        <p>{t(`timeline.fleye.${id}.decision`)}</p>
-        <p><Trans i18nKey={`timeline.fleye.${id}.result`} /></p>
-        {id === "capela" && <p><Trans i18nKey="timeline.fleye.capela.volume" /></p>}
+        <h4 className="text-base font-bold text-[var(--theme-card-ink)]">{question}</h4>
+        {children}
       </div>
     </section>
   );

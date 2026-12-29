@@ -21,6 +21,8 @@ export const technologyColors: Record<string, string> = colors;
 
 export const FLEYE_EVENT_ID = 0;
 export const FLEYE_CORE_TECHNOLOGIES = ["TypeScript", "Node.js", "NestJS", "AWS", "MongoDB", "React Native"];
+export const BRBYTE_EVENT_ID = 3;
+export const BRBYTE_CORE_TECHNOLOGIES = ["C", "PostgreSQL", "Linux", "TypeScript", "React", "React Native"];
 
 export const timelineData: TimelineEvent[] = [
   {
@@ -230,49 +232,43 @@ export const timelineData: TimelineEvent[] = [
     },
   },
   {
-    id: 3,
-    year: "Dec 2021 - Aug 2022",
+    id: BRBYTE_EVENT_ID,
+    year: "Dec 2021 – Aug 2022",
     title: "Junior Software Developer",
-    company: "Brbyte",
+    company: "BrByte",
     description:
-      "Full-stack development for a SaaS platform across web, Android, iOS, and backend services. Managed Linux servers and network infrastructure (NAS, OLT).",
+      "I built REST APIs for Controllr, an ISP management platform with a backend written entirely in C. I also worked on network monitoring and the web and mobile apps.",
     type: "work",
     technologies: [
-      "TypeScript",
-      "JavaScript",
-      "C",
-      "PostgreSQL",
-      "React",
-      "React Native",
-      "Linux Server",
+      ...BRBYTE_CORE_TECHNOLOGIES,
       "Data Structures",
+      "JavaScript",
       "SSH",
       "Bash",
+      "NAS",
       "ONU",
       "OLT",
       "Docker",
       "Git/GitHub",
     ],
-    location: "Remote / Campo Grande, Brazil",
+    location: "Remote · Campo Grande",
     details: {
       fullDescription:
-        "Worked as a Software Developer at Brbyte, a company specializing in ISP management solutions. Contributed to full-stack development of their SaaS platform, building web and mobile applications, developing backend services, and supporting network infrastructure including NAS and OLT systems. Gained deep experience with systems programming, data structures, and Linux server administration.",
+        "I helped make architectural decisions about how the web, Android and iOS apps would connect to the C backend. I also worked with the team to support the providers’ servers and networks.",
       responsibilities: [
-        "Full-stack development of SaaS web applications with React and TypeScript",
-        "Building and maintaining mobile applications with React Native",
-        "Backend development with Node.js and PostgreSQL",
-        "Systems-level programming in C for performance-critical components",
-        "Linux server administration and network support (NAS, OLT)",
-        "Building and maintaining REST APIs, data pipelines, and real-time dashboards",
-        "Implementing data structures for efficient data handling",
+        "Built and maintained REST APIs in C that queried PostgreSQL.",
+        "Implemented data structures in C to process network data.",
+        "Built web interfaces with React and TypeScript and features for Android and iOS with React Native.",
+        "Managed Linux servers with SSH and Bash and helped provision and troubleshoot NAS and OLT equipment.",
       ],
       achievements: [
-        "Contributed to the full-stack architecture of the company's SaaS platform, connecting web, Android, iOS, and backend capabilities",
-        "Built and maintained REST APIs, data pipelines, and real-time dashboards used in ISP management workflows",
-        "Handled Linux server administration and network infrastructure support across NAS and OLT environments",
-        "Strengthened systems programming skills with C and Linux environments",
+        "Connected monitoring data pipelines to the real-time dashboards used by the providers’ teams.",
+        "Made PostgreSQL data available to Controllr’s applications through the platform’s APIs.",
       ],
-      links: [{ label: "Brbyte", url: "https://software.brbyte.com/" }],
+      links: [
+        { label: "Controllr", url: "https://controllr.brbyte.com/" },
+        { label: "BrByte", url: "https://software.brbyte.com/" },
+      ],
     },
   },
   {

@@ -520,6 +520,41 @@ test("experience pairs each Fleye contribution with its localized case study and
   }
 });
 
+test("BrByte shows three localized contributions, the C backend and the role details", async () => {
+  for (const { locale } of LOCALES) {
+    const html = await getHtml(`/${locale}/Timeline`);
+    const card = html.match(/<article\b[^>]*aria-labelledby="brbyte-title"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(card && card.includes("BrByte"), locale);
+    assert.ok(card.includes(locale === "pt" ? "Desenvolvedor de Software Júnior" : "Junior Software Developer"));
+    assert.ok(card.includes(locale === "pt" ? "backend inteiramente escrito em C" : "backend written entirely in C"));
+    assert.doesNotMatch(card, /node\.?js/i);
+
+    const contributions = [
+      [locale === "pt" ? "Monitoramento de rede" : "Network monitoring", "Controllr", "React Native"],
+      [locale === "pt" ? "Backend em C" : "Backend in C", "PostgreSQL", locale === "pt" ? "estruturas de dados em C" : "data structures in C"],
+      [locale === "pt" ? "Redes e servidores" : "Networks and servers", "Linux", "SSH"],
+    ];
+    const rows = [...card.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)];
+    assert.equal(rows.length, contributions.length);
+    for (const [index, [title, context, detail]] of contributions.entries()) {
+      const row = rows[index][1];
+      assert.ok(row.includes(title), title);
+      assert.ok(row.includes(context), title);
+      const button = row.match(/<button\b[^>]*>/)?.[0];
+      const panel = row.match(/<div\b[^>]*\bid="brbyte-[^"]+"[^>]*>/)?.[0];
+      assert.ok(button && panel && panel.includes("hidden"), title);
+      assert.equal(getAttribute(button, "aria-expanded"), "false");
+      assert.equal(getAttribute(button, "aria-controls"), getAttribute(panel, "id"));
+      assert.ok(row.slice(row.indexOf(panel)).includes(detail), title);
+    }
+    const footer = card.split("<footer")[1];
+    const technologies = [...footer.matchAll(/<li\b[^>]*>([^<]+)<\/li>/g)].map((match) => match[1]);
+    assert.deepEqual(technologies, ["C", "PostgreSQL", "Linux", "TypeScript", "React", "React Native"]);
+    assert.ok(footer.includes(locale === "pt" ? "Mais sobre a função" : "More about my role"));
+    assert.ok(footer.includes('aria-haspopup="dialog"'));
+  }
+});
+
 test("contact keeps its public destinations and the localized email message", async () => {
   for (const { locale } of LOCALES) {
     const html = await getHtml(`/${locale}/Contact`);
