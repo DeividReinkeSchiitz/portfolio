@@ -50,10 +50,35 @@
       "question": "What did I do on the providers’ networks?",
       "answer": "I used SSH and Bash to manage servers. I helped set up new network equipment and investigated faults in devices that were already in service."
     },
-    "roleTitle": "From the application to the provider’s network",
-    "roleLink": "View responsibilities and technologies"
+    "roleTitle": "From the application to the provider’s network"
+  },
+  "azon": {
+    "summary": "I delivered <strong>more than 10 websites and projects</strong> for local businesses. I handled every stage, from the first conversation with each client to launch.",
+    "websites": {
+      "name": "Business websites",
+      "context": "WordPress",
+      "contribution": "I designed pages in <strong>Figma</strong> and built websites in <strong>WordPress</strong> to showcase each business and its services.",
+      "question": "How did I decide what to include on each site?",
+      "answer": "I talked to each client about what visitors needed to find. That guided how I organized the content and planned the navigation between pages."
+    },
+    "applications": {
+      "name": "Custom applications",
+      "context": "Full stack",
+      "contribution": "For more complex applications, including internal tools, I built the <strong>frontend in React</strong> and the <strong>backend in Node.js</strong>.",
+      "question": "What changed when a team needed an internal tool?",
+      "answer": "I needed to understand how the team worked to decide what users could do on each screen and which rules the server should enforce. When an application needed real-time updates, I used <strong>Firebase’s NoSQL database</strong> to keep the data in sync."
+    },
+    "hosting": {
+      "name": "Deployment and hosting",
+      "context": "cPanel and Firebase",
+      "contribution": "I set up <strong>production environments</strong> and deployed clients’ websites and applications.",
+      "question": "What did I do after launch?",
+      "answer": "I managed hosting with <strong>cPanel and Firebase</strong> and continued to maintain clients’ WordPress sites and internal tools."
+    },
+    "roleTitle": "My first role as a developer"
   },
   "labels": {
+    "roleLink": "View responsibilities and technologies",
     "technologies": "Core technologies",
     "roleDetails": "More about my role",
     "viewDetails": "View details",
@@ -222,27 +247,22 @@
       }
     },
     "5": {
-      "year": "Jan 2020 - Apr 2021",
+      "year": "Jan 2020 – Apr 2021",
       "title": "Web Developer",
       "company": "Azon",
-      "description": "Full-stack web development, project planning, and hosting management for local businesses. Built and delivered more than 10 websites and projects with React, Node.js, WordPress, and Firebase.",
+      "description": "I built business websites in WordPress for local clients. For more complex applications, including internal tools, I used React for the frontend and Node.js for the backend.",
       "location": "Primavera do Leste, Brazil",
       "details": {
-        "fullDescription": "First professional role as a Web Developer at Azon. Took on end-to-end responsibility for project planning, full-stack development, and hosting management. Built web applications using modern JavaScript technologies, managed WordPress sites, and handled server infrastructure through cPanel and Firebase.",
+        "fullDescription": "At Azon, I worked directly with clients to define the scope of each project. Alongside development, I planned deliveries and handled hosting and maintenance after launch.",
         "responsibilities": [
-          "Full-stack web development using HTML, CSS, JavaScript/TypeScript",
-          "Building interactive web applications with React and Node.js",
-          "Managing hosting infrastructure with cPanel and Firebase",
-          "UI/UX design and prototyping with Figma",
-          "WordPress development and site management",
-          "Project planning and execution from concept to delivery"
+          "Planned navigation and created prototypes in Figma before building business websites in WordPress.",
+          "For more complex applications, I built the frontend in React and the backend in Node.js.",
+          "Used Firebase’s NoSQL database to synchronize data in real time.",
+          "Set up and managed hosting with cPanel and Firebase."
         ],
         "achievements": [
-          "Delivered more than 10 websites and projects from planning to production for local-business clients",
-          "Owned client delivery end to end, from requirements and interface planning through hosting configuration and launch",
-          "Built and managed full hosting infrastructure for client applications",
-          "Gained hands-on experience with Firebase for real-time NoSQL databases",
-          "Developed strong project management and client communication skills"
+          "Delivered more than 10 websites and projects for local businesses, from gathering requirements to launch.",
+          "Built and maintained internal tools tailored to the way each client’s team worked."
         ]
       }
     },

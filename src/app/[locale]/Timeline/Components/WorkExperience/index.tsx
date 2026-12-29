@@ -10,7 +10,7 @@ export interface ExperienceProps {
 }
 
 interface WorkExperienceProps extends ExperienceProps {
-  employer: "fleye" | "brbyte";
+  employer: "fleye" | "brbyte" | "azon";
   technologies: string[];
   children: ReactNode;
   roleSummary?: { title: string; linkLabel: string };

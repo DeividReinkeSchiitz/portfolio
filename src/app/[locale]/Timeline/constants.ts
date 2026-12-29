@@ -23,6 +23,8 @@ export const FLEYE_EVENT_ID = 0;
 export const FLEYE_CORE_TECHNOLOGIES = ["TypeScript", "Node.js", "NestJS", "AWS", "MongoDB", "React Native"];
 export const BRBYTE_EVENT_ID = 3;
 export const BRBYTE_CORE_TECHNOLOGIES = ["C", "PostgreSQL", "Linux", "TypeScript", "React", "React Native"];
+export const AZON_EVENT_ID = 5;
+export const AZON_CORE_TECHNOLOGIES = ["React", "Node.js", "TypeScript", "WordPress", "Firebase", "Figma"];
 
 export const timelineData: TimelineEvent[] = [
   {
@@ -272,42 +274,27 @@ export const timelineData: TimelineEvent[] = [
     },
   },
   {
-    id: 5,
-    year: "Jan 2020 - Apr 2021",
+    id: AZON_EVENT_ID,
+    year: "Jan 2020 – Apr 2021",
     title: "Web Developer",
     company: "Azon",
     description:
-      "Full-stack web development, project planning, and hosting management for local businesses. Built and delivered more than 10 websites and projects with React, Node.js, WordPress, and Firebase.",
+      "I built business websites in WordPress for local clients. For more complex applications, including internal tools, I used React for the frontend and Node.js for the backend.",
     type: "work",
-    technologies: [
-      "HTML/CSS",
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Node.js",
-      "WordPress",
-      "cPanel",
-      "Firebase",
-      "Figma",
-    ],
+    technologies: [...AZON_CORE_TECHNOLOGIES, "HTML/CSS", "JavaScript", "cPanel"],
     location: "Primavera do Leste, Brazil",
     details: {
       fullDescription:
-        "First professional role as a Web Developer at Azon. Took on end-to-end responsibility for project planning, full-stack development, and hosting management. Built web applications using modern JavaScript technologies, managed WordPress sites, and handled server infrastructure through cPanel and Firebase.",
+        "At Azon, I worked directly with clients to define the scope of each project. Alongside development, I planned deliveries and handled hosting and maintenance after launch.",
       responsibilities: [
-        "Full-stack web development using HTML, CSS, JavaScript/TypeScript",
-        "Building interactive web applications with React and Node.js",
-        "Managing hosting infrastructure with cPanel and Firebase",
-        "UI/UX design and prototyping with Figma",
-        "WordPress development and site management",
-        "Project planning and execution from concept to delivery",
+        "Planned navigation and created prototypes in Figma before building business websites in WordPress.",
+        "For more complex applications, I built the frontend in React and the backend in Node.js.",
+        "Used Firebase’s NoSQL database to synchronize data in real time.",
+        "Set up and managed hosting with cPanel and Firebase.",
       ],
       achievements: [
-        "Delivered more than 10 websites and projects from planning to production for local-business clients",
-        "Owned client delivery end to end, from requirements and interface planning through hosting configuration and launch",
-        "Built and managed full hosting infrastructure for client applications",
-        "Gained hands-on experience with Firebase for real-time NoSQL databases",
-        "Developed strong project management and client communication skills",
+        "Delivered more than 10 websites and projects for local businesses, from gathering requirements to launch.",
+        "Built and maintained internal tools tailored to the way each client’s team worked.",
       ],
     },
   },

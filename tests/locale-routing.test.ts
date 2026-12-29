@@ -520,6 +520,36 @@ test("experience pairs each Fleye contribution with its localized case study and
   }
 });
 
+function checkIllustratedExperience(
+  card: string,
+  locale: Locale,
+  contributions: [title: string, context: string, detail: string][],
+  technologies: string[],
+) {
+  const rows = [...card.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)];
+  assert.equal(rows.length, contributions.length);
+  const summaries = rows.map(([, row], index) => {
+    const [title, context, detail] = contributions[index];
+    const button = row.match(/<button\b[^>]*>/)?.[0];
+    const panel = row.match(/<div\b[^>]*\bid="[^"]+"[^>]*>/)?.[0];
+    assert.ok(button && panel && panel.includes("hidden"), title);
+    assert.equal(getAttribute(button, "aria-expanded"), "false");
+    assert.equal(getAttribute(button, "aria-controls"), getAttribute(panel, "id"));
+    assert.ok(row.slice(row.indexOf(panel)).includes(detail), title);
+
+    const summary = row.slice(0, row.indexOf(panel));
+    assert.ok(summary.includes(title) && summary.includes(context), title);
+    return summary.replace(/<[^>]+>/g, "");
+  });
+  const footer = card.split("<footer")[1];
+  const stack = [...footer.matchAll(/<li\b[^>]*>([^<]+)<\/li>/g)].map((match) => match[1]);
+  assert.deepEqual(stack, technologies);
+  assert.ok(footer.includes(locale === "pt" ? "Mais sobre a função" : "More about my role"));
+  assert.ok(footer.includes(locale === "pt" ? "Ver responsabilidades e tecnologias" : "View responsibilities and technologies"));
+  assert.ok(footer.includes('aria-haspopup="dialog"'));
+  return summaries;
+}
+
 test("BrByte shows three localized contributions, the C backend and the role details", async () => {
   for (const { locale } of LOCALES) {
     const html = await getHtml(`/${locale}/Timeline`);
@@ -529,29 +559,34 @@ test("BrByte shows three localized contributions, the C backend and the role det
     assert.ok(card.includes(locale === "pt" ? "backend inteiramente escrito em C" : "backend written entirely in C"));
     assert.doesNotMatch(card, /node\.?js/i);
 
-    const contributions = [
+    checkIllustratedExperience(card, locale, [
       [locale === "pt" ? "Monitoramento de rede" : "Network monitoring", "Controllr", "React Native"],
       [locale === "pt" ? "Backend em C" : "Backend in C", "PostgreSQL", locale === "pt" ? "estruturas de dados em C" : "data structures in C"],
       [locale === "pt" ? "Redes e servidores" : "Networks and servers", "Linux", "SSH"],
-    ];
-    const rows = [...card.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)];
-    assert.equal(rows.length, contributions.length);
-    for (const [index, [title, context, detail]] of contributions.entries()) {
-      const row = rows[index][1];
-      assert.ok(row.includes(title), title);
-      assert.ok(row.includes(context), title);
-      const button = row.match(/<button\b[^>]*>/)?.[0];
-      const panel = row.match(/<div\b[^>]*\bid="brbyte-[^"]+"[^>]*>/)?.[0];
-      assert.ok(button && panel && panel.includes("hidden"), title);
-      assert.equal(getAttribute(button, "aria-expanded"), "false");
-      assert.equal(getAttribute(button, "aria-controls"), getAttribute(panel, "id"));
-      assert.ok(row.slice(row.indexOf(panel)).includes(detail), title);
-    }
-    const footer = card.split("<footer")[1];
-    const technologies = [...footer.matchAll(/<li\b[^>]*>([^<]+)<\/li>/g)].map((match) => match[1]);
-    assert.deepEqual(technologies, ["C", "PostgreSQL", "Linux", "TypeScript", "React", "React Native"]);
-    assert.ok(footer.includes(locale === "pt" ? "Mais sobre a função" : "More about my role"));
-    assert.ok(footer.includes('aria-haspopup="dialog"'));
+    ], ["C", "PostgreSQL", "Linux", "TypeScript", "React", "React Native"]);
+  }
+});
+
+test("Azon distinguishes WordPress sites from more complex React and Node.js applications before expansion", async () => {
+  for (const { locale } of LOCALES) {
+    const html = await getHtml(`/${locale}/Timeline`);
+    const card = html.match(/<article\b[^>]*aria-labelledby="azon-title"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(card && card.includes("Azon"), locale);
+    assert.ok(card.includes(locale === "pt" ? "Jan 2020 – Abr 2021" : "Jan 2020 – Apr 2021"));
+    assert.ok(card.includes(locale === "pt" ? "Desenvolvedor Web" : "Web Developer"));
+    assert.ok(card.includes(locale === "pt" ? "mais de 10 sites e projetos" : "more than 10 websites and projects"));
+
+    const [websites, applications] = checkIllustratedExperience(card, locale, [
+      [locale === "pt" ? "Sites institucionais" : "Business websites", "WordPress", locale === "pt" ? "navegação" : "navigation"],
+      [locale === "pt" ? "Aplicações sob medida" : "Custom applications", "Full stack", "NoSQL"],
+      [locale === "pt" ? "Publicação e hospedagem" : "Deployment and hosting", "cPanel", "Firebase"],
+    ], ["React", "Node.js", "TypeScript", "WordPress", "Firebase", "Figma"]);
+    assert.match(websites, /Figma.*WordPress/);
+    assert.doesNotMatch(websites, /React|Node\.js/);
+    assert.match(applications, locale === "pt"
+      ? /aplicações mais complexas.*interface em React.*backend em Node\.js/
+      : /more complex applications.*frontend in React.*backend in Node\.js/);
+    assert.doesNotMatch(applications, /WordPress/);
   }
 });
 

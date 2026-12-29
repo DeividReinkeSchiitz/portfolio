@@ -4,13 +4,13 @@ import { useState } from "react";
 import { LayoutGroup } from "framer-motion";
 import PageHeader from "@/app/components/PageHeader";
 import { useTranslation } from "@/services/i18n";
-import BrByteExperience from "../BrByteExperience";
 import TimelineCard from "../Card";
 import FleyeExperience from "../FleyeExperience";
+import IllustratedExperience from "../IllustratedExperience";
 import TimelineDot from "../TimelineCard/Components/TimelineDot";
 import TimelineFooter from "../TimelineFooter";
 import TimelineDetailModal from "../TimelineDetailModal";
-import { BRBYTE_EVENT_ID, FLEYE_EVENT_ID, TIMELINE_HEADER_ICONS } from "../../constants";
+import { AZON_EVENT_ID, BRBYTE_EVENT_ID, FLEYE_EVENT_ID, TIMELINE_HEADER_ICONS } from "../../constants";
 import type { TimelineEvent } from "../../types";
 import { getLocalizedTimelineEvents, getTypeColors } from "../../utils";
 import type { TimelineContentProps } from "./types";
@@ -35,7 +35,9 @@ function TimelineContent({ locale, fleyeProjects }: TimelineContentProps) {
       case FLEYE_EVENT_ID:
         return <FleyeExperience event={event} projects={fleyeProjects} onOpenDetails={handleOpenDetails} />;
       case BRBYTE_EVENT_ID:
-        return <BrByteExperience event={event} onOpenDetails={handleOpenDetails} />;
+        return <IllustratedExperience employer="brbyte" event={event} onOpenDetails={handleOpenDetails} />;
+      case AZON_EVENT_ID:
+        return <IllustratedExperience employer="azon" event={event} onOpenDetails={handleOpenDetails} />;
       default:
         return <TimelineCard event={event} onOpenDetails={handleOpenDetails} />;
     }

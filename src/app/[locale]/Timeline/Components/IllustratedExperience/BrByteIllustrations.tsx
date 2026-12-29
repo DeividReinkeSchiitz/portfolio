@@ -1,31 +1,8 @@
-import type { ReactNode } from "react";
-
-interface IllustrationProps {
-  background: string;
-  children: ReactNode;
-}
-
-function Illustration({ background, children }: IllustrationProps) {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 244 184"
-      className="block w-full rounded-[9px] border border-[var(--theme-card-ink)] text-[#122539] shadow-[2px_2px_0_var(--theme-card-ink)] sm:rounded-xl"
-      style={{ backgroundColor: background }}
-      stroke="currentColor"
-      strokeWidth="3.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      fill="none"
-    >
-      {children}
-    </svg>
-  );
-}
+import Illustration from "./Illustration";
 
 export function MonitoringIllustration() {
   return (
-    <Illustration background="#579cc3">
+    <Illustration ink="#122539" background="#579cc3">
       <g transform="translate(18 24)">
         <rect x="4" y="5" width="184" height="126" rx="11" fill="currentColor" />
         <rect width="184" height="126" rx="11" fill="#fff9ed" />
@@ -59,7 +36,7 @@ export function MonitoringIllustration() {
 
 export function BackendIllustration() {
   return (
-    <Illustration background="#396999">
+    <Illustration ink="#122539" background="#396999">
       <g transform="translate(22 25)">
         <rect x="4" y="6" width="150" height="112" rx="10" fill="currentColor" />
         <rect width="150" height="112" rx="10" fill="#183049" />
@@ -96,7 +73,7 @@ export function BackendIllustration() {
 
 export function InfrastructureIllustration() {
   return (
-    <Illustration background="#368393">
+    <Illustration ink="#122539" background="#368393">
       <g transform="translate(92 16) rotate(4 62 47)">
         <rect x="3" y="4" width="126" height="86" rx="8" fill="currentColor" />
         <rect width="126" height="86" rx="8" fill="#183049" />

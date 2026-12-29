@@ -50,10 +50,35 @@
       "question": "Como era o trabalho no ambiente do provedor?",
       "answer": "Usei SSH e Bash na administração dos servidores. Na rede, ajudei a preparar os equipamentos para entrar em operação e a investigar falhas nos que já estavam em uso."
     },
-    "roleTitle": "Da aplicação à rede do provedor",
-    "roleLink": "Ver responsabilidades e tecnologias"
+    "roleTitle": "Da aplicação à rede do provedor"
+  },
+  "azon": {
+    "summary": "Entreguei <strong>mais de 10 sites e projetos</strong> para empresas locais. Cuidei de cada etapa, da primeira conversa com o cliente à publicação.",
+    "websites": {
+      "name": "Sites institucionais",
+      "context": "WordPress",
+      "contribution": "Para apresentar as empresas e seus serviços, desenhei as páginas no <strong>Figma</strong> e desenvolvi os sites em <strong>WordPress</strong>.",
+      "question": "Como eu definia o que entrava no site?",
+      "answer": "Conversei com cada cliente para identificar o que os visitantes precisavam encontrar. Com base nisso, organizei o conteúdo e planejei a navegação entre as páginas."
+    },
+    "applications": {
+      "name": "Aplicações sob medida",
+      "context": "Full stack",
+      "contribution": "Nas aplicações mais complexas, como as ferramentas internas, desenvolvi a <strong>interface em React</strong> e o <strong>backend em Node.js</strong>.",
+      "question": "O que mudava quando a equipe precisava de uma ferramenta interna?",
+      "answer": "Eu precisava entender como a equipe trabalhava para definir o que cada tela deveria permitir e quais regras o servidor deveria aplicar. Quando a aplicação exigia atualizações em tempo real, usei o <strong>banco de dados NoSQL do Firebase</strong> para sincronizar os dados."
+    },
+    "hosting": {
+      "name": "Publicação e hospedagem",
+      "context": "cPanel e Firebase",
+      "contribution": "Configurei os <strong>ambientes de produção</strong> e coloquei os sites e as aplicações dos clientes no ar.",
+      "question": "O que eu fazia depois da publicação?",
+      "answer": "Administrei a hospedagem com <strong>cPanel e Firebase</strong> e continuei dando manutenção aos sites em WordPress e às ferramentas internas das empresas."
+    },
+    "roleTitle": "Minha primeira experiência como desenvolvedor"
   },
   "labels": {
+    "roleLink": "Ver responsabilidades e tecnologias",
     "technologies": "Principais tecnologias",
     "roleDetails": "Mais sobre a função",
     "viewDetails": "Ver detalhes",
@@ -222,27 +247,22 @@
       }
     },
     "5": {
-      "year": "Jan 2020 - Abr 2021",
+      "year": "Jan 2020 – Abr 2021",
       "title": "Desenvolvedor Web",
       "company": "Azon",
-      "description": "Desenvolvimento web full stack, planejamento de projetos e gestão de hospedagem para empresas locais. Construí e entreguei mais de 10 sites e projetos com React, Node.js, WordPress e Firebase.",
-      "location": "Primavera do Leste, Brasil",
+      "description": "Desenvolvi sites institucionais em WordPress para empresas locais. Nas aplicações mais complexas, como as ferramentas internas, usei React na interface e Node.js no backend.",
+      "location": "Primavera do Leste, MT",
       "details": {
-        "fullDescription": "Primeira atuação profissional como Desenvolvedor Web na Azon. Assumi a responsabilidade de ponta a ponta pelo planejamento de projetos, desenvolvimento full stack e gestão de hospedagem. Desenvolvi aplicações web com tecnologias JavaScript modernas, gerenciei sites WordPress e cuidei da infraestrutura de servidores com cPanel e Firebase.",
+        "fullDescription": "Na Azon, eu conversava diretamente com os clientes para definir o escopo de cada projeto. Além de programar, planejava as entregas e cuidava da hospedagem e da manutenção depois da publicação.",
         "responsibilities": [
-          "Desenvolvimento web full stack com HTML, CSS e JavaScript/TypeScript",
-          "Desenvolvimento de aplicações web interativas com React e Node.js",
-          "Gestão de infraestrutura de hospedagem com cPanel e Firebase",
-          "Design de interfaces e experiência do usuário e prototipação com Figma",
-          "Desenvolvimento em WordPress e gestão de sites",
-          "Planejamento e execução de projetos, da concepção à entrega"
+          "Planejei a navegação e criei protótipos no Figma antes de desenvolver os sites institucionais em WordPress.",
+          "Nas aplicações mais complexas, desenvolvi a interface em React e o backend em Node.js.",
+          "Usei o banco de dados NoSQL do Firebase para sincronizar dados em tempo real.",
+          "Configurei e administrei a hospedagem com cPanel e Firebase."
         ],
         "achievements": [
-          "Entreguei mais de 10 sites e projetos, do planejamento à produção, para clientes de empresas locais",
-          "Conduzi entregas de ponta a ponta, dos requisitos e planejamento de interfaces à configuração de hospedagem e lançamento",
-          "Construí e gerenciei toda a infraestrutura de hospedagem das aplicações de clientes",
-          "Adquiri experiência prática com bancos de dados NoSQL em tempo real no Firebase",
-          "Desenvolvi habilidades de gestão de projetos e comunicação com clientes"
+          "Entreguei mais de 10 sites e projetos para empresas locais, desde o levantamento de requisitos até a publicação.",
+          "Desenvolvi e mantive ferramentas internas de acordo com a rotina das equipes dos clientes."
         ]
       }
     },

@@ -5,7 +5,7 @@ import type { Locale } from "@/services/i18n/types";
 import type { TimelineEventCopy } from "./types";
 import en from "./locales/en.json";
 import pt from "./locales/pt.json";
-import { BRBYTE_EVENT_ID, timelineData } from "./constants";
+import { AZON_EVENT_ID, BRBYTE_EVENT_ID, timelineData } from "./constants";
 import {
   getLocalizedTimelineEvents,
   getTimelineTechnologyLabel,
@@ -54,6 +54,20 @@ for (const locale of locales) {
     assert.ok(event.details.responsibilities.some((item) => /REST.*\bC\b.*PostgreSQL/.test(item)));
     assert.ok(event.technologies?.includes("C"));
     assert.doesNotMatch(JSON.stringify(event), /node\.?js/i);
+  });
+
+  test(`${locale} separates Azon's WordPress sites from its React and Node.js applications in role details`, () => {
+    const event = getLocalizedTimelineEvents(locale).find(({ id }) => id === AZON_EVENT_ID);
+    assert.ok(event?.details?.responsibilities);
+    assert.equal(event.company, "Azon");
+    const websites = locale === "pt" ? /sites institucionais.*WordPress/ : /business websites.*WordPress/;
+    const applications = locale === "pt"
+      ? /aplicações mais complexas.*React.*Node\.js/
+      : /more complex applications.*React.*Node\.js/;
+    for (const pattern of [websites, applications]) {
+      assert.match(event.description, pattern);
+      assert.ok(event.details.responsibilities.some((item) => pattern.test(item)));
+    }
   });
 
   test(`${locale} preserves event order, metadata, technologies, and public links`, () => {
