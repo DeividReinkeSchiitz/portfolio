@@ -1,6 +1,8 @@
 {
   "page": {
-    "title": "Professional <span>experience</span>"
+    "title": "Professional <span>experience</span>",
+    "education": "Academic <strong>background</strong>",
+    "training": "Additional <strong>training</strong>"
   },
   "fleye": {
     "summary": "I build NestJS APIs on AWS and mobile apps with React Native. I help make architectural decisions and investigate production issues.",
@@ -76,6 +78,101 @@
       "answer": "I managed hosting with <strong>cPanel and Firebase</strong> and continued to maintain clients’ WordPress sites and internal tools."
     },
     "roleTitle": "My first role as a developer"
+  },
+  "ufms": {
+    "rank": "Ranked <strong>1st</strong> in the UFMS entrance exam",
+    "scholarship": "PIBIC scholarship recipient",
+    "integra2026": {
+      "venue": "Integra UFMS 2026",
+      "name": "Resource-constrained shortest paths",
+      "summary": "At LEXA, I studied the <strong>shortest path problem with resource constraints (SPPRC)</strong> on directed graphs. The goal was to minimize path cost while staying within each resource limit.",
+      "link": "View the poster session",
+      "title": "The shortest path problem with resource constraints",
+      "byline": "Deivid Reinke Schutz · Abstract and poster · Session 10, booth 135",
+      "description": "In a dynamic programming labeling algorithm, each partial path has a label that records its accumulated cost and a vector of resource usage. Two paths reaching the same vertex can lead to different decisions about which arcs to explore next.",
+      "funding": "I presented this research at Integra UFMS as a <strong>PIBIC</strong> scholarship recipient, with support from <strong>FUNDECT</strong> and supervision by Professor Edna Ayako Hoshino."
+    },
+    "sbpo": {
+      "venue": "SBPO 2026",
+      "name": "Multiphase dynamic programming for the SPPRC",
+      "summary": "I proposed a heuristic to <strong>prioritize label extensions</strong> and relax dominance tests within each partition of the solution space.",
+      "link": "Read the SBPO abstract",
+      "title": "Heuristics based on partitioning the space of solutions to the least path problem with resource constraint in multiphase algorithms",
+      "byline": "Deivid Reinke Schutz and Edna A. Hoshino · Abstract and poster",
+      "description": "I investigated the computational cost of label extension and local search in the multiphase algorithm. Limiting the number of labels per vertex reduces the work per phase but can eliminate promising paths."
+    },
+    "integra2025": {
+      "venue": "Integra UFMS 2025",
+      "name": "Matheuristics for course assignment",
+      "summary": "We combined <strong>Large Neighborhood Search</strong> (LNS) and integer programming to reoptimize course assignments for faculty selected by subject expertise and teaching load.",
+      "link": "Read the published abstract · p. 829",
+      "title": "Matheuristics for the course assignment problem",
+      "byline": "Deivid Reinke Schutz and Jhonathan Duarte Barreto · Abstract and poster",
+      "description": "We started with a feasible solution and fixed most assignments. The subproblem allowed us to redistribute courses among selected instructors. We validated any improvements in the main model."
+    },
+    "thesis": {
+      "venue": "Undergraduate thesis · UFMS 2026",
+      "context": "Combinatorial optimization",
+      "name": "A primal heuristic in C for SCIP",
+      "summary": "I extended my PIVIC research by integrating LNS into SCIP’s <strong>branch-and-bound</strong> algorithm. I compared four methods across <strong>43 course assignment instances</strong>.",
+      "link": "Read the thesis in the UFMS repository",
+      "title": "A matheuristic approach based on Large Neighborhood Search for the course assignment problem",
+      "byline": "Deivid Reinke Schutz · Supervised by Edna Ayako Hoshino",
+      "description": "<strong>FACOM/UFMS</strong> uses the solution to assign courses to faculty. I formulated the problem as a <strong>binary integer linear program</strong>. The objective balances instructor preferences and subject expertise. Constraints cover every course and enforce teaching load limits.",
+      "approach": "I implemented a <strong>fix-and-optimize</strong> strategy in SCIP. Starting from the incumbent solution, I selected variables based on instructor versatility and reoptimized the neighborhood by solving a mixed-integer subproblem (sub-MIP)."
+    },
+    "route": {
+      "title": "Minimum cost from A to D",
+      "caption": "Illustrative example · Time available",
+      "graph": "The route via B costs R$ 8 and takes 14 minutes. The route via C costs R$ 12 and takes 9 minutes.",
+      "viaC": "The route via B costs less but exceeds the time limit by 4 minutes.",
+      "viaB": "With 15 minutes available, both routes are feasible. Going via B saves R$ 4."
+    },
+    "labels": {
+      "title": "Which labels should we keep exploring?",
+      "caption": "Illustrative example · Same vertex and partition",
+      "dominance": "Dominance",
+      "cap": "Up to 2 labels",
+      "label": "Label",
+      "cost": "Cost",
+      "time": "Time",
+      "decision": "Decision",
+      "keep": "Keep",
+      "drop": "Discard",
+      "exactResult": "B dominates D because it costs less and takes less time. A, B and C offer different combinations of cost and time.",
+      "cappedResult": "Keeping only the two cheapest labels discards C, the fastest. If the next leg takes longer, we could lose the only feasible solution."
+    },
+    "tree": {
+      "title": "Search tree size",
+      "caption": "Two results from Integra UFMS 2025 · Node count",
+      "synthetic": "One synthetic test",
+      "real": "Real-world instance",
+      "reduction": "{{percentage}}% fewer nodes",
+      "finding": "The reduction varied by instance. The time spent building and solving subproblems could offset the benefit of exploring fewer nodes."
+    },
+    "comparison": {
+      "title": "Comparing four methods",
+      "caption": "Thesis experiments · 400 s time limit per instance",
+      "real": "Real case",
+      "all": "43 instances",
+      "realSample": "224 courses and 61 instructors",
+      "allSamples": "42 synthetic instances and one real instance",
+      "method": "Method",
+      "baseline": "Pure B&B",
+      "time": "Time (s)",
+      "meanTime": "Mean time (s)",
+      "gap": "Gap (%)",
+      "meanGap": "Mean gap (%)",
+      "optimal": "Optimal",
+      "realFinding": "Both LNS and pure branch-and-bound proved optimality. In this instance, LNS finished <strong>2.93 s earlier</strong>. Both GRASP variants reached the time limit.",
+      "allFinding": "Across all instances, pure branch-and-bound had the lowest mean time and mean gap. GRASP|LNS left <strong>54.9% fewer open nodes</strong> than the exact method."
+    },
+    "more": "More about my degree",
+    "degree": "Bachelor’s degree in Computer Science",
+    "lab": "Explore LEXA at FACOM",
+    "vm": "Virtual machine in C",
+    "vmDescription": "I implemented a Unix-inspired virtual machine and wrote its tests and documentation.",
+    "code": "View code on GitHub"
   },
   "labels": {
     "roleLink": "View responsibilities and technologies",
@@ -171,35 +268,11 @@
       }
     },
     "2": {
-      "year": "Jan 2022 - Aug 2026",
+      "year": "Jan 2022 – Aug 2026",
       "title": "Computer Science",
-      "company": "Federal University of Mato Grosso do Sul (UFMS)",
-      "description": "Bachelor's degree in Computer Science at FACOM. Deepened knowledge in algorithms, data structures, software engineering, and distributed systems. Conducted undergraduate research on resource-constrained shortest paths using multiphase dynamic programming, with an abstract published at SBPO 2026 and in-person poster presentations at SBPO 2026 and Integra UFMS 2026. Research and institutional affiliation ended in August 2026.",
-      "location": "Campo Grande, Brazil",
-      "details": {
-        "fullDescription": "Completed a Bachelor's degree in Computer Science at FACOM — UFMS, one of the leading public universities in Brazil. The program provided a rigorous foundation in theoretical and applied computer science, covering areas from algorithms and data structures to systems programming, networking, and software architecture. Studied resource-constrained shortest paths. Proposed and analyzed strategies for prioritizing partial paths and dominance criteria for pruning states in multiphase dynamic programming, under the supervision of Edna Ayako Hoshino. The research concluded in August 2026 with Fundect support (TO 1702/2025). Abstract published at SBPO 2026 and posters presented in person at SBPO 2026 and Integra UFMS 2026. Institutional affiliation with UFMS ended in August 2026.",
-        "responsibilities": [
-          "Core coursework in algorithms, data structures, operating systems, and computer networks",
-          "Software engineering projects applying design patterns and agile methodologies",
-          "Systems programming with C/C++ including virtual machines and low-level development",
-          "Database design and management with PostgreSQL and Oracle",
-          "Collaborative projects involving full-stack web and mobile development"
-        ],
-        "achievements": [
-          "Ranked 1st in the UFMS entrance examination and participated in LEXA (Algorithmic Experimentation Laboratory)",
-          "Built a Unix-like virtual machine system in C with full documentation and testing",
-          "Developed multiple full-stack applications as part of coursework and personal projects",
-          "Gained hands-on experience with cloud platforms, DevOps practices, and Linux servers",
-          "Applied theoretical knowledge to real-world SaaS and embedded system projects",
-          "Published an undergraduate research abstract on resource-constrained shortest paths at SBPO 2026 and presented posters in person at SBPO 2026 and Integra UFMS 2026"
-        ],
-        "linkLabels": [
-          "UFMS",
-          "LEXA: Algorithmic Experimentation Laboratory",
-          "SBPO 2026: Research Abstract",
-          "FACOM"
-        ]
-      }
+      "company": "Federal University of Mato Grosso do Sul",
+      "description": "I graduated from FACOM/UFMS in August 2026. During my degree, I worked with the Algorithmic Experimentation Laboratory (LEXA) and studied data structures, operating systems and computer networks.",
+      "location": "Campo Grande, MS, Brazil"
     },
     "3": {
       "year": "Dec 2021 – Aug 2022",
@@ -222,27 +295,6 @@
         "linkLabels": [
           "Controllr",
           "BrByte"
-        ]
-      }
-    },
-    "4": {
-      "year": "2022 - 2026",
-      "title": "Undergraduate Thesis",
-      "company": "Federal University of Mato Grosso do Sul (UFMS)",
-      "description": "Implemented a Large Neighborhood Search matheuristic in C, integrated with SCIP and integer programming, to assign courses to faculty. The solution is used by FACOM/UFMS. Evaluated exact and heuristic methods on synthetic and real instances.",
-      "location": "Campo Grande, Brazil",
-      "details": {
-        "fullDescription": "Developed an undergraduate thesis at UFMS in combinatorial optimization applied to course assignment. Designed and implemented a Large Neighborhood Search (LNS) matheuristic in C for assigning courses to faculty, integrating SCIP and integer programming. The solution is used by FACOM/UFMS. Evaluated the exact method, GRASP (Greedy Randomized Adaptive Search Procedure), LNS, and the GRASP|LNS hybrid on synthetic and real instances.",
-        "responsibilities": [
-          "Designing and implementing a Large Neighborhood Search (LNS) matheuristic for assigning courses to faculty",
-          "Developing destroy-and-repair operators tailored to the Course Discipline Allocation Problem",
-          "Integrating exact solving within the LNS framework to improve solution quality",
-          "Comparing the exact method, GRASP, LNS, and GRASP|LNS on synthetic and real course-assignment instances"
-        ],
-        "achievements": [
-          "Implemented an LNS matheuristic in C with SCIP and integer-programming subproblems; the solution is used by FACOM/UFMS",
-          "Applied combinatorial optimization techniques to a real-world course-assignment problem",
-          "Gained deep expertise in metaheuristics, mathematical programming, and algorithm design"
         ]
       }
     },
@@ -324,24 +376,6 @@
       "details": {
         "fullDescription": "Studied Control and Automation Engineering at IFMT's Primavera do Leste campus in 2021. The program was not completed: enrollment was discontinued to pursue a Bachelor's degree in Computer Science at UFMS. Ranked 2nd in the admission process based on high-school grades."
       }
-    },
-    "13": {
-      "year": "2025",
-      "title": "Matheuristics for Course Assignment",
-      "company": "Federal University of Mato Grosso do Sul (UFMS)",
-      "description": "Conducted research with fellow student Jhonathan Duarte Barreto under the supervision of Edna Ayako Hoshino. An abstract was published in the Integra UFMS 2025 proceedings, page 829, and presented in person as a poster.",
-      "location": "Campo Grande, Brazil",
-      "details": {
-        "fullDescription": "Research on a Large Neighborhood Search matheuristic integrated with an integer-programming solver for course assignment, conducted in 2025 with Jhonathan Duarte Barreto under the supervision of Edna Ayako Hoshino. The published abstract reports computational evaluation and discusses the limitations of reducing the search tree when subproblem overhead offsets time gains.",
-        "achievements": [
-          "Coauthored 'Matheurísticas para o problema da alocação de disciplinas' with Jhonathan Duarte Barreto",
-          "Published in Integra UFMS: anais 2025, page 829, ISSN 2675-5904",
-          "Presented the work in person as a poster at Integra UFMS 2025"
-        ],
-        "linkLabels": [
-          "Integra UFMS 2025: Published Abstract, p. 829"
-        ]
-      }
     }
   },
   "technologyLabels": {
@@ -352,6 +386,7 @@
     "Linux Server": "Linux Server",
     "Data Structures": "Data Structures",
     "Combinatorial Optimization": "Combinatorial Optimization",
-    "Integer Programming": "Integer Programming"
+    "Integer Programming": "Integer Programming",
+    "Graphs": "Graphs"
   }
 }

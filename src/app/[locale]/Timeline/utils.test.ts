@@ -5,7 +5,7 @@ import type { Locale } from "@/services/i18n/types";
 import type { TimelineEventCopy } from "./types";
 import en from "./locales/en.json";
 import pt from "./locales/pt.json";
-import { AZON_EVENT_ID, BRBYTE_EVENT_ID, timelineData } from "./constants";
+import { AZON_EVENT_ID, BRBYTE_EVENT_ID, UFMS_EVENT_ID, timelineData } from "./constants";
 import {
   getLocalizedTimelineEvents,
   getTimelineTechnologyLabel,
@@ -37,9 +37,16 @@ test("Timeline resources have matching UI, event, and detail keys", () => {
 test("both languages cover every active event and no commented-out events", () => {
   const eventIds = timelineData.map((event) => String(event.id)).sort();
 
-  assert.equal(eventIds.length, 10);
+  assert.equal(eventIds.length, 8);
   assert.deepEqual(Object.keys(pt.events).sort(), eventIds);
   assert.deepEqual(Object.keys(en.events).sort(), eventIds);
+});
+
+test("UFMS groups the degree, publications and thesis without duplicate events", () => {
+  const degrees = timelineData.filter(({ company }) => company === "Federal University of Mato Grosso do Sul");
+  assert.deepEqual(degrees.map(({ id, section }) => [id, section]), [[UFMS_EVENT_ID, "education"]]);
+  const facts = (copy: typeof pt.ufms) => JSON.stringify(copy).match(/\d+(?:[.,]\d+)?/g)?.map((n) => n.replace(",", ".")).sort();
+  assert.deepEqual(facts(pt.ufms), facts(en.ufms));
 });
 
 const locales: Locale[] = ["pt", "en"];

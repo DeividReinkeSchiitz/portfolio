@@ -1,5 +1,6 @@
 export interface TimelineEvent {
   id: number;
+  section: "professional" | "education" | "training";
   year: string;
   title: string;
   company: string;

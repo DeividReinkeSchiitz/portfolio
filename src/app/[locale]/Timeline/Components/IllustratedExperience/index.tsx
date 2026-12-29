@@ -2,7 +2,7 @@ import { Trans } from "react-i18next";
 import { useTranslation } from "@/services/i18n";
 import { AZON_CORE_TECHNOLOGIES, BRBYTE_CORE_TECHNOLOGIES } from "../../constants";
 import WorkExperience, { type ExperienceProps } from "../WorkExperience";
-import Contribution from "../WorkExperience/Contribution";
+import Contribution from "../ExperienceCard/Contribution";
 import { ApplicationIllustration, HostingIllustration, WebsiteIllustration } from "./AzonIllustrations";
 import { BackendIllustration, InfrastructureIllustration, MonitoringIllustration } from "./BrByteIllustrations";
 
@@ -59,7 +59,7 @@ export default function IllustratedExperience({ employer, event, onOpenDetails }
           color={color}
           cover={<Illustration />}
           summary={<Trans i18nKey={`timeline.${topic}.contribution`} />}
-          question={t(`timeline.${topic}.question`)}
+          detailTitle={t(`timeline.${topic}.question`)}
         >
           <p><Trans i18nKey={`timeline.${topic}.answer`} /></p>
         </Contribution>

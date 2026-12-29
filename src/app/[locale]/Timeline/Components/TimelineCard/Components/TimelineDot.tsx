@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useTranslation } from "@/services/i18n";
-import { TIMELINE_EVENT_ICONS } from "../../../constants";
+import { TIMELINE_EVENT_ICONS, UFMS_EVENT_ID } from "../../../constants";
 import type { TimelineEvent, TypeColors } from "../../../types";
 
 interface TimelineDotProps {
@@ -21,6 +21,9 @@ const TimelineDot = ({
 
   // Derived/Memorized
   const EventIcon = TIMELINE_EVENT_ICONS[type];
+  const background = eventId === UFMS_EVENT_ID
+    ? "bg-[#90d4e7]"
+    : type === "work" ? "bg-[var(--theme-accent)]" : colors.tailwind;
 
   // Render
   return (
@@ -31,7 +34,7 @@ const TimelineDot = ({
         pointer-events-none absolute left-[18px] top-[18px] z-10 grid size-9 place-items-center
         rounded-full border-2 border-[var(--theme-border)] shadow-[2px_2px_0_var(--theme-shadow)]
         sm:left-0 sm:top-6 sm:size-11 lg:size-[52px]
-        ${type === "work" ? "bg-[var(--theme-accent)]" : colors.tailwind}
+        ${background}
       `}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
     >

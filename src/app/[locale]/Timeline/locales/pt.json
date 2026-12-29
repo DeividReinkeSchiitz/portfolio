@@ -1,6 +1,8 @@
 {
   "page": {
-    "title": "Experiência <span>profissional</span>"
+    "title": "Experiência <span>profissional</span>",
+    "education": "Formação <strong>acadêmica</strong>",
+    "training": "Formação <strong>complementar</strong>"
   },
   "fleye": {
     "summary": "Desenvolvo APIs com NestJS na AWS e aplicativos em React Native. Participo das decisões de arquitetura e investigo falhas em produção.",
@@ -76,6 +78,101 @@
       "answer": "Administrei a hospedagem com <strong>cPanel e Firebase</strong> e continuei dando manutenção aos sites em WordPress e às ferramentas internas das empresas."
     },
     "roleTitle": "Minha primeira experiência como desenvolvedor"
+  },
+  "ufms": {
+    "rank": "<strong>1º lugar</strong> no vestibular da UFMS",
+    "scholarship": "Bolsista PIBIC",
+    "integra2026": {
+      "venue": "Integra UFMS 2026",
+      "name": "Caminho mínimo com restrição de recursos",
+      "summary": "No LEXA, estudei o <strong>SPPRC</strong> em grafos orientados. O objetivo era minimizar o custo do caminho sem exceder os limites de consumo de cada recurso.",
+      "link": "Ver sessão do pôster",
+      "title": "O problema de caminho mínimo com restrição de recursos",
+      "byline": "Deivid Reinke Schutz · Resumo e pôster · Sessão 10, estande 135",
+      "description": "Na programação dinâmica por rotulagem, cada caminho parcial gera um rótulo com seu custo acumulado e um vetor de consumo de recursos. Dois caminhos que chegam ao mesmo vértice podem exigir decisões diferentes nas próximas extensões.",
+      "funding": "Apresentei a pesquisa no Integra UFMS como bolsista do <strong>PIBIC</strong>, com apoio da <strong>FUNDECT</strong> e orientação da professora Edna Ayako Hoshino."
+    },
+    "sbpo": {
+      "venue": "SBPO 2026",
+      "name": "Programação dinâmica multifásica para o SPPRC",
+      "summary": "Propus uma heurística para <strong>priorizar a extensão de rótulos</strong> e relaxar os testes de dominância em cada partição do espaço de soluções.",
+      "link": "Ler resumo nos anais do SBPO",
+      "title": "Heurística baseada na partição do espaço de soluções para o problema do caminho mínimo com restrição de recursos em algoritmos multifásicos",
+      "byline": "Deivid Reinke Schutz e Edna A. Hoshino · Resumo e pôster",
+      "description": "Investiguei o custo computacional da extensão de rótulos e da busca local no algoritmo multifásico. Limitar o número de rótulos por vértice reduz o trabalho por fase, mas pode descartar caminhos ainda promissores."
+    },
+    "integra2025": {
+      "venue": "Integra UFMS 2025",
+      "name": "Matheurísticas para alocação de disciplinas",
+      "summary": "Combinamos <strong>Large Neighborhood Search</strong> (LNS) e programação inteira para reotimizar as atribuições de docentes selecionados por afinidade e carga horária.",
+      "link": "Ler resumo nos anais · p. 829",
+      "title": "Matheurísticas para o problema da alocação de disciplinas",
+      "byline": "Deivid Reinke Schutz e Jhonathan Duarte Barreto · Resumo e pôster",
+      "description": "Partimos de uma solução viável e fixamos a maior parte das atribuições. O subproblema permitia redistribuir as disciplinas entre os professores selecionados. Validamos as melhorias no modelo principal."
+    },
+    "thesis": {
+      "venue": "TCC · UFMS 2026",
+      "context": "Otimização combinatória",
+      "name": "Heurística primal em C para o SCIP",
+      "summary": "Aprofundei o trabalho do PIVIC ao integrar a LNS ao <strong>Branch-and-Bound</strong> do SCIP. Comparei quatro métodos em <strong>43 instâncias</strong> de distribuição de disciplinas.",
+      "link": "Ler TCC no repositório da UFMS",
+      "title": "Uma abordagem matheurística baseada em Large Neighborhood Search para o problema da distribuição de disciplinas",
+      "byline": "Deivid Reinke Schutz · Orientação de Edna Ayako Hoshino",
+      "description": "A <strong>FACOM/UFMS</strong> usa a solução para distribuir disciplinas entre professores. Modelei o problema com <strong>programação linear inteira binária</strong>. A função objetivo combina preferências docentes e compatibilidade de área. As restrições garantem a cobertura das disciplinas e os limites de carga horária.",
+      "approach": "Implementei uma estratégia <strong>fix-and-optimize</strong> no SCIP. A partir da solução incumbente, selecionei variáveis pela versatilidade dos docentes e reotimizei a vizinhança em um subproblema inteiro misto (sub-MIP)."
+    },
+    "route": {
+      "title": "Menor custo de A até D",
+      "caption": "Exemplo didático · Tempo disponível",
+      "graph": "Por B, o percurso custa R$ 8 e leva 14 minutos. Por C, custa R$ 12 e leva 9 minutos.",
+      "viaC": "A rota por B custa menos, mas excede o limite em 4 minutos.",
+      "viaB": "Com 15 minutos disponíveis, as duas rotas são viáveis. Passar por B economiza R$ 4."
+    },
+    "labels": {
+      "title": "Quais rótulos continuar explorando?",
+      "caption": "Exemplo didático · Mesmo vértice e mesma partição",
+      "dominance": "Dominância",
+      "cap": "Até 2 rótulos",
+      "label": "Rótulo",
+      "cost": "Custo",
+      "time": "Tempo",
+      "decision": "Decisão",
+      "keep": "Manter",
+      "drop": "Descartar",
+      "exactResult": "B domina D porque custa menos e consome menos tempo. A, B e C oferecem combinações distintas de custo e tempo.",
+      "cappedResult": "Ao manter só os dois rótulos de menor custo, descartamos C, o mais rápido. Se o próximo trecho exigir mais tempo, podemos perder a única solução viável."
+    },
+    "tree": {
+      "title": "Tamanho da árvore de busca",
+      "caption": "Dois resultados do Integra UFMS 2025 · Número de nós",
+      "synthetic": "Um teste sintético",
+      "real": "Instância real",
+      "reduction": "{{percentage}}% menos nós",
+      "finding": "A redução variou conforme a instância. O tempo gasto na construção e na resolução dos subproblemas podia anular o ganho de explorar menos nós."
+    },
+    "comparison": {
+      "title": "Comparação de quatro métodos",
+      "caption": "Experimentos do TCC · Limite de 400 s por instância",
+      "real": "Caso real",
+      "all": "43 instâncias",
+      "realSample": "224 disciplinas e 61 professores",
+      "allSamples": "42 instâncias sintéticas e uma real",
+      "method": "Método",
+      "baseline": "B&B puro",
+      "time": "Tempo (s)",
+      "meanTime": "Tempo médio (s)",
+      "gap": "Gap (%)",
+      "meanGap": "Gap médio (%)",
+      "optimal": "Ótimos",
+      "realFinding": "A LNS e o Branch-and-Bound puro provaram a otimalidade. Nesta instância, a LNS terminou <strong>2,93 s antes</strong>. As duas variantes com GRASP atingiram o limite de tempo.",
+      "allFinding": "No conjunto completo, o Branch-and-Bound puro obteve o menor tempo médio e o menor gap médio. A variante GRASP|LNS deixou <strong>54,9% menos nós em aberto</strong> que o método exato."
+    },
+    "more": "Mais sobre a formação",
+    "degree": "Bacharelado em Ciência da Computação",
+    "lab": "Conhecer o LEXA na FACOM",
+    "vm": "Máquina virtual em C",
+    "vmDescription": "Implementei uma máquina virtual inspirada no Unix e escrevi os testes e a documentação do projeto.",
+    "code": "Ver código no GitHub"
   },
   "labels": {
     "roleLink": "Ver responsabilidades e tecnologias",
@@ -171,35 +268,11 @@
       }
     },
     "2": {
-      "year": "Jan 2022 - Ago 2026",
+      "year": "Jan 2022 – Ago 2026",
       "title": "Ciência da Computação",
-      "company": "Universidade Federal de Mato Grosso do Sul (UFMS)",
-      "description": "Bacharelado em Ciência da Computação na FACOM. Aprofundei conhecimentos em algoritmos, estruturas de dados, engenharia de software e sistemas distribuídos. Realizei iniciação científica sobre caminhos mínimos com restrições de recursos usando programação dinâmica multifásica, com resumo publicado no SBPO 2026 e apresentações presenciais de pôsteres no SBPO 2026 e no Integra UFMS 2026. A pesquisa e o vínculo institucional terminaram em agosto de 2026.",
-      "location": "Campo Grande, Brasil",
-      "details": {
-        "fullDescription": "Concluí o bacharelado em Ciência da Computação na FACOM — UFMS, uma das principais universidades públicas do Brasil. A formação ofereceu uma base rigorosa em computação teórica e aplicada, de algoritmos e estruturas de dados a programação de sistemas, redes e arquitetura de software. Estudei caminhos mínimos com restrições de recursos. Propus e analisei estratégias para priorização de caminhos parciais e critérios de dominância para poda de estados em programação dinâmica multifásica, sob orientação de Edna Ayako Hoshino. A pesquisa foi concluída em agosto de 2026 com apoio da Fundect (TO 1702/2025). O resumo foi publicado no SBPO 2026, e os pôsteres foram apresentados presencialmente no SBPO 2026 e no Integra UFMS 2026. O vínculo institucional com a UFMS terminou em agosto de 2026.",
-        "responsibilities": [
-          "Disciplinas fundamentais de algoritmos, estruturas de dados, sistemas operacionais e redes de computadores",
-          "Projetos de engenharia de software com aplicação de padrões de projeto e metodologias ágeis",
-          "Programação de sistemas em C/C++, incluindo máquinas virtuais e desenvolvimento de baixo nível",
-          "Modelagem e gestão de bancos de dados com PostgreSQL e Oracle",
-          "Projetos colaborativos de desenvolvimento full stack para web e dispositivos móveis"
-        ],
-        "achievements": [
-          "Alcancei o 1º lugar no vestibular da UFMS e participei do LEXA (Laboratório de Experimentação em Algoritmos)",
-          "Construí um sistema de máquina virtual semelhante ao Unix em C, com documentação e testes completos",
-          "Desenvolvi diversas aplicações full stack em disciplinas e projetos pessoais",
-          "Adquiri experiência prática com plataformas de nuvem, práticas de DevOps e servidores Linux",
-          "Apliquei conhecimentos teóricos a projetos de SaaS e sistemas embarcados",
-          "Publiquei um resumo de iniciação científica sobre caminhos mínimos com restrições de recursos no SBPO 2026 e apresentei pôsteres presencialmente no SBPO 2026 e no Integra UFMS 2026"
-        ],
-        "linkLabels": [
-          "UFMS",
-          "LEXA: Laboratório de Experimentação em Algoritmos",
-          "SBPO 2026: Resumo da pesquisa",
-          "FACOM"
-        ]
-      }
+      "company": "Universidade Federal de Mato Grosso do Sul",
+      "description": "Concluí o bacharelado na Faculdade de Computação da UFMS em agosto de 2026. Durante o curso, participei do Laboratório de Experimentação Algorítmica (LEXA) e estudei estruturas de dados, sistemas operacionais e redes de computadores.",
+      "location": "Campo Grande, MS"
     },
     "3": {
       "year": "Dez 2021 – Ago 2022",
@@ -222,27 +295,6 @@
         "linkLabels": [
           "Controllr",
           "BrByte"
-        ]
-      }
-    },
-    "4": {
-      "year": "2022 - 2026",
-      "title": "Trabalho de Conclusão de Curso",
-      "company": "Universidade Federal de Mato Grosso do Sul (UFMS)",
-      "description": "Implementei uma matheurística Large Neighborhood Search em C, integrada ao SCIP e à programação inteira, para alocar disciplinas a professores. A solução é utilizada pela FACOM/UFMS. Avaliei métodos exatos e heurísticos em instâncias sintéticas e reais.",
-      "location": "Campo Grande, Brasil",
-      "details": {
-        "fullDescription": "Desenvolvi um trabalho de conclusão de curso na UFMS sobre otimização combinatória aplicada à alocação de disciplinas. Projetei e implementei uma matheurística Large Neighborhood Search (LNS) em C para alocar disciplinas a professores, integrando SCIP e programação inteira. A solução é utilizada pela FACOM/UFMS. Avaliei o método exato, GRASP (Greedy Randomized Adaptive Search Procedure), LNS e o híbrido GRASP|LNS em instâncias sintéticas e reais.",
-        "responsibilities": [
-          "Projeto e implementação de uma matheurística Large Neighborhood Search (LNS) para alocação de disciplinas a professores",
-          "Desenvolvimento de operadores de destruição e reparação adaptados ao problema de alocação de disciplinas",
-          "Integração de resolução exata à estrutura LNS para melhorar a qualidade das soluções",
-          "Comparação do método exato, GRASP, LNS e GRASP|LNS em instâncias sintéticas e reais de alocação de disciplinas"
-        ],
-        "achievements": [
-          "Implementei uma matheurística LNS em C com SCIP e subproblemas de programação inteira; a solução é utilizada pela FACOM/UFMS",
-          "Apliquei técnicas de otimização combinatória a um problema real de alocação de disciplinas",
-          "Aprofundei conhecimentos em metaheurísticas, programação matemática e projeto de algoritmos"
         ]
       }
     },
@@ -324,24 +376,6 @@
       "details": {
         "fullDescription": "Cursei Engenharia de Controle e Automação no campus Primavera do Leste do IFMT em 2021. O curso não foi concluído: interrompi a matrícula para cursar o bacharelado em Ciência da Computação na UFMS. Alcancei o 2º lugar no processo seletivo baseado nas notas do ensino médio."
       }
-    },
-    "13": {
-      "year": "2025",
-      "title": "Matheurísticas para Alocação de Disciplinas",
-      "company": "Universidade Federal de Mato Grosso do Sul (UFMS)",
-      "description": "Realizei pesquisa com o colega Jhonathan Duarte Barreto, sob orientação de Edna Ayako Hoshino. Um resumo foi publicado nos anais do Integra UFMS 2025, página 829, e apresentado presencialmente como pôster.",
-      "location": "Campo Grande, Brasil",
-      "details": {
-        "fullDescription": "Pesquisa sobre uma matheurística Large Neighborhood Search integrada a um solucionador de programação inteira para alocação de disciplinas, realizada em 2025 com Jhonathan Duarte Barreto, sob orientação de Edna Ayako Hoshino. O resumo publicado apresenta uma avaliação computacional e discute as limitações da redução da árvore de busca quando o custo dos subproblemas anula os ganhos de tempo.",
-        "achievements": [
-          "Fui coautor de 'Matheurísticas para o problema da alocação de disciplinas' com Jhonathan Duarte Barreto",
-          "Publiquei no Integra UFMS: anais 2025, página 829, ISSN 2675-5904",
-          "Apresentei o trabalho presencialmente como pôster no Integra UFMS 2025"
-        ],
-        "linkLabels": [
-          "Integra UFMS 2025: Resumo publicado, p. 829"
-        ]
-      }
     }
   },
   "technologyLabels": {
@@ -352,6 +386,7 @@
     "Linux Server": "Servidor Linux",
     "Data Structures": "Estruturas de Dados",
     "Combinatorial Optimization": "Otimização Combinatória",
-    "Integer Programming": "Programação Inteira"
+    "Integer Programming": "Programação Inteira",
+    "Graphs": "Grafos"
   }
 }

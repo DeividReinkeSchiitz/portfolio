@@ -1,7 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { useTranslation } from "@/services/i18n";
 
 interface ContributionProps {
   detailsId: string;
@@ -10,9 +9,10 @@ interface ContributionProps {
   color: string;
   cover: ReactNode;
   summary: ReactNode;
-  question: string;
+  detailTitle: string;
   children: ReactNode;
-  href?: string;
+  venue?: string;
+  link?: { href: string; label: string; ariaLabel?: string; external?: boolean };
 }
 
 export default function Contribution({
@@ -22,13 +22,11 @@ export default function Contribution({
   color,
   cover,
   summary,
-  question,
+  detailTitle,
   children,
-  href,
+  venue,
+  link,
 }: ContributionProps) {
-  // Translation
-  const { t } = useTranslation();
-
   // State Hooks
   const [expanded, setExpanded] = useState(false);
 
@@ -47,7 +45,7 @@ export default function Contribution({
           sm:grid-cols-[clamp(112px,18vw,158px)_minmax(0,1fr)] sm:gap-x-5 sm:gap-y-1.5 sm:pr-9 lg:gap-x-6
         "
       >
-        <div className={href ? "sm:row-span-3" : "sm:row-span-2"}>{cover}</div>
+        <div className={link ? "sm:row-span-3" : "sm:row-span-2"}>{cover}</div>
         <h3 className="sm:self-end">
           <button
             type="button"
@@ -59,7 +57,15 @@ export default function Contribution({
             "
             onClick={() => setExpanded((open) => !open)}
           >
-            <span className="flex flex-col gap-x-3 gap-y-0.5 sm:flex-row sm:flex-wrap sm:items-baseline">
+            <span className={venue ? "flex flex-col gap-1" : "flex flex-col gap-x-3 gap-y-0.5 sm:flex-row sm:flex-wrap sm:items-baseline"}>
+              {venue && (
+                <span className="flex flex-col gap-x-2 text-[13px] font-bold leading-snug text-[#0a5a78] min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-baseline sm:text-[15px]">
+                  {venue}
+                  <span className="flex items-center gap-2 text-xs font-semibold text-[var(--theme-card-muted)] before:rounded-full before:bg-current min-[480px]:before:size-1 sm:text-sm">
+                    {context}
+                  </span>
+                </span>
+              )}
               <span
                 className="
                   text-base min-[400px]:text-lg font-bold leading-tight tracking-tight decoration-[var(--project-color)] decoration-2
@@ -68,9 +74,7 @@ export default function Contribution({
               >
                 {name}
               </span>
-              <span className="text-xs font-medium leading-snug text-[var(--theme-card-muted)] sm:text-sm">
-                {context}
-              </span>
+              {!venue && <span className="text-xs font-medium leading-snug text-[var(--theme-card-muted)] sm:text-sm">{context}</span>}
             </span>
             <ChevronDown
               aria-hidden
@@ -86,17 +90,20 @@ export default function Contribution({
         >
           {summary}
         </p>
-        {href && (
+        {link && (
           <Link
-            href={href}
-            aria-label={t("projects.labels.caseStudyFor", { name })}
-            className="
+            href={link.href}
+            aria-label={link.ariaLabel}
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
+            className={`
               relative col-span-full -my-2 inline-flex min-h-11 scroll-mt-28 items-center gap-1.5 justify-self-start
-              text-sm font-bold underline decoration-[var(--project-color)] decoration-2 underline-offset-4
+              text-sm font-bold underline decoration-[var(--project-color)] underline-offset-4
               hover:decoration-current sm:col-start-2 sm:self-start
-            "
+              ${link.external ? "text-[#0a5a78] hover:decoration-2" : "decoration-2"}
+            `}
           >
-            {t("projects.labels.caseStudy")}
+            {link.label}
             <ArrowUpRight size={16} aria-hidden />
           </Link>
         )}
@@ -105,12 +112,13 @@ export default function Contribution({
       <div
         id={detailsId}
         hidden={!expanded}
-        className="
-          mt-5 space-y-2 border-l-[3px] border-[var(--project-color)] pl-4 text-pretty text-sm leading-relaxed
-          text-[var(--theme-card-muted)] sm:pl-5 sm:text-[15px] [&_strong]:text-[var(--theme-card-ink)]
-        "
+        className={`
+          mt-5 space-y-2 border-[var(--project-color)] text-pretty text-sm leading-relaxed
+          text-[var(--theme-card-muted)] sm:text-[15px] [&_strong]:text-[var(--theme-card-ink)]
+          ${venue ? "sm:border-l-[3px] sm:pl-5" : "border-l-[3px] pl-4 sm:pl-5"}
+        `}
       >
-        <h4 className="text-base font-bold text-[var(--theme-card-ink)]">{question}</h4>
+        <h4 className="text-base font-bold text-[var(--theme-card-ink)]">{detailTitle}</h4>
         {children}
       </div>
     </section>

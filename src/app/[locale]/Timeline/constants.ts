@@ -21,6 +21,7 @@ export const technologyColors: Record<string, string> = colors;
 
 export const FLEYE_EVENT_ID = 0;
 export const FLEYE_CORE_TECHNOLOGIES = ["TypeScript", "Node.js", "NestJS", "AWS", "MongoDB", "React Native"];
+export const UFMS_EVENT_ID = 2;
 export const BRBYTE_EVENT_ID = 3;
 export const BRBYTE_CORE_TECHNOLOGIES = ["C", "PostgreSQL", "Linux", "TypeScript", "React", "React Native"];
 export const AZON_EVENT_ID = 5;
@@ -29,6 +30,7 @@ export const AZON_CORE_TECHNOLOGIES = ["React", "Node.js", "TypeScript", "WordPr
 export const timelineData: TimelineEvent[] = [
   {
     id: FLEYE_EVENT_ID,
+    section: "professional",
     year: "2025 – Present",
     title: "Full-Stack Developer",
     company: "Fleye",
@@ -113,6 +115,7 @@ export const timelineData: TimelineEvent[] = [
   },
   {
     id: 1,
+    section: "training",
     year: "Jul 2024 - Aug 2024",
     title: "Santander Coders — Coding Tank",
     company: "Ada Tech / Santander",
@@ -139,102 +142,20 @@ export const timelineData: TimelineEvent[] = [
     },
   },
   {
-    id: 2,
-    year: "Jan 2022 - Aug 2026",
+    id: UFMS_EVENT_ID,
+    section: "education",
+    year: "Jan 2022 – Aug 2026",
     title: "Computer Science",
-    company: "Federal University of Mato Grosso do Sul (UFMS)",
+    company: "Federal University of Mato Grosso do Sul",
     description:
-      "Bachelor's degree in Computer Science at FACOM. Deepened knowledge in algorithms, data structures, software engineering, and distributed systems. Conducted undergraduate research on resource-constrained shortest paths using multiphase dynamic programming, with an abstract published at SBPO 2026 and in-person poster presentations at SBPO 2026 and Integra UFMS 2026. Research and institutional affiliation ended in August 2026.",
+      "I graduated from FACOM/UFMS in August 2026. During my degree, I worked with the Algorithmic Experimentation Laboratory (LEXA) and studied data structures, operating systems and computer networks.",
     type: "education",
-    location: "Campo Grande, Brazil",
-    details: {
-      fullDescription:
-        "Completed a Bachelor's degree in Computer Science at FACOM — UFMS, one of the leading public universities in Brazil. The program provided a rigorous foundation in theoretical and applied computer science, covering areas from algorithms and data structures to systems programming, networking, and software architecture. Studied resource-constrained shortest paths. Proposed and analyzed strategies for prioritizing partial paths and dominance criteria for pruning states in multiphase dynamic programming, under the supervision of Edna Ayako Hoshino. The research concluded in August 2026 with Fundect support (TO 1702/2025). Abstract published at SBPO 2026 and posters presented in person at SBPO 2026 and Integra UFMS 2026. Institutional affiliation with UFMS ended in August 2026.",
-      responsibilities: [
-        "Core coursework in algorithms, data structures, operating systems, and computer networks",
-        "Software engineering projects applying design patterns and agile methodologies",
-        "Systems programming with C/C++ including virtual machines and low-level development",
-        "Database design and management with PostgreSQL and Oracle",
-        "Collaborative projects involving full-stack web and mobile development",
-      ],
-      achievements: [
-        "Ranked 1st in the UFMS entrance examination and participated in LEXA (Algorithmic Experimentation Laboratory)",
-        "Built a Unix-like virtual machine system in C with full documentation and testing",
-        "Developed multiple full-stack applications as part of coursework and personal projects",
-        "Gained hands-on experience with cloud platforms, DevOps practices, and Linux servers",
-        "Applied theoretical knowledge to real-world SaaS and embedded system projects",
-        "Published an undergraduate research abstract on resource-constrained shortest paths at SBPO 2026 and presented posters in person at SBPO 2026 and Integra UFMS 2026",
-      ],
-      links: [
-        { label: "UFMS", url: "https://www.ufms.br/" },
-        {
-          label: "LEXA: Algorithmic Experimentation Laboratory",
-          url: "https://www.facom.ufms.br/laboratorios/",
-        },
-        {
-          label: "SBPO 2026: Research Abstract",
-          url: "https://proceedings.science/sbpo-2026/papers/heuristics-based-on-partitioning-the-space-of-solutions-to-the-least-path-proble?lang=en",
-        },
-        {
-          label: "FACOM",
-          url: "https://www.facom.ufms.br/",
-        },
-      ],
-    },
-  },
-  {
-    id: 13,
-    year: "2025",
-    title: "Matheuristics for Course Assignment",
-    company: "Federal University of Mato Grosso do Sul (UFMS)",
-    description:
-      "Conducted research with fellow student Jhonathan Duarte Barreto under the supervision of Edna Ayako Hoshino. An abstract was published in the Integra UFMS 2025 proceedings, page 829, and presented in person as a poster.",
-    type: "project",
-    technologies: ["Combinatorial Optimization", "Integer Programming", "LNS"],
-    location: "Campo Grande, Brazil",
-    details: {
-      fullDescription:
-        "Research on a Large Neighborhood Search matheuristic integrated with an integer-programming solver for course assignment, conducted in 2025 with Jhonathan Duarte Barreto under the supervision of Edna Ayako Hoshino. The published abstract reports computational evaluation and discusses the limitations of reducing the search tree when subproblem overhead offsets time gains.",
-      achievements: [
-        "Coauthored 'Matheurísticas para o problema da alocação de disciplinas' with Jhonathan Duarte Barreto",
-        "Published in Integra UFMS: anais 2025, page 829, ISSN 2675-5904",
-        "Presented the work in person as a poster at Integra UFMS 2025",
-      ],
-      links: [
-        {
-          label: "Integra UFMS 2025: Published Abstract, p. 829",
-          url: "https://integra.ufms.br/files/2025/12/Anais-do-Integra-2025.pdf#page=829",
-        },
-      ],
-    },
-  },
-  {
-    id: 4,
-    year: "2022 - 2026",
-    title: "Undergraduate Thesis",
-    company: "Federal University of Mato Grosso do Sul (UFMS)",
-    description:
-      "Implemented a Large Neighborhood Search matheuristic in C, integrated with SCIP and integer programming, to assign courses to faculty. The solution is used by FACOM/UFMS. Evaluated exact and heuristic methods on synthetic and real instances.",
-    type: "achievement",
-    location: "Campo Grande, Brazil",
-    details: {
-      fullDescription:
-        "Developed an undergraduate thesis at UFMS in combinatorial optimization applied to course assignment. Designed and implemented a Large Neighborhood Search (LNS) matheuristic in C for assigning courses to faculty, integrating SCIP and integer programming. The solution is used by FACOM/UFMS. Evaluated the exact method, GRASP (Greedy Randomized Adaptive Search Procedure), LNS, and the GRASP|LNS hybrid on synthetic and real instances.",
-      responsibilities: [
-        "Designing and implementing a Large Neighborhood Search (LNS) matheuristic for assigning courses to faculty",
-        "Developing destroy-and-repair operators tailored to the Course Discipline Allocation Problem",
-        "Integrating exact solving within the LNS framework to improve solution quality",
-        "Comparing the exact method, GRASP, LNS, and GRASP|LNS on synthetic and real course-assignment instances",
-      ],
-      achievements: [
-        "Implemented an LNS matheuristic in C with SCIP and integer-programming subproblems; the solution is used by FACOM/UFMS",
-        "Applied combinatorial optimization techniques to a real-world course-assignment problem",
-        "Gained deep expertise in metaheuristics, mathematical programming, and algorithm design",
-      ],
-    },
+    location: "Campo Grande, MS, Brazil",
+    technologies: ["C", "SCIP", "Graphs", "Combinatorial Optimization"],
   },
   {
     id: BRBYTE_EVENT_ID,
+    section: "professional",
     year: "Dec 2021 – Aug 2022",
     title: "Junior Software Developer",
     company: "BrByte",
@@ -275,6 +196,7 @@ export const timelineData: TimelineEvent[] = [
   },
   {
     id: AZON_EVENT_ID,
+    section: "professional",
     year: "Jan 2020 – Apr 2021",
     title: "Web Developer",
     company: "Azon",
@@ -443,6 +365,7 @@ export const timelineData: TimelineEvent[] = [
   // },
   {
     id: 12,
+    section: "education",
     year: "2021",
     title: "Control and Automation Engineering (Not Completed)",
     company: "Federal Institute of Mato Grosso (IFMT)",
@@ -457,6 +380,7 @@ export const timelineData: TimelineEvent[] = [
   },
   {
     id: 10,
+    section: "education",
     year: "2018 - 2020",
     title: "Electromechanical Technician & High School",
     company: "Federal Institute of Mato Grosso (IFMT)",
@@ -492,6 +416,7 @@ export const timelineData: TimelineEvent[] = [
   },
   {
     id: 11,
+    section: "training",
     year: "2018 - 2021",
     title: "Advanced English Course",
     company: "Influx Language School",

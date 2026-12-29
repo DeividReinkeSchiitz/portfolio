@@ -590,6 +590,46 @@ test("Azon distinguishes WordPress sites from more complex React and Node.js app
   }
 });
 
+test("UFMS exposes each study and its source in both languages before expanding the diagrams", async () => {
+  for (const { locale } of LOCALES) {
+    const pt = locale === "pt";
+    const html = await getHtml(`/${locale}/Timeline`);
+    const card = html.match(/<article\b[^>]*aria-labelledby="ufms-title"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(card, locale);
+    const text = (markup: string) => decodeHtml(markup.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ");
+    assert.match(text(card), pt ? /1º lugar no vestibular da UFMS/ : /1st in the UFMS entrance exam/);
+    assert.ok(card.includes(pt ? "Ciência da Computação" : "Computer Science"));
+    assert.ok(card.includes("https://github.com/DeividReinkeSchiitz/vm"));
+    const rows = [...card.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)];
+    const expected = [
+      ["integra2026", "PIBIC", "https://integra.ufms.br/programacao-presencial-das-sessoes-tecnicas-2026/#:~:text=PYOGS.150826", "A → C → D"],
+      ["sbpo", "PIBIC", `https://proceedings.science/proceedings/sbpo-2026/paper/232651?lang=${pt ? "pt-br" : "en"}`, "Hoshino"],
+      ["integra2025", "PIVIC", "https://integra.ufms.br/files/2025/12/Anais-do-Integra-2025.pdf#page=829", pt ? "7.059 → 7.053" : "7,059 → 7,053"],
+      ["thesis", "SCIP", "https://repositorio.ufms.br/handle/123456789/14672", pt ? "393,38" : "393.38"],
+    ];
+    assert.equal(rows.length, expected.length);
+    for (const [index, [key, topic, source, evidence]] of expected.entries()) {
+      const row = rows[index][1];
+      const panel = row.match(/<div\b[^>]*\bid="[^"]+"[^>]*>/)?.[0];
+      assert.ok(panel && panel.includes("hidden"), key);
+      const summary = row.slice(0, row.indexOf(panel));
+      const button = summary.match(/<button\b[^>]*>/)?.[0];
+      assert.ok(button && summary.includes(topic), key);
+      assert.equal(getAttribute(button, "aria-expanded"), "false");
+      assert.equal(getAttribute(button, "aria-controls"), `ufms-${key}`);
+      assert.equal(getAttribute(panel, "id"), getAttribute(button, "aria-controls"));
+      assert.ok(summary.includes('viewBox="0 0 244 184"'), key);
+      assert.equal(getAttribute(summary.match(/<a\b[^>]*>/)?.[0] ?? "", "href"), source);
+      assert.ok(text(row).includes(evidence), key);
+      assert.ok(row.includes("<figure"), key);
+      if (key !== "integra2025") {
+        assert.equal((row.match(/aria-pressed="true"/g) ?? []).length, 1);
+        assert.equal((row.match(/aria-pressed="false"/g) ?? []).length, 1);
+      }
+    }
+  }
+});
+
 test("contact keeps its public destinations and the localized email message", async () => {
   for (const { locale } of LOCALES) {
     const html = await getHtml(`/${locale}/Contact`);
