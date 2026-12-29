@@ -69,17 +69,12 @@ export default function UfmsExperience({ event, locale }: UfmsExperienceProps) {
   // Render
   return (
     <ExperienceCard
-      id="ufms"
+      count={publications.length}
+      summary={<><Trans i18nKey="timeline.ufms.rank" />. {t("timeline.ufms.intro")}</>}
       event={event}
       technologies={(event.technologies ?? []).map((technology) => getTimelineTechnologyLabel(technology, locale))}
       footer={<DegreeDetails description={event.description} />}
     >
-      <p className="my-4 flex items-center gap-3 text-balance text-[15px] font-semibold sm:my-5 sm:text-lg lg:text-xl">
-        <TrophyIllustration />
-        <span className="[&_strong]:whitespace-nowrap [&_strong]:font-extrabold [&_strong]:shadow-[inset_0_-0.36em_#ffc558]">
-          <Trans i18nKey="timeline.ufms.rank" />
-        </span>
-      </p>
       {publications.map(({ key, context, href, Illustration, details }) => (
         <Contribution
           key={key}
@@ -114,7 +109,10 @@ function DegreeDetails({ description }: DegreeDetailsProps) {
   return (
     <ExperienceDetails id="ufms-degree" label={t("timeline.ufms.more")}>
       <h3 className="mb-1 text-base font-bold text-[var(--theme-card-ink)]">{t("timeline.ufms.degree")}</h3>
-      <p>{description}</p>
+      <p className="flex items-center gap-3">
+        <TrophyIllustration />
+        <span>{description}</span>
+      </p>
       <div className="flex flex-wrap gap-x-5">
         <SourceLink href="https://www.facom.ufms.br/laboratorios/#:~:text=Laborat%C3%B3rio%20de%20Experimenta%C3%A7%C3%A3o%20Algor%C3%ADtmica" label={t("timeline.ufms.lab")} />
         <SourceLink href="https://www.facom.ufms.br/" label="FACOM" />

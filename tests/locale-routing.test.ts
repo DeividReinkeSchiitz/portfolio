@@ -481,6 +481,40 @@ test("Capela links the editorial workflow to the current scheduled publishing de
   }
 });
 
+test("timeline links all eight cards and opens only the current role in the professional section", async () => {
+  const groups = {
+    professional: ["fleye", "brbyte", "azon"],
+    education: ["ufms", "ifmt-engineering", "ifmt-technician"],
+    training: ["santander-coders", "influx"],
+  };
+  for (const { locale } of LOCALES) {
+    const html = await getHtml(`/${locale}/Timeline`);
+    const timeline = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+    assert.ok(timeline, locale);
+    const nav = timeline.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav, locale);
+    assert.deepEqual([...nav.matchAll(/<a\b[^>]*>/g)].map(([tag]) => getAttribute(tag, "href")),
+      Object.values(groups).flat().map((anchor) => "#" + anchor));
+    assert.equal((nav.match(/aria-current="step"/g) ?? []).length, 1);
+    assert.match(nav, /href="#fleye"[^>]*aria-current="step"/);
+    assert.doesNotMatch(timeline, /aria-haspopup="dialog"/);
+    for (const [key, anchors] of Object.entries(groups)) {
+      const group: string | undefined = timeline.match(new RegExp(`<ol[^>]*id="timeline-${key}"[^>]*>`))?.[0];
+      const button: string | undefined = nav.match(new RegExp(`<button[^>]*aria-controls="timeline-${key}"[^>]*>`))?.[0];
+      assert.ok(group && button, key);
+      assert.equal(group.includes("hidden"), key !== "professional");
+      assert.equal(getAttribute(button, "aria-pressed"), String(key === "professional"));
+      for (const anchor of anchors) {
+        const toggle: string | undefined = timeline.match(new RegExp(`<button[^>]*aria-controls="${anchor}-content"[^>]*>`))?.[0];
+        const panel: string | undefined = timeline.match(new RegExp(`<div[^>]*id="${anchor}-content"[^>]*>`))?.[0];
+        assert.ok(toggle && panel && timeline.includes(`<article id="${anchor}"`), anchor);
+        assert.equal(getAttribute(toggle, "aria-expanded"), String(anchor === "fleye"));
+        assert.equal(panel.includes("hidden"), anchor !== "fleye");
+      }
+    }
+  }
+});
+
 test("experience pairs each Fleye contribution with its localized case study and cover", async () => {
   const cases = [
     ["capela", "capela-life-plan", "64%"],
@@ -493,11 +527,15 @@ test("experience pairs each Fleye contribution with its localized case study and
     const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1];
     assert.ok(heading, locale);
     const title = heading.replace(/<[^>]*>/g, " ").trim().replace(/\s+/g, " ");
-    assert.equal(title, locale === "pt" ? "Experiência profissional" : "Professional experience");
+    assert.equal(title, locale === "pt" ? "Minha trajetória" : "My journey");
 
     const fleye = html.match(/<article\b[^>]*aria-labelledby="fleye-title"[^>]*>([\s\S]*?)<\/article>/)?.[1];
     assert.ok(fleye && fleye.includes("Fleye"), locale);
     assert.ok(fleye.includes(locale === "pt" ? "Desenvolvedor Full Stack" : "Full-Stack Developer"));
+    const highlights = fleye.split("<button")[0];
+    assert.ok(highlights.includes(locale === "pt" ? "350 mil+" : "350K+"));
+    assert.match(highlights, /64%[\s\S]*iOS/);
+    assert.match(fleye, /aria-controls="fleye-role"[\s\S]*Pactum[\s\S]*56%/);
     const rows = [...fleye.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)];
     assert.equal(rows.length, cases.length);
     for (const [index, [id, image, evidence]] of cases.entries()) {
@@ -510,12 +548,14 @@ test("experience pairs each Fleye contribution with its localized case study and
       assert.ok(panel && panel.includes("hidden"), id);
       assert.equal(getAttribute(panel, "id"), getAttribute(toggle, "aria-controls"));
       const summary = row.slice(0, row.indexOf(panel));
-      assert.ok(summary.includes("/projects/" + image + ".webp"), id);
-      assert.ok(summary.includes(evidence), id);
-      const link = summary.match(/<a\b[^>]*>/)?.[0];
+      assert.ok(summary.includes("/projects/" + id + "-icon.webp"), id);
+      const details = row.slice(row.indexOf(panel));
+      assert.ok(details.includes("/projects/" + image + ".webp"), id);
+      assert.ok(details.includes(evidence), id);
+      const link = details.match(/<a\b[^>]*>/)?.[0];
       assert.ok(link, id);
       assert.equal(getAttribute(link, "href"), "/" + locale + "/Projects/" + id);
-      assert.ok(summary.includes(locale === "pt" ? "Ver estudo de caso" : "Read case study"));
+      assert.ok(details.includes(locale === "pt" ? "Ver estudo de caso" : "Read case study"));
     }
   }
 });
@@ -539,14 +579,15 @@ function checkIllustratedExperience(
 
     const summary = row.slice(0, row.indexOf(panel));
     assert.ok(summary.includes(title) && summary.includes(context), title);
-    return summary.replace(/<[^>]+>/g, "");
+    return row.replace(/<[^>]+>/g, "");
   });
   const footer = card.split("<footer")[1];
-  const stack = [...footer.matchAll(/<li\b[^>]*>([^<]+)<\/li>/g)].map((match) => match[1]);
+  const stack = [...card.split("<button")[0].matchAll(/<li\b[^>]*>([^<]+)<\/li>/g)].map((match) => match[1]);
   assert.deepEqual(stack, technologies);
   assert.ok(footer.includes(locale === "pt" ? "Mais sobre a função" : "More about my role"));
-  assert.ok(footer.includes(locale === "pt" ? "Ver responsabilidades e tecnologias" : "View responsibilities and technologies"));
-  assert.ok(footer.includes('aria-haspopup="dialog"'));
+  assert.ok(footer.includes(locale === "pt" ? "Principais responsabilidades" : "Key responsibilities"));
+  assert.ok(footer.includes(locale === "pt" ? "Conquistas" : "Achievements"));
+  assert.match(footer, /aria-controls="(azon|brbyte)-role"/);
   return summaries;
 }
 
@@ -567,7 +608,7 @@ test("BrByte shows three localized contributions, the C backend and the role det
   }
 });
 
-test("Azon distinguishes WordPress sites from more complex React and Node.js applications before expansion", async () => {
+test("Azon distinguishes WordPress sites from more complex React and Node.js applications in the project details", async () => {
   for (const { locale } of LOCALES) {
     const html = await getHtml(`/${locale}/Timeline`);
     const card = html.match(/<article\b[^>]*aria-labelledby="azon-title"[^>]*>([\s\S]*?)<\/article>/)?.[1];
@@ -590,7 +631,7 @@ test("Azon distinguishes WordPress sites from more complex React and Node.js app
   }
 });
 
-test("UFMS exposes each study and its source in both languages before expanding the diagrams", async () => {
+test("UFMS exposes each study with its corresponding source and diagrams in both languages", async () => {
   for (const { locale } of LOCALES) {
     const pt = locale === "pt";
     const html = await getHtml(`/${locale}/Timeline`);
@@ -619,7 +660,7 @@ test("UFMS exposes each study and its source in both languages before expanding 
       assert.equal(getAttribute(button, "aria-controls"), `ufms-${key}`);
       assert.equal(getAttribute(panel, "id"), getAttribute(button, "aria-controls"));
       assert.ok(summary.includes('viewBox="0 0 244 184"'), key);
-      assert.equal(getAttribute(summary.match(/<a\b[^>]*>/)?.[0] ?? "", "href"), source);
+      assert.equal(getAttribute(row.match(/<a\b[^>]*>/)?.[0] ?? "", "href"), source);
       assert.ok(text(row).includes(evidence), key);
       assert.ok(row.includes("<figure"), key);
       if (key !== "integra2025") {
@@ -630,7 +671,7 @@ test("UFMS exposes each study and its source in both languages before expanding 
   }
 });
 
-test("IFMT keeps the congress and both paper links visible under Engineering only", async () => {
+test("IFMT keeps the congress and both paper links within Engineering only", async () => {
   for (const { locale } of LOCALES) {
     const pt = locale === "pt";
     const html = await getHtml(`/${locale}/Timeline`);
@@ -643,15 +684,16 @@ test("IFMT keeps the congress and both paper links visible under Engineering onl
 
     const panel = engineering.match(/<div\b[^>]*id="ifmt-conemi"[^>]*>/)?.[0];
     assert.ok(panel && panel.includes("hidden"), locale);
-    const visible = engineering.slice(0, engineering.indexOf(panel));
-    const headings = [...visible.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)].map(([, value]) => text(value));
+    const paper = engineering.slice(engineering.indexOf(panel));
+    const headings = [...paper.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)].map(([, value]) => text(value));
     const congress = pt
       ? "XXI Congresso Internacional de Engenharia Mecânica e Industrial"
       : "21st International Congress on Mechanical and Industrial Engineering";
     assert.ok(headings.includes(congress), locale);
-    assert.match(text(visible), pt ? /18 a 21 de outubro de 2021/ : /October 18–21, 2021/);
-    assert.match(text(visible), pt ? /21 fev. 2022/ : /Feb 21, 2022/);
-    assert.deepEqual([...visible.matchAll(/<a\b[^>]*>/g)].map(([tag]) => getAttribute(tag, "href")), [
+    assert.match(text(paper), pt ? /18 a 21 de outubro de 2021/ : /October 18–21, 2021/);
+    const publicationSummary = engineering.slice(0, engineering.indexOf(panel));
+    assert.match(text(publicationSummary), pt ? /21 fev. 2022/ : /Feb 21, 2022/);
+    assert.deepEqual([...paper.matchAll(/<a\b[^>]*>/g)].map(([tag]) => getAttribute(tag, "href")).filter((href) => href?.includes("even3.com")), [
       "https://static.even3.com/anais/401069.pdf",
       "https://www.even3.com.br/Anais/aconemi/401069",
     ]);
@@ -685,7 +727,7 @@ test("IFMT technical training includes the three project sources, robotics award
       const row = rows[index][1];
       const [summary, body] = row.split(`id="ifmt-${id}"`);
       assert.ok(body && summary.includes(`aria-controls="ifmt-${id}"`), id);
-      assert.ok(summary.includes(`href="https://github.com/DeividReinkeSchiitz/${repo}"`), id);
+      assert.ok(body.includes(`href="https://github.com/DeividReinkeSchiitz/${repo}"`), id);
       assert.ok(summary.includes(`src="${cover}"`), id);
       assert.ok(body.includes(`>${choice}</button>`), id);
       assert.equal((body.match(/aria-pressed="true"/g) ?? []).length, 1);
@@ -696,7 +738,7 @@ test("IFMT technical training includes the three project sources, robotics award
   }
 });
 
-test("additional training shows the Java curriculum and inFlux skills directly in both languages", async () => {
+test("course details include the Java curriculum and inFlux skills in both languages", async () => {
   for (const { locale } of LOCALES) {
     const pt = locale === "pt";
     const html = await getHtml(`/${locale}/Timeline`);
@@ -705,7 +747,7 @@ test("additional training shows the Java curriculum and inFlux skills directly i
     assert.ok(santander && influx, locale);
     for (const card of [santander, influx]) {
       assert.match(card, /viewBox="0 0 244 184"/);
-      assert.doesNotMatch(card, /<button\b|<details\b|aria-haspopup|aria-expanded/);
+      assert.match(card, /aria-expanded="false"[^>]+aria-controls="(santander-coders|influx)-content"/);
     }
 
     const text = (markup: string) => decodeHtml(markup.replace(/<[^>]+>/g, "")).trim();
@@ -715,7 +757,7 @@ test("additional training shows the Java curriculum and inFlux skills directly i
     assert.match(text(santander), pt ? /Selecionado para a trilha de back-end/ : /Selected for the back-end track/);
     assert.match(santander, pt ? /POO/ : /OOP/);
     assert.match(santander, /Collections.*Generics.*Stream API/);
-    const topics = items(santander);
+    const topics = items(santander.split('id="santander-coders-content"')[1]);
     assert.equal(topics.length, 7);
     assert.match(topics[0], /Spring Framework.*Spring Boot.*Spring MVC/);
     assert.match(topics[1], /JPA.*Hibernate.*JDBC/);

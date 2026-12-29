@@ -1,13 +1,65 @@
 {
   "page": {
-    "title": "Experiência <span>profissional</span>",
-    "education": "Formação <strong>acadêmica</strong>",
-    "training": "Formação <strong>complementar</strong>"
+    "title": "Minha <strong>trajetória</strong>",
+    "navigation": "Índice da trajetória",
+    "professional": "Experiência",
+    "education": "Formação",
+    "training": "Cursos",
+    "entries": {
+      "fleye": {
+        "name": "Fleye",
+        "short": "Fleye",
+        "action": "Explorar projetos",
+        "label": "Projetos na Fleye"
+      },
+      "brbyte": {
+        "name": "BrByte",
+        "short": "BrByte",
+        "action": "Ver contribuições",
+        "label": "Contribuições na BrByte"
+      },
+      "azon": {
+        "name": "Azon",
+        "short": "Azon",
+        "action": "Ver contribuições",
+        "label": "Contribuições na Azon"
+      },
+      "ufms": {
+        "name": "UFMS",
+        "short": "UFMS",
+        "action": "Ver pesquisa e TCC",
+        "label": "Pesquisa e TCC"
+      },
+      "ifmt-engineering": {
+        "name": "IFMT",
+        "short": "IFMT · Eng.",
+        "action": "Conhecer a pesquisa",
+        "label": "Artigo no CONEMI"
+      },
+      "ifmt-technician": {
+        "name": "IFMT",
+        "short": "IFMT · Téc.",
+        "action": "Ver projetos e oficinas",
+        "label": "Projetos e oficinas"
+      },
+      "santander-coders": {
+        "name": "Santander Coders",
+        "short": "Santander",
+        "action": "Ver conteúdos",
+        "label": "Conteúdos do curso"
+      },
+      "influx": {
+        "name": "inFlux",
+        "short": "inFlux",
+        "action": "Ver habilidades",
+        "label": "Habilidades"
+      }
+    }
   },
   "fleye": {
     "summary": "Desenvolvo APIs com NestJS na AWS e aplicativos em React Native. Participo das decisões de arquitetura e investigo falhas em produção.",
     "capela": {
-      "context": "Mais de 350 mil usuários",
+      "context": "Lembretes recorrentes na AWS",
       "contribution": "Implementei o reagendamento de lembretes na AWS. No iOS, reduzi em <strong>64% os travamentos da interface</strong>.",
       "question": "O que muda quando alguém edita uma série de orações?",
       "decision": "Participei da concepção do Capela e da definição das regras de recorrência. Implementei a edição de séries para que o novo horário se aplique às próximas orações e o histórico das práticas concluídas fique intacto.",
@@ -15,22 +67,28 @@
       "volume": "Segundo a Fleye, o Plano de Vida envia <strong>mais de 11 milhões de notificações por mês</strong>."
     },
     "ielb-plus": {
-      "context": "Biblioteca digital",
+      "context": "Importação em lotes com MongoDB",
       "contribution": "Desenvolvi a importação em lotes. No teste com <strong>2.000 nomes</strong>, a busca por modelos existentes exigiu <strong>20 consultas ao MongoDB</strong>.",
       "question": "Como retomar a importação depois de uma falha?",
       "decision": "Agrupei os nomes do CSV em lotes de até 100 para consultar o MongoDB. Na gravação, registrei o resultado de cada linha antes de avançar. Assim, consigo identificar onde a importação parou.",
       "result": "Também trabalhei no gerador de documentos da liturgia. Uma função AWS Lambda converte o HTML em PDF com o Chromium e armazena o arquivo no S3 para as próximas leituras."
     },
     "int6": {
-      "context": "Instalação de fibra óptica",
+      "context": "Tradução por requisição no Node.js",
       "contribution": "Usei o <strong>AsyncLocalStorage</strong> do Node.js para manter o idioma de cada instalação quando vários técnicos consultam a API ao mesmo tempo.",
       "question": "E se a segunda chamada terminar primeiro?",
       "decision": "Implementei a tradução do aplicativo e mantive o idioma no contexto de cada requisição. Enquanto uma instalação aguarda uma resposta, a API pode atender outra sem misturar os idiomas dos técnicos.",
       "result": "Testei consultas simultâneas com <strong>Promise.all</strong> e conferi o idioma de cada resposta, inclusive quando elas voltavam em ordem inversa."
+    },
+    "metrics": {
+      "users": "350 mil+",
+      "audience": "usuários do Capela",
+      "reduction": "64%",
+      "impact": "menos travamentos da interface no iOS"
     }
   },
   "brbyte": {
-    "summary": "Trabalhei no <strong>Controllr</strong>, plataforma de gestão para provedores de internet com <strong>backend inteiramente escrito em C</strong>. Também desenvolvi funcionalidades para a web, Android e iOS.",
+    "summary": "Desenvolvi APIs REST e <strong>painéis de monitoramento em tempo real</strong> para o Controllr, plataforma para provedores de internet com backend inteiramente escrito em C.",
     "monitoring": {
       "name": "Monitoramento de rede",
       "context": "Controllr",
@@ -172,28 +230,18 @@
     "lab": "Conhecer o LEXA na FACOM",
     "vm": "Máquina virtual em C",
     "vmDescription": "Implementei uma máquina virtual inspirada no Unix e escrevi os testes e a documentação do projeto.",
-    "code": "Ver código no GitHub"
+    "code": "Ver código no GitHub",
+    "intro": "Durante a graduação, pesquisei otimização combinatória no Laboratório de Experimentação Algorítmica."
   },
   "labels": {
-    "roleLink": "Ver responsabilidades e tecnologias",
     "technologies": "Principais tecnologias",
     "roleDetails": "Mais sobre a função",
-    "viewDetails": "Ver detalhes",
-    "openDetails": "Ver detalhes: {{title}} em {{company}}",
-    "closeDetails": "Fechar detalhes",
-    "backToTimeline": "Voltar para a experiência",
     "overview": "Visão geral",
     "responsibilities": "Principais responsabilidades",
     "achievements": "Conquistas",
     "relatedLinks": "Links relacionados",
     "teamImage": "Equipe da {{company}}",
-    "externalLink": "{{label}} (abre em uma nova aba)",
-    "types": {
-      "work": "Trabalho",
-      "education": "Formação",
-      "project": "Projeto",
-      "achievement": "Conquista"
-    }
+    "externalLink": "{{label}} (abre em uma nova aba)"
   },
   "footer": {
     "invitation": "Quer fazer parte da minha trajetória?",
@@ -289,7 +337,8 @@
     },
     "degree": "Curso técnico integrado ao ensino médio",
     "more": "Mais sobre a formação",
-    "institute": "Conhecer o IFMT"
+    "institute": "Conhecer o IFMT",
+    "research": "Fui coautor de um estudo sobre <strong>controle de rolagem de drones</strong>."
   },
   "santander": {
     "selection": "Selecionado para a <strong>trilha de back-end</strong>",

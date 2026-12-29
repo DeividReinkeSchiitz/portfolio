@@ -19,12 +19,12 @@ export function EngineeringExperience({ event, locale }: IfmtExperienceProps) {
   // Render
   return (
     <ExperienceCard
-      id="ifmt-engineering"
+      summary={<><Trans i18nKey="timeline.ifmt.research" /> {event.description}</>}
       event={event}
       technologies={(event.technologies ?? []).map((tech) => getTimelineTechnologyLabel(tech, locale))}
     >
       <p className="my-4 text-pretty text-sm text-[var(--theme-card-muted)] sm:my-5 sm:text-base [&_strong]:whitespace-nowrap [&_strong]:text-[var(--theme-card-ink)] [&_strong]:shadow-[inset_0_-0.3em_#ffc558]">
-        <Trans i18nKey="timeline.ifmt.admission" /> {event.description}
+        <Trans i18nKey="timeline.ifmt.admission" />
       </p>
       <Conemi locale={locale} course={event.title} />
     </ExperienceCard>
@@ -42,13 +42,17 @@ export function TechnicianExperience({ event, locale, projects }: TechnicianExpe
   // Render
   return (
     <ExperienceCard
-      id="ifmt-technician"
+      count={projects.length + 1}
+      summary={<><Trans i18nKey="timeline.ifmt.silver" />. {t("timeline.ifmt.award")}</>}
       event={event}
       technologies={(event.technologies ?? []).map((tech) => getTimelineTechnologyLabel(tech, locale))}
       footer={
         <ExperienceDetails id="ifmt-program" label={t("timeline.ifmt.more")}>
           <h3 className="mb-1 text-base font-bold text-[var(--theme-card-ink)]">{t("timeline.ifmt.degree")}</h3>
-          <p>{event.description}</p>
+          <div className="flex items-center gap-3">
+            <SilverMedal />
+            <p>{event.description}</p>
+          </div>
           <a
             href="https://ifmt.edu.br/"
             target="_blank"
@@ -60,15 +64,6 @@ export function TechnicianExperience({ event, locale, projects }: TechnicianExpe
         </ExperienceDetails>
       }
     >
-      <div className="my-5 flex items-start gap-3 text-pretty sm:my-6 sm:items-center sm:gap-4">
-        <SilverMedal />
-        <div>
-          <p className="font-bold leading-snug sm:text-lg lg:text-xl [&_strong]:font-extrabold [&_strong]:shadow-[inset_0_-0.35em_#94d6bb]">
-            <Trans i18nKey="timeline.ifmt.silver" />
-          </p>
-          <p className="mt-1 text-sm text-[var(--theme-card-muted)] sm:text-[15px]">{t("timeline.ifmt.award")}</p>
-        </div>
-      </div>
       {projects.map((project) => <Project key={project.id} project={project} />)}
       <Contribution
         detailsId="ifmt-robotics"

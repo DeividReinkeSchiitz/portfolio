@@ -1,13 +1,65 @@
 {
   "page": {
-    "title": "Professional <span>experience</span>",
-    "education": "Academic <strong>background</strong>",
-    "training": "Additional <strong>training</strong>"
+    "title": "My <strong>journey</strong>",
+    "navigation": "Journey navigation",
+    "professional": "Experience",
+    "education": "Education",
+    "training": "Courses",
+    "entries": {
+      "fleye": {
+        "name": "Fleye",
+        "short": "Fleye",
+        "action": "Explore projects",
+        "label": "Projects at Fleye"
+      },
+      "brbyte": {
+        "name": "BrByte",
+        "short": "BrByte",
+        "action": "View contributions",
+        "label": "Contributions at BrByte"
+      },
+      "azon": {
+        "name": "Azon",
+        "short": "Azon",
+        "action": "View contributions",
+        "label": "Contributions at Azon"
+      },
+      "ufms": {
+        "name": "UFMS",
+        "short": "UFMS",
+        "action": "View research and thesis",
+        "label": "Research and thesis"
+      },
+      "ifmt-engineering": {
+        "name": "IFMT",
+        "short": "IFMT · Eng.",
+        "action": "Explore research",
+        "label": "CONEMI paper"
+      },
+      "ifmt-technician": {
+        "name": "IFMT",
+        "short": "IFMT · Tech.",
+        "action": "View projects and workshops",
+        "label": "Projects and workshops"
+      },
+      "santander-coders": {
+        "name": "Santander Coders",
+        "short": "Santander",
+        "action": "View course topics",
+        "label": "Course topics"
+      },
+      "influx": {
+        "name": "inFlux",
+        "short": "inFlux",
+        "action": "View skills",
+        "label": "Skills"
+      }
+    }
   },
   "fleye": {
     "summary": "I build NestJS APIs on AWS and mobile apps with React Native. I help make architectural decisions and investigate production issues.",
     "capela": {
-      "context": "Over 350,000 users",
+      "context": "Recurring reminders on AWS",
       "contribution": "I implemented reminder rescheduling on AWS and <strong>reduced UI hangs on iOS by 64%</strong>.",
       "question": "What changes when someone edits a recurring prayer?",
       "decision": "I worked on Capela from the start and helped define the recurrence rules. I implemented series editing so a new schedule applies to upcoming prayers while preserving the history of completed ones.",
@@ -15,22 +67,28 @@
       "volume": "According to Fleye, the Life Plan sends <strong>over 11 million notifications per month</strong>."
     },
     "ielb-plus": {
-      "context": "Digital library",
+      "context": "Batch imports with MongoDB",
       "contribution": "I built the batch importer. In a test with <strong>2,000 names</strong>, looking up existing templates took <strong>20 MongoDB queries</strong>.",
       "question": "How can an import resume after a failure?",
       "decision": "I grouped the names from the CSV into batches of up to 100 for MongoDB lookups. When writing records, I logged the result of each row before moving on so I could identify where the import stopped.",
       "result": "I also worked on the service document generator. An AWS Lambda function uses Chromium to convert HTML to PDF and stores the file in S3 for subsequent requests."
     },
     "int6": {
-      "context": "Fiber installation",
+      "context": "Per-request translation in Node.js",
       "contribution": "I used Node.js <strong>AsyncLocalStorage</strong> to keep each installation’s language consistent when several technicians query the API at the same time.",
       "question": "What if the second request finishes first?",
       "decision": "I implemented the app’s translation system and stored the language in each request’s context. While one installation waits for a response, the API can handle another without mixing up the technicians’ languages.",
       "result": "I tested concurrent requests with <strong>Promise.all</strong> and checked the language of each response, even when the responses came back in reverse order."
+    },
+    "metrics": {
+      "users": "350K+",
+      "audience": "Capela users",
+      "reduction": "64%",
+      "impact": "fewer UI hangs on iOS"
     }
   },
   "brbyte": {
-    "summary": "I worked on <strong>Controllr</strong>, a management platform for internet service providers with a <strong>backend written entirely in C</strong>. I also built features for the web, Android and iOS.",
+    "summary": "I built <strong>REST APIs in C</strong> and real-time network dashboards for internet providers on Controllr, a platform with a backend written entirely in C.",
     "monitoring": {
       "name": "Network monitoring",
       "context": "Controllr",
@@ -172,28 +230,18 @@
     "lab": "Explore LEXA at FACOM",
     "vm": "Virtual machine in C",
     "vmDescription": "I implemented a Unix-inspired virtual machine and wrote its tests and documentation.",
-    "code": "View code on GitHub"
+    "code": "View code on GitHub",
+    "intro": "During my degree, I researched combinatorial optimization at the Algorithmic Experimentation Laboratory."
   },
   "labels": {
-    "roleLink": "View responsibilities and technologies",
     "technologies": "Core technologies",
     "roleDetails": "More about my role",
-    "viewDetails": "View details",
-    "openDetails": "View details: {{title}} at {{company}}",
-    "closeDetails": "Close details",
-    "backToTimeline": "Back to experience",
     "overview": "Overview",
     "responsibilities": "Key responsibilities",
     "achievements": "Achievements",
     "relatedLinks": "Related links",
     "teamImage": "{{company}} team",
-    "externalLink": "{{label}} (opens in a new tab)",
-    "types": {
-      "work": "Work",
-      "education": "Education",
-      "project": "Project",
-      "achievement": "Achievement"
-    }
+    "externalLink": "{{label}} (opens in a new tab)"
   },
   "footer": {
     "invitation": "Want to be part of my journey?",
@@ -289,7 +337,8 @@
     },
     "degree": "Technical training integrated with high school",
     "more": "More about the program",
-    "institute": "Visit IFMT"
+    "institute": "Visit IFMT",
+    "research": "I co-authored a study on <strong>drone roll control</strong>."
   },
   "santander": {
     "selection": "Selected for the <strong>back-end track</strong>",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Trans } from "react-i18next";
 import CaseStudyCover from "@/app/components/CaseStudyCover";
 import { useTranslation } from "@/services/i18n";
@@ -10,17 +11,47 @@ interface FleyeExperienceProps extends ExperienceProps {
   projects: FleyeProject[];
 }
 
-export default function FleyeExperience({ projects, event, onOpenDetails }: FleyeExperienceProps) {
-  // Translation
+function CapelaMetrics() {
+  const { t } = useTranslation();
+  const metrics = [
+    [t("timeline.fleye.metrics.users"), t("timeline.fleye.metrics.audience")],
+    [t("timeline.fleye.metrics.reduction"), t("timeline.fleye.metrics.impact")],
+  ];
+
+  return (
+    <div className="mb-4 grid grid-cols-[0.9fr_1.25fr] gap-3 lg:items-center lg:gap-4">
+      {metrics.map(([value, label]) => (
+        <p
+          key={value}
+          className="
+            flex flex-col items-start gap-1 text-pretty text-xs font-semibold leading-snug
+            last:border-l last:border-[var(--rule)] last:pl-3
+            lg:flex-row lg:items-center lg:gap-3 lg:text-[13px] lg:last:pl-5
+          "
+        >
+          <strong className="
+            whitespace-nowrap text-[25px] font-normal leading-[1.15] tracking-tight
+            shadow-[inset_0_-0.3em_0_var(--marker)] [font-family:var(--font-righteous)] md:text-[28px] lg:text-[32px]
+          ">
+            {value}
+          </strong>
+          <span>{label}</span>
+        </p>
+      ))}
+    </div>
+  );
+}
+
+export default function FleyeExperience({ projects, ...props }: FleyeExperienceProps) {
   const { t } = useTranslation();
 
-  // Render
   return (
     <WorkExperience
+      {...props}
       employer="fleye"
-      event={event}
       technologies={FLEYE_CORE_TECHNOLOGIES}
-      onOpenDetails={onOpenDetails}
+      count={projects.length}
+      highlights={<CapelaMetrics />}
     >
       {projects.map((project) => (
         <Contribution
@@ -29,7 +60,8 @@ export default function FleyeExperience({ projects, event, onOpenDetails }: Fley
           name={project.name}
           context={t(`timeline.fleye.${project.id}.context`)}
           color={project.color ?? "var(--theme-accent)"}
-          cover={<CaseStudyCover project={project} variant="thumbnail" />}
+          cover={<Image src={project.icon} alt="" width={36} height={36} unoptimized className="rounded-[10px]" />}
+          preview={<CaseStudyCover project={project} variant="thumbnail" />}
           summary={<Trans i18nKey={`timeline.fleye.${project.id}.contribution`} />}
           links={[{
             href: project.href,
