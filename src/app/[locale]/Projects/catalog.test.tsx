@@ -128,7 +128,26 @@ test("learning adapters preserve every original image, technology, icon and publ
   }
 });
 
-test("English learning descriptions, highlights and details remain unchanged", () => {
+test("learning dialogs link to the portfolio, SQL and Firebase sources in both languages", () => {
+  for (const locale of ["pt", "en"] as const) {
+    const projects = getLocalizedProjects(locale);
+    for (const [id, repository] of [
+      ["portfolio", "portfolio"],
+      ["postgres-nodejs-template", "sqlnode"],
+      ["firebase-functions-template", "FirebaseFunctionsTemplate"],
+    ]) {
+      const project = projects.find((entry) => entry.id === id);
+      assert.ok(project);
+      const dialog = renderToStaticMarkup(
+        <I18nProvider locale={locale}><ProjectDetails project={project} onClose={() => undefined} /></I18nProvider>,
+      );
+      assert.ok(dialog.includes(`href="https://github.com/DeividReinkeSchiitz/${repository}"`), id);
+      if (id === "portfolio") assert.doesNotMatch(dialog, /Three\.js|React Three Fiber/i);
+    }
+  }
+});
+
+test("English learning descriptions, highlights and details match the catalog sources", () => {
   const projects = getLocalizedProjects("en");
   for (const source of [...LEARNING_WEBSITE_PROJECTS, ...LEARNING_MOBILE_PROJECTS]) {
     const project = projects.find((entry) => entry.id === source.id);
@@ -212,7 +231,7 @@ test("featured cases and mobile learning projects use local raster screenshots f
 test("professional cards pair the original screens and icons with localized case study summaries", () => {
   const covers = [
     { id: "capela", screen: "capela-life-plan", stack: "React Native · AWS Lambda" },
-    { id: "ielb-plus", screen: "ielb-plus-library", stack: "AWS Lambda · Chromium" },
+    { id: "ielb-plus", screen: "ielb-plus-library", stack: "MongoDB · AWS Lambda · Chromium" },
     { id: "int6", screen: "int6", stack: "Node.js · AsyncLocalStorage" },
   ];
   for (const locale of ["pt", "en"] as const) {

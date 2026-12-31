@@ -46,6 +46,10 @@ To add an app or project, add its metadata to `PROJECTS` in `src/app/[locale]/Pr
 
 The resume download follows the active language. Public professional facts remain subject to `AGENTS.md`; local edits do not publish changes to LinkedIn.
 
+The learning section shows `FEATURED_LEARNING_IDS` in order. The remaining projects are available under the expandable list. Each interactive case study figure has a link button that copies the localized URL of the demo without query parameters.
+
+Case studies use static Open Graph and Twitter cards from `public/share/`. Run `npm run covers:build` when changing a case study title, its localized `coverTopic`, the project color or the artwork in `public/projects/{id}-cover.webp`. Commit the resulting JPEGs. Generation uses local fonts and artwork and runs separately from the site build.
+
 ## Verification
 
 Run `npm run typecheck` and `npm test` for TypeScript and focused locale, metadata, catalog, and translation-preservation checks. Run `npm run test:routing` after a production build to check route statuses, rendered languages, and static generation. `npm run lint` uses ESLint's flat configuration.

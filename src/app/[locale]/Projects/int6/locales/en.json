@@ -4,6 +4,12 @@
   "brand": "Fiber provisioning",
   "coverAlt": "INT6’s provisioning screen beside an illustrated Wi-Fi router and the same message in Portuguese and English.",
   "intro": "At Fleye, I localized INT6’s app for field technicians. How do you keep each installation’s instructions in the same language while the API serves several technicians at once?",
+  "invitation": "Want to talk about concurrency in Node.js?",
+  "summary": {
+    "problem": "With a global setting, one request could change the language of another request’s response.",
+    "decision": "I saved each installation’s language in MongoDB and isolated requests with AsyncLocalStorage in Node.js.",
+    "tradeoff": "Instructions stay in the same language throughout the installation. Preference changes apply only to new installations."
+  },
   "cta": "Simulate two installations",
   "product": "Explore INT6",
   "top": "Back to top",

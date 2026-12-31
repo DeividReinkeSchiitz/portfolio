@@ -1,7 +1,8 @@
-import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { TRANSLATION_RESOURCES } from "@/services/i18n/config";
 import { getLocalizedPath } from "@/services/i18n/utils";
 import type { ProjectLocale, ShowcaseProject } from "../../types";
 import styles from "./styles.module.css";
@@ -9,7 +10,15 @@ import styles from "./styles.module.css";
 interface CaseStudyProps {
   project: ShowcaseProject;
   locale: ProjectLocale;
-  copy: { back: string; caseStudy: string; intro: string; product: string; top: string };
+  copy: {
+    back: string;
+    caseStudy: string;
+    intro: string;
+    invitation: string;
+    summary: { problem: string; decision: string; tradeoff: string };
+    product: string;
+    top: string;
+  };
   brand: string;
   action: { href: string; label: string };
   className: string;
@@ -22,6 +31,7 @@ const CaseStudy = ({
   project, locale, copy, brand, action, className, cover, children, openInNewTab,
 }: CaseStudyProps) => {
   const back = getLocalizedPath("Projects#professional", locale);
+  const labels = TRANSLATION_RESOURCES[locale].translation.projects.study;
   const product = project.links.find(({ kind }) => kind === "product");
   const theme = { "--project-color": project.color } as CSSProperties;
 
@@ -49,9 +59,25 @@ const CaseStudy = ({
           </div>
           <div className={styles.cover}>{cover}</div>
         </header>
+        <dl className={styles.summary}>
+          {(["problem", "decision", "tradeoff"] as const).map((key) => (
+            <div key={key}>
+              <dt>{labels[key]}</dt>
+              <dd>{copy.summary[key]}</dd>
+            </div>
+          ))}
+        </dl>
         {children}
       </article>
       <footer className={styles.end}>
+        <div className={styles.invitation}>
+          <p>{copy.invitation}</p>
+          <Link href={getLocalizedPath("Contact", locale)} className="portfolio-pressable portfolio-primary">
+            <span className="portfolio-pressable-face portfolio-primary-face inline-flex items-center gap-2 px-5 py-3">
+              {labels.contact}<ArrowRight size={18} aria-hidden />
+            </span>
+          </Link>
+        </div>
         <Link href={back}><ArrowLeft size={18} aria-hidden />{copy.back}</Link>
         {product && (
           <a href={product.url} {...(openInNewTab && { target: "_blank", rel: "noopener noreferrer" })}>

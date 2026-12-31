@@ -59,22 +59,20 @@ export const LEARNING_WEBSITE_PROJECTS: LearningWebsiteProject[] = [
   {
     id: "portfolio",
     name: "Portfolio",
-    tagline: "Personal developer portfolio with stunning animations",
+    tagline: "Bilingual portfolio with interactive case studies",
     description:
-      "My personal developer portfolio, designed to showcase my <span>projects</span> and the " +
-      "technologies I <span>specialize</span> in. Built with Next.js and deployed on Oracle Cloud, " +
-      "featuring smooth page transitions, responsive design, animated backgrounds with motion, " +
-      "and a carefully crafted UI that represents my work and personality as a developer.",
+      "I built this portfolio with Next.js to explain engineering decisions through interactive examples. " +
+      "Each case study has its own URL in Portuguese and English.",
     image: "/projects/portfolio-home.webp",
     icon: "/projects/portfolio-icon.svg",
     live: "https://schiitz.com",
-    github: "https://github.com/DeividReinkeSchiitz/portpofio",
+    github: "https://github.com/DeividReinkeSchiitz/portfolio",
     color: "#A35139",
     role: "Full-Stack Developer",
     highlights: [
-      "Server-side rendered with Next.js for optimal performance and SEO",
-      "Custom animated background using Three.js and React Three Fiber",
-      "Framer Motion page transitions and micro-interactions throughout",
+      "Next.js prerenders the pages in both languages",
+      "A React component tracks the pointer and highlights the corresponding cell in a CSS background grid",
+      "Interactive diagrams illustrate how APIs handle concurrent requests and failures",
       "Self-hosted on Oracle Cloud with custom domain and CI/CD pipeline",
       "Fully responsive design from mobile to ultrawide displays",
     ],
@@ -469,7 +467,7 @@ export const LEARNING_OTHER_PROJECTS: LearningOtherProject[] = [
     id: 4,
     name: "Postgres Node.js Template",
     description:
-      "This template provides a structure for a <span>Node.js application</span> that connects to a PostgreSQL database using the pg library. It includes basic <span>CRUD operations</span>, an environment configuration setup, and a lightweight structure for scalability.",
+      "This learning project uses Express to handle requests and Sequelize to access PostgreSQL through the pg driver.",
     category: "template",
     image: "/sql_node.svg",
     icon: "/postgres.svg",
@@ -481,22 +479,17 @@ export const LEARNING_OTHER_PROJECTS: LearningOtherProject[] = [
       "Backend",
       "PG",
       "Express",
-      "CRUD",
-      "Environment",
       "Sequelize",
     ],
-    github: "https://github.com/DeividReinkeSchiitz/FirebaseFunctionsTemplate",
+    github: "https://github.com/DeividReinkeSchiitz/sqlnode",
     details: {
       fullDescription:
-        "A comprehensive Node.js template for PostgreSQL-based applications. Features Express server setup, database connection management, CRUD operations, and Sequelize ORM integration for scalable backend development.",
+        "POST / creates a user. GET / lists the records using the same Sequelize model.",
       features: [
-        "PostgreSQL connection with pg library",
-        "Express.js server configuration",
-        "Sequelize ORM integration",
-        "Complete CRUD operation examples",
-        "Environment variable management",
-        "Database migration support",
-        "RESTful API structure",
+        "PostgreSQL connection through the pg driver",
+        "Express routes for creating and listing users",
+        "A Sequelize user model",
+        "Migration setup with the Sequelize CLI",
       ],
       challenges: [
         "Designing efficient database schemas",

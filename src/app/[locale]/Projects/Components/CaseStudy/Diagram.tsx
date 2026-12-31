@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import DemoTitle from "./DemoTitle";
 import styles from "./Diagram.module.css";
 
 interface OptionsProps<T extends string | number> {
@@ -15,7 +16,7 @@ export function Options<T extends string | number>({
 }: OptionsProps<T>) {
   return (
     <figcaption>
-      <h3>{title}</h3>
+      <DemoTitle title={title} />
       <div role="group" aria-label={label ?? title}>
         {choices.map((value) => (
           <button key={value} type="button" aria-pressed={selected === value} onClick={() => onSelect(value)}>

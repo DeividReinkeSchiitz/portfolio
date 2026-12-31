@@ -2,6 +2,12 @@
   "back": "Back to projects",
   "caseStudy": "Case study",
   "intro": "In Capela, a prayer app used by more than 350,000 people, I reduced iOS hangs by 64% and implemented reminder rescheduling on AWS.",
+  "invitation": "Want to talk about AWS and mobile performance?",
+  "summary": {
+    "problem": "Changing a series could leave someone waiting for every reminder to be rescheduled.",
+    "decision": "I implemented background rescheduling. The Lambda function reads the latest series before updating the schedule.",
+    "tradeoff": "The API confirms the edit before rescheduling finishes. Persistent failures go to a dead-letter queue for investigation."
+  },
   "chapters": "In this case study",
   "role": "I worked on Capela from the first product discussions at Fleye. During refinement, I helped the team decide which parts of our existing codebase we could reuse and what we needed to adapt for Minha Biblioteca Católica.",
   "performance": {

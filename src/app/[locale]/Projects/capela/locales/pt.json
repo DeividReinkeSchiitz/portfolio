@@ -2,6 +2,12 @@
   "back": "Voltar aos projetos",
   "caseStudy": "Estudo de caso",
   "intro": "No Capela, app de oração com mais de 350 mil usuários, reduzi em 64% os travamentos no iOS e implementei o reagendamento de lembretes na AWS.",
+  "invitation": "Vamos conversar sobre AWS e desempenho mobile?",
+  "summary": {
+    "problem": "Ao mudar o horário de uma série, a pessoa teria de esperar pelo reagendamento de cada lembrete.",
+    "decision": "Implementei o reagendamento em segundo plano. A Lambda relê a série antes de atualizar os horários.",
+    "tradeoff": "A API confirma a edição antes de concluir o reagendamento. Falhas persistentes vão para uma fila de análise."
+  },
   "chapters": "Neste estudo",
   "role": "Participei da concepção do Capela na Fleye. Nos refinamentos, avaliei com a equipe quais recursos da nossa base de código podíamos aproveitar e quais precisávamos adaptar para a Minha Biblioteca Católica.",
   "performance": {

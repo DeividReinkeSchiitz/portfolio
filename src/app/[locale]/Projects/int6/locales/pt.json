@@ -4,6 +4,12 @@
   "brand": "Provisionamento de fibra óptica",
   "coverAlt": "Tela de provisionamento da INT6 ao lado de um roteador Wi-Fi ilustrado e da mesma mensagem em português e inglês.",
   "intro": "Na Fleye, implementei a tradução do app da INT6 para técnicos de campo. Como manter as instruções de cada instalação no mesmo idioma enquanto a API atende vários técnicos ao mesmo tempo?",
+  "invitation": "Vamos conversar sobre concorrência no Node.js?",
+  "summary": {
+    "problem": "Se a API usasse um idioma global, uma requisição poderia trocar o idioma da resposta de outra.",
+    "decision": "Salvei o idioma de cada instalação no MongoDB e isolei cada requisição com AsyncLocalStorage no Node.js.",
+    "tradeoff": "As instruções mantêm o mesmo idioma até o fim. Mudar a preferência só afeta novas instalações."
+  },
   "cta": "Simular duas instalações",
   "product": "Conhecer a INT6",
   "top": "Voltar ao topo",

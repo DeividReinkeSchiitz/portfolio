@@ -1,14 +1,17 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import PageHeader from "@/app/components/PageHeader";
 import { useTranslation } from "@/services/i18n";
 import ProjectCard from "../ProjectCard";
 import ProjectDetails from "../ProjectDetails";
-import { PROJECT_HEADER_ICONS, PROJECT_SECTION_IDS } from "../../constants";
+import { FEATURED_LEARNING_IDS, PROJECT_HEADER_ICONS, PROJECT_SECTION_IDS } from "../../constants";
 import { getProjectDetailsButtonId, getProjectFromFragment } from "../../utils";
-import type { ProjectId } from "../../types";
+import type { ProjectId, ShowcaseProject } from "../../types";
 import type { ProjectCatalogProps } from "./types";
+
+const learningGrid = "grid gap-6 sm:grid-cols-2 min-[1120px]:grid-cols-4";
 
 const ProjectCatalog = ({ projects }: ProjectCatalogProps) => {
   // Translation
@@ -19,6 +22,10 @@ const ProjectCatalog = ({ projects }: ProjectCatalogProps) => {
 
   // Derived/Memoized
   const selectedProject = projects.find((project) => project.id === selectedId);
+  const professional = projects.filter((project) => project.classification === "professional");
+  const learning = projects.filter((project) => project.classification === "learning");
+  const featured = FEATURED_LEARNING_IDS.flatMap((id) => learning.filter((project) => project.id === id));
+  const others = learning.filter((project) => !FEATURED_LEARNING_IDS.includes(project.id));
 
   // Callbacks
   const handleOpenDetails = (id: ProjectId) => setSelectedId(id);
@@ -59,6 +66,10 @@ const ProjectCatalog = ({ projects }: ProjectCatalogProps) => {
   }, [projects]);
 
   // Render
+  const renderProject = (project: ShowcaseProject) => (
+    <ProjectCard key={project.id} project={project} onOpenDetails={handleOpenDetails} />
+  );
+
   return (
     <main className="relative min-h-screen pb-16 text-[var(--theme-ink)]">
       <PageHeader
@@ -82,14 +93,26 @@ const ProjectCatalog = ({ projects }: ProjectCatalogProps) => {
                 {t(`projects.sections.${sectionId}.description`)}
               </p>
             </header>
-            <div className={sectionId === "professional"
-              ? "grid gap-5 md:grid-cols-3 md:gap-4 lg:gap-6"
-              : "grid gap-6 sm:grid-cols-2 lg:grid-cols-3"}
-            >
-              {projects.filter((project) => project.classification === sectionId).map((project) => (
-                <ProjectCard key={project.id} project={project} onOpenDetails={handleOpenDetails} />
-              ))}
-            </div>
+            {sectionId === "professional" ? (
+              <div className="grid gap-5 md:grid-cols-3 md:gap-4 lg:gap-6">{professional.map(renderProject)}</div>
+            ) : (
+              <>
+                <div className={learningGrid}>{featured.map(renderProject)}</div>
+                {others.length > 0 && (
+                  <details className="group">
+                    <summary className="portfolio-pressable mx-auto flex w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                      <span className="portfolio-pressable-face portfolio-secondary-face flex min-h-12 items-center gap-2 px-5 py-3 font-semibold">
+                        <span className="group-open:hidden">{t("projects.sections.learning.showMore")}</span>
+                        <span className="hidden group-open:inline">{t("projects.sections.learning.showLess")}</span>
+                        <span className="tabular-nums">({others.length})</span>
+                        <ChevronDown size={18} className="group-open:rotate-180" aria-hidden />
+                      </span>
+                    </summary>
+                    <div className={`mt-8 ${learningGrid}`}>{others.map(renderProject)}</div>
+                  </details>
+                )}
+              </>
+            )}
           </section>
         ))}
       </div>

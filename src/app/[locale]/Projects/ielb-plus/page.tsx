@@ -46,7 +46,7 @@ const IelbPlus = async ({ params }: LocaleRouteProps) => {
       locale={locale}
       copy={copy}
       brand="Igreja Evangélica Luterana do Brasil"
-      action={{ href: "#arquitetura", label: architecture.cta }}
+      action={{ href: "#consultas", label: batches.cta }}
       openInNewTab
       cover={<Cover project={project} service={documents.preview.service} opening={documents.preview.opening} />}
     >

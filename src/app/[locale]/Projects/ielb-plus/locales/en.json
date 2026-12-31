@@ -2,6 +2,12 @@
   "back": "Back to projects",
   "caseStudy": "Case study",
   "intro": "At Fleye, I built batch imports and reading plan enrollment for IELB+. The platform also generates PDF slides and leaflets for church services on AWS.",
+  "invitation": "Want to talk about batch processing?",
+  "summary": {
+    "problem": "A connection can drop after a write succeeds. Retrying the import could create a duplicate template.",
+    "decision": "Before writing, I query MongoDB in batches of up to 100 names and compare saved templates with the CSV.",
+    "tradeoff": "Recovery is manual. If a name matches but its contents differ, the importer stops before writing any new rows."
+  },
   "chapters": "In this study",
   "product": "IELB+ at Fleye",
   "top": "Back to top",
@@ -34,7 +40,6 @@
   },
   "architecture": {
     "nav": "AWS architecture",
-    "cta": "Explore the AWS architecture",
     "title": "From the admin panel to a PDF on AWS",
     "lead": "The API understands the rules of the service. To turn its content into pages, we need a browser with the right fonts and page dimensions. We isolated that step in a dedicated AWS Lambda function.",
     "diagram": {
@@ -95,6 +100,7 @@
     "check": "Before printing the PDF, Chromium measures the rendered content. When it exceeds the slide height, the generator moves the last block to the start of the next slide to preserve reading order. If a single response is too long, the generator splits it into smaller parts."
   },
   "batches": {
+    "cta": "Simulate batch queries",
     "nav": "Batch imports",
     "title": "Batch processing",
     "lead": "The same prayer can appear in many services. To help editors reuse it, I built a NestJS command that turns CSV rows into section templates. Before creating drafts, the importer needs to find out which templates already exist.",

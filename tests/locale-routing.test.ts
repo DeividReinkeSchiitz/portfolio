@@ -5,6 +5,7 @@ import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import { extname, resolve } from "node:path";
 import { after, before, test } from "node:test";
+import sharp from "sharp";
 import { getProjectMetadata } from "../src/app/[locale]/Projects/utils";
 import type { Locale } from "../src/services/i18n/types";
 
@@ -35,14 +36,14 @@ const PROJECT_TITLES = {
   professional: ["Capela", "IELB+", "INT6"],
   learning: {
     pt: [
-      "Painel administrativo", "Portfólio", "Twitter Clone", "Qacademic", "Pill Dispenser",
-      "Covid Data View", "Código C estruturado", "Comportc", "Template de Firebase Functions",
-      "Template de Postgres e Node.js", "Pacote NPM Window",
+      "Pill Dispenser", "Qacademic", "Comportc", "Pacote NPM Window",
+      "Painel administrativo", "Portfólio", "Twitter Clone", "Covid Data View",
+      "Código C estruturado", "Template de Firebase Functions", "Template de Postgres e Node.js",
     ],
     en: [
-      "Administrator Panel", "Portfolio", "Twitter Clone", "Qacademic", "Pill Dispenser",
-      "Covid Data View", "Structured C code", "Comportc", "Firebase Functions Template",
-      "Postgres Node.js Template", "Window NPM Package",
+      "Pill Dispenser", "Qacademic", "Comportc", "Window NPM Package",
+      "Administrator Panel", "Portfolio", "Twitter Clone", "Covid Data View",
+      "Structured C code", "Firebase Functions Template", "Postgres Node.js Template",
     ],
   },
 };
@@ -357,6 +358,43 @@ test("home leads with localized case studies and keeps the resume as the second 
   }
 });
 
+test("each case study has a localized static social image and shareable demos", async () => {
+  for (const { locale } of LOCALES) {
+    for (const id of ["capela", "ielb-plus", "int6"]) {
+      const path = `/${locale}/Projects/${id}`;
+      const html = await getHtml(path);
+      const meta = html.match(/<meta\b[^>]*>/g) ?? [];
+      const value = (key: string) => {
+        const tag = meta.find((tag) => (getAttribute(tag, "property") ?? getAttribute(tag, "name")) === key);
+        return getAttribute(tag ?? "", "content");
+      };
+      const imagePath = `/share/${id}-${locale}.jpg`;
+      assert.equal(value("og:image"), SITE_ORIGIN + imagePath);
+      assert.equal(value("twitter:image"), value("og:image"));
+      assert.equal(value("twitter:card"), "summary_large_image");
+      assert.ok(value("og:image:alt")?.includes(locale === "pt" ? "Estudo de caso" : "Case study"));
+      const response = await requestPage(imagePath);
+      assert.equal(response.status, 200);
+      const image = await sharp(await response.arrayBuffer()).metadata();
+      assert.deepEqual([image.format, image.width, image.height], ["jpeg", 1200, 630]);
+
+      const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+      assert.ok(main, path);
+      const summary = main.match(/<dl\b[^>]*>([\s\S]*?)<\/dl>/)?.[1];
+      assert.ok(summary && summary.includes(locale === "pt" ? "Decisão" : "Decision"), path);
+      assert.equal(summary.match(/<dd>/g)?.length, 3, path);
+      assert.ok(main.includes(`href="/${locale}/Contact"`), path);
+      const demos = [...main.matchAll(/(<figure\b[^>]*>)([\s\S]*?)<\/figure>/g)];
+      assert.ok(demos.length, path);
+      for (const [, tag, demo] of demos) {
+        const anchor = getAttribute(tag, "id");
+        assert.ok(anchor && main.split(`id="${anchor}"`).length === 2, tag);
+        assert.ok(demo.includes(locale === "pt" ? 'aria-label="Copiar link' : 'aria-label="Copy link'), anchor);
+      }
+    }
+  }
+});
+
 test("INT6 links the localized catalog to the API language and concurrency diagrams", async () => {
   for (const { locale } of LOCALES) {
     const path = `/${locale}/Projects/int6`;
@@ -398,7 +436,10 @@ test("IELB+ links the catalog to PDF generation, batch imports and reading plans
     const chapters = ["documentos", "arquitetura", "paginacao", "lotes", "planos"];
     assert.deepEqual([...main.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id), chapters);
     for (const id of chapters) assert.ok(main.includes(`href="#${id}"`));
-    assert.ok(main.split("</header>")[0].includes('href="#arquitetura"'));
+    assert.ok(main.split("</header>")[0].includes('href="#consultas"'));
+    assert.ok(main.includes('id="consultas"'));
+    assert.ok(card.includes(locale === "pt" ? "2.000" : "2,000"));
+    assert.ok(card.includes(locale === "pt" ? "20 consultas" : "20 MongoDB queries"));
     assert.ok(main.includes(`href="/${locale}/Projects#professional"`));
     const labels = locale === "pt"
       ? ["Congregação", "Gerar PDF", "Abrir PDF", "Falha na renderização", "Falas curtas"]
@@ -803,7 +844,7 @@ test("contact keeps its public destinations and the localized email message", as
   }
 });
 
-test("both projects pages render the complete ordered catalog", async () => {
+test("both projects pages feature four learning projects and disclose the rest exactly once", async () => {
   const metadata = getProjectMetadata();
   for (const [locale, learningTitles] of Object.entries(PROJECT_TITLES.learning)) {
     const path = `/${locale}/Projects`;
@@ -820,7 +861,20 @@ test("both projects pages render the complete ordered catalog", async () => {
       const section = sections[index];
       assert.ok(section);
       const cards = [...section[2].matchAll(/<article\b[^>]*>/g)].map((entry) => getAttribute(entry[0], "data-project-id"));
-      assert.deepEqual(cards, metadata.filter((project) => project.classification === classification).map(({ id }) => id), path);
+      const ids = metadata.filter((project) => project.classification === classification).map(({ id }) => id);
+      if (classification === "learning") {
+        const featured = ["pill-dispenser", "qacademic", "comportc", "window-npm-package"];
+        const details = section[2].match(/(<details\b[^>]*>)([\s\S]*?)<\/details>/);
+        assert.ok(details);
+        assert.doesNotMatch(details[1], /\sopen\b/);
+        assert.ok(details[2].includes(locale === "pt" ? "Ver outros projetos" : "Show more projects"));
+        assert.equal(section[2].split("<details")[0].match(/data-project-id=/g)?.length, featured.length);
+        const others = ids.filter((id) => !featured.includes(id));
+        assert.equal(details[2].match(/data-project-id=/g)?.length, others.length);
+        assert.deepEqual(cards, [...featured, ...others], path);
+      } else {
+        assert.deepEqual(cards, ids, path);
+      }
       const titles = [...section[2].matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)]
         .map((entry) => entry[1].replace(/<[^>]+>/g, "").trim());
       const preservedTitles = classification === "professional" ? expectedTitles.professional : expectedTitles.learning;

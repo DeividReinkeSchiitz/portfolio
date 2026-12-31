@@ -2,6 +2,7 @@
 
 import { Minus, Plus } from "lucide-react";
 import { useState } from "react";
+import DemoTitle from "../../Components/CaseStudy/DemoTitle";
 import { estimateDialogue, MAX_RESPONSES, MIN_RESPONSES } from "../dialogue";
 import type content from "../locales/pt.json";
 import common from "../styles.module.css";
@@ -46,7 +47,7 @@ const Pagination = ({ copy }: { copy: Lab }) => {
   return (
     <figure id="quebra-de-slide" className={common.figure}>
       <figcaption>
-        <h3>{copy.title}</h3>
+        <DemoTitle title={copy.title} />
         <div className={styles.font}>{copy.font} <b>{font} px</b></div>
       </figcaption>
       <div className={styles.controls}>
