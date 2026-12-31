@@ -65,7 +65,7 @@ export const LEARNING_WEBSITE_PROJECTS: LearningWebsiteProject[] = [
       "technologies I <span>specialize</span> in. Built with Next.js and deployed on Oracle Cloud, " +
       "featuring smooth page transitions, responsive design, animated backgrounds with motion, " +
       "and a carefully crafted UI that represents my work and personality as a developer.",
-    image: "portfolio.svg",
+    image: "/projects/portfolio-home.webp",
     icon: "/projects/portfolio-icon.svg",
     live: "https://schiitz.com",
     github: "https://github.com/DeividReinkeSchiitz/portpofio",
