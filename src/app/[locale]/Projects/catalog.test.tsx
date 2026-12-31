@@ -193,13 +193,16 @@ test("all reused local assets exist and proprietary products have public evidenc
   assert.equal(getProjectPlainText("A <span>project</span> description"), "A project description");
 });
 
-test("the initial featured cases have existing local screenshot files", () => {
+test("featured cases and mobile learning projects use local raster screenshots for covers and galleries", () => {
   const catalog = getProjectMetadata();
-  for (const id of ["capela", "ielb-plus", "int6"]) {
+  const ids = ["capela", "ielb-plus", "int6", ...LEARNING_MOBILE_PROJECTS.map((project) => project.id)];
+  for (const id of ids) {
     const project = catalog.find((item) => item.id === id);
     assert.ok(project, id);
     assert.ok(project.images.length > 0, id);
-    for (const image of project.images) {
+    const screenshots = new Set(project.images);
+    if (project.cover) screenshots.add(project.cover);
+    for (const image of screenshots) {
       assert.match(image, /^\/(?:[\w.-]+\/)*[\w.-]+\.(?:webp|avif|png|jpe?g)$/i, id);
       assert.ok(existsSync(join(process.cwd(), "public", image)), image);
     }

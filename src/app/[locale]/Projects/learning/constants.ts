@@ -65,7 +65,7 @@ export const LEARNING_WEBSITE_PROJECTS: LearningWebsiteProject[] = [
       "technologies I <span>specialize</span> in. Built with Next.js and deployed on Oracle Cloud, " +
       "featuring smooth page transitions, responsive design, animated backgrounds with motion, " +
       "and a carefully crafted UI that represents my work and personality as a developer.",
-    image: "portfolio.svg",
+    image: "/projects/portfolio-home.webp",
     icon: "/projects/portfolio-icon.svg",
     live: "https://schiitz.com",
     github: "https://github.com/DeividReinkeSchiitz/portpofio",
@@ -170,7 +170,7 @@ export const LEARNING_MOBILE_PROJECTS: LearningMobileProject[] = [
       "directly from their phones — replacing a clunky desktop-only portal with a fast, offline-capable " +
       "mobile experience.",
     icon: "qacademic_icon.svg",
-    images: ["/qacademic1.svg", "/qacademic2.svg", "/qacademic3.svg"],
+    images: ["/projects/qacademic-1.webp", "/projects/qacademic-2.webp", "/projects/qacademic-3.webp"],
     github: "https://github.com/DeividReinkeSchiitz/Qacademic",
     color: "#04B84F",
     role: "Full-Stack Developer",
@@ -223,7 +223,7 @@ export const LEARNING_MOBILE_PROJECTS: LearningMobileProject[] = [
       " to schedule doses, send reminders and track dose history. I used the <span>ESP8266</span> and <span>ESP32</span>" +
       " in different versions of the physical dispenser.",
     icon: "pill_icon.svg",
-    images: ["/pill1.svg", "/pill2.svg", "/pill3.svg"],
+    images: ["/projects/pill-dispenser-1.webp", "/projects/pill-dispenser-2.webp", "/projects/pill-dispenser-3.webp"],
     github: "https://github.com/DeividReinkeSchiitz/PillDispenser",
     color: "#2274A1",
     role: "Full-Stack & IoT Developer",
@@ -291,7 +291,7 @@ export const LEARNING_MOBILE_PROJECTS: LearningMobileProject[] = [
       "charts, country comparison, and historical data visualization — built as a learning project " +
       "that turned into a genuinely useful tool during the pandemic.",
     icon: "covid.svg",
-    images: ["/covid1.svg", "/covid2.svg", "/covid3.svg"],
+    images: ["/projects/covid-data-view-1.webp", "/projects/covid-data-view-2.webp", "/projects/covid-data-view-3.webp"],
     github: "https://github.com/DeividReinkeSchiitz/covid-19",
     color: "#A90714",
     role: "Mobile Developer",
