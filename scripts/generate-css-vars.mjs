@@ -1,13 +1,9 @@
 #!/usr/bin/env node
 
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import { colors } from "../src/app/colors.js";
 
-// Clear require cache to ensure fresh load
-delete require.cache[require.resolve("../src/app/colors")];
-const { colors } = require("../src/app/colors");
-
-const globalsPath = path.join(__dirname, "../src/app/globals.css");
+const globalsPath = new URL("../src/app/globals.css", import.meta.url);
 
 const colorCount = Object.keys(colors).length;
 console.log(`Loaded ${colorCount} colors from colors.js`);

@@ -1,5 +1,5 @@
 import type { Config } from "tailwindcss";
-const { colors } = require("./src/app/colors");
+import { colors } from "./src/app/colors";
 
 export default {
   content: [
