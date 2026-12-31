@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import type { NavItemProps } from "./types";
 
-const NavItem = ({ href, label, isActive, index, onNavigate }: NavItemProps) => (
+const NavItem = ({ href, label, current, index, onNavigate }: NavItemProps) => (
   <motion.div
     className="relative"
     initial={{ opacity: 0, y: -8 }}
@@ -13,9 +13,11 @@ const NavItem = ({ href, label, isActive, index, onNavigate }: NavItemProps) => 
   >
     <Link
       href={href}
-      aria-current={isActive && "page"}
+      aria-current={current}
       onClick={onNavigate}
-      className="relative block rounded-lg px-4 py-2 text-sm leading-5 underline-offset-4 hover:underline aria-[current=page]:font-semibold aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:decoration-[var(--theme-page-accent)]"
+      className={`relative block rounded-lg px-4 py-2 text-sm leading-5 underline-offset-4 hover:underline ${
+        current ? "font-semibold underline decoration-2 decoration-[var(--theme-page-accent)]" : ""
+      }`}
     >
       {label}
     </Link>

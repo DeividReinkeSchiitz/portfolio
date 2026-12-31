@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import sitemap from "@/app/sitemap";
+import { getStudyCatalog } from "@/app/[locale]/Projects/studies";
 import robots from "@/app/robots";
 import { LOCALIZED_PAGES, SUPPORTED_LOCALES } from "./constants";
 import { getPageMetadata } from "./metadata/utils";
@@ -38,7 +39,10 @@ describe("localized metadata", () => {
     const siteUrl = getSiteUrl();
     const entries = sitemap();
 
-    const expectedCount = SUPPORTED_LOCALES.length * LOCALIZED_PAGES.length;
+    const expectedCount = SUPPORTED_LOCALES.reduce((count, locale) => {
+      const topics = Object.values(getStudyCatalog(locale)).flatMap((project) => project.topics);
+      return count + LOCALIZED_PAGES.length + topics.length;
+    }, 0);
     assert.equal(entries.length, expectedCount);
     assert.equal(new Set(entries.map(({ url }) => url)).size, expectedCount);
     assert.ok(entries.every(({ url }) => url.startsWith(`${siteUrl}/`)));

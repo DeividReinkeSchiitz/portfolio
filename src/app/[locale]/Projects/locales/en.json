@@ -23,8 +23,8 @@
   },
   "labels": {
     "details": "View details",
-    "caseStudy": "Read case study",
-    "caseStudyFor": "Read the {{name}} case study",
+    "caseStudy": "View case studies",
+    "caseStudyFor": "View case studies for {{name}}",
     "detailsFor": "View details for {{name}}",
     "close": "Close details",
     "escape": "Press Escape to close",
@@ -479,6 +479,11 @@
     "Expo": "Expo"
   },
   "study": {
+    "index": "Case studies",
+    "previous": "Previous",
+    "next": "Next",
+    "back": "Back to projects",
+    "top": "Back to top",
     "problem": "Challenge",
     "decision": "Decision",
     "tradeoff": "Trade-off",

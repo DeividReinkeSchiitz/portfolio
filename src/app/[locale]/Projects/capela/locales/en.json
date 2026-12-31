@@ -1,6 +1,4 @@
 {
-  "back": "Back to projects",
-  "caseStudy": "Case study",
   "intro": "In Capela, a prayer app used by more than 350,000 people, I reduced iOS hangs by 64% and implemented reminder rescheduling on AWS.",
   "invitation": "Want to talk about AWS and mobile performance?",
   "summary": {
@@ -8,10 +6,10 @@
     "decision": "I implemented background rescheduling. The Lambda function reads the latest series before updating the schedule.",
     "tradeoff": "The API confirms the edit before rescheduling finishes. Persistent failures go to a dead-letter queue for investigation."
   },
-  "chapters": "In this case study",
   "role": "I worked on Capela from the first product discussions at Fleye. During refinement, I helped the team decide which parts of our existing codebase we could reuse and what we needed to adapt for Minha Biblioteca Católica.",
   "performance": {
-    "nav": "Mobile performance",
+    "nav": "iOS performance",
+    "description": "How I investigated animation hitches and hangs on iPhone.",
     "title": "Mobile performance and stability",
     "lead": "While scrolling on an iPhone, an animation could skip frames or the app could stop responding. I used Xcode’s profiling tools to tell these symptoms apart and investigate scrolling in React Native.",
     "metrics": {
@@ -54,7 +52,7 @@
   },
   "architecture": {
     "nav": "AWS architecture",
-    "cta": "Explore the AWS architecture",
+    "description": "How to reschedule a series of reminders in the background.",
     "title": "Serverless architecture on AWS",
     "intro": "I helped design Capela’s Life Plan backend and implemented reminder rescheduling. People needed to edit a whole series without waiting for every schedule to be updated.",
     "map": {
@@ -132,6 +130,7 @@
   },
   "pages": {
     "nav": "Configurable pages",
+    "description": "How to publish a page without releasing an app update.",
     "title": "Pages the editorial team can change",
     "lead": "How could editors highlight a novena or prepare a Holy Week page without waiting for another app release? Fleye’s codebase already organized content in groups. We expanded the formats editors could combine and reorder.",
     "gridTitle": "One new format, two app versions",
@@ -164,6 +163,7 @@
   },
   "plan": {
     "nav": "Life Plan",
+    "description": "How to skip today’s notification and keep tomorrow’s reminder.",
     "title": "Today’s reminder and tomorrow’s routine",
     "lead": "Someone moves their morning prayer from 7 to 8 a.m. and then marks it as done for today. Tomorrow they want a reminder at 8. Today that same notification would be a mistake.",
     "seriesTitle": "Editing “this and following”",
@@ -198,6 +198,5 @@
     "scale": "Life Plan notifications sent each month, according to Fleye.",
     "source": "Read Fleye’s technical write-up"
   },
-  "product": "Explore Capela",
-  "top": "Back to top"
+  "product": "Explore Capela"
 }

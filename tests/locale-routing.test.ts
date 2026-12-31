@@ -6,6 +6,8 @@ import { readFile, readdir } from "node:fs/promises";
 import { extname, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import sharp from "sharp";
+import { getLegacyDestination } from "../src/app/[locale]/Projects/Components/CaseStudy/links";
+import { getStudyCatalog, type StudyProject } from "../src/app/[locale]/Projects/studies";
 import { getProjectMetadata } from "../src/app/[locale]/Projects/utils";
 import type { Locale } from "../src/services/i18n/types";
 
@@ -14,10 +16,32 @@ const LOCALES = [
   { locale: "en", language: "en", opposite: "pt", resume: "/resume/resume.pdf" },
 ] satisfies { locale: Locale; language: string; opposite: Locale; resume: string }[];
 const NAVIGATION = ["Home", "Projects", "Timeline", "Contact"];
-const PAGES = [...NAVIGATION, "Projects/capela", "Projects/ielb-plus", "Projects/int6"];
+const STUDIES = {
+  capela: {
+    performance: ["liturgia", "aviso"],
+    arquitetura: ["lembrete", "publicacao"],
+    plano: ["ordem-dos-eventos"],
+    paginas: ["previa-pagina"],
+  },
+  "ielb-plus": {
+    documentos: ["formatos"],
+    arquitetura: ["fluxo-pdf"],
+    paginacao: ["quebra-de-slide"],
+    lotes: ["consultas", "importacao"],
+    planos: ["participacao", "sequencia"],
+  },
+  int6: {
+    idioma: ["idioma-api"],
+    concorrencia: ["ordem-de-execucao"],
+  },
+} satisfies Record<StudyProject, Record<string, string[]>>;
+const STUDY_PAGES = Object.entries(STUDIES).flatMap(([id, topics]) =>
+  Object.keys(topics).map((slug) => `Projects/${id}/${slug}`),
+);
+const PAGES = [...NAVIGATION, "Projects/capela", "Projects/ielb-plus", "Projects/int6", ...STUDY_PAGES];
 const PAGE_TITLES = {
-  pt: ["Desenvolvedor Full Stack", "Projetos", "Experiência", "Contato", "Capela · Estudo de caso", "IELB+ · Estudo de caso", "INT6 · Estudo de caso"],
-  en: ["Full Stack Developer", "Projects", "Experience", "Contact", "Capela · Case study", "IELB+ · Case study", "INT6 · Case study"],
+  pt: ["Desenvolvedor Full Stack", "Projetos", "Experiência", "Contato", "Capela · Estudos de caso", "IELB+ · Estudos de caso", "INT6 · Estudos de caso"],
+  en: ["Full Stack Developer", "Projects", "Experience", "Contact", "Capela · Case studies", "IELB+ · Case studies", "INT6 · Case studies"],
 };
 const CANONICAL_PATHS = LOCALES.flatMap(({ locale }) =>
   PAGES.map((page) => `/${locale}/${page}`),
@@ -243,8 +267,9 @@ test("all canonical pages send their own HTML language", async () => {
       const htmlTag = html.match(/<html\b[^>]*>/)?.[0];
       assert.ok(htmlTag, path);
       assert.equal(getAttribute(htmlTag, "lang"), language, path);
-      const title = locale === "pt" ? PAGE_TITLES.pt[index] : PAGE_TITLES.en[index];
-      assert.ok(html.includes(`<title>${title} | Deivid Reinke Schiitz</title>`), path);
+      if (!STUDY_PAGES.includes(page)) {
+        assert.ok(html.includes(`<title>${PAGE_TITLES[locale][index]} | Deivid Reinke Schiitz</title>`), path);
+      }
       const navigation = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0];
       assert.ok(navigation, path);
       for (const destination of NAVIGATION) {
@@ -358,107 +383,145 @@ test("home leads with localized case studies and keeps the resume as the second 
   }
 });
 
-test("each case study has a localized static social image and shareable demos", async () => {
+const getMain = (html: string) => {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  assert.ok(main);
+  return main;
+};
+
+test("each professional card opens a short localized index with one link per topic", async () => {
   for (const { locale } of LOCALES) {
-    for (const id of ["capela", "ielb-plus", "int6"]) {
-      const path = `/${locale}/Projects/${id}`;
+    const catalog = await getHtml("/" + locale + "/Projects");
+    for (const [id, topics] of Object.entries(STUDIES)) {
+      const path = "/" + locale + "/Projects/" + id;
+      const card = catalog.match(new RegExp('<article\\b[^>]*data-project-id="' + id + '"[\\s\\S]*?</article>'))?.[0];
+      assert.ok(card && card.includes('href="' + path + '"'), path);
+      assert.ok(card.includes('aria-haspopup="dialog"'));
+      assert.ok(card.includes(locale === "pt" ? "Ver estudos de caso" : "View case studies"));
+      if (id === "ielb-plus") {
+        assert.ok(card.includes(locale === "pt" ? "2.000" : "2,000"));
+        assert.ok(card.includes(locale === "pt" ? "20 consultas" : "20 MongoDB queries"));
+      }
+
+      const main = getMain(await getHtml(path));
+      assert.ok(main.includes('href="/' + locale + '/Projects#professional"'));
+      assert.ok(main.includes('href="/' + locale + '/Contact"'));
+      assert.doesNotMatch(main, /<(figure|article|dl)\b/);
+      const links = main.match(/<nav\b[\s\S]*?<\/nav>/)?.[0].match(/<a\b[^>]*>/g) ?? [];
+      assert.deepEqual(links.map((tag) => getAttribute(tag, "href")),
+        Object.keys(topics).map((slug) => path + "/" + slug));
+    }
+  }
+});
+
+test("each topic has its own heading, shareable demos and adjacent links within the project", async () => {
+  for (const { locale } of LOCALES) {
+    const catalog = getStudyCatalog(locale);
+    for (const id of Object.keys(STUDIES) as StudyProject[]) {
+      const topics = STUDIES[id];
+      const index = "/" + locale + "/Projects/" + id;
+      const page = getMain(await getHtml(index));
+      const project = page.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, "");
+      const labels = [...page.matchAll(/<li\b[^>]*>[\s\S]*?<strong>([^<]+)<\/strong>/g)].map(([, label]) => label);
+      const slugs = Object.keys(topics);
+      for (const [position, [slug, anchors]] of Object.entries(topics).entries()) {
+        const path = index + "/" + slug;
+        const html = await getHtml(path);
+        const main = getMain(html);
+        assert.equal((main.match(/<h1\b/g) ?? []).length, 1, path);
+        assert.ok(html.includes("<title>" + labels[position] + " · " + project + " | Deivid Reinke Schiitz</title>"), path);
+        assert.ok(main.includes('href="' + index + '"'));
+        assert.ok(main.includes('href="/' + locale + '/Contact"'));
+        const links = main.match(/<a\b[^>]*>/g) ?? [];
+        for (const [rel, target] of [["prev", slugs[position - 1]], ["next", slugs[position + 1]]]) {
+          const link = links.find((tag) => getAttribute(tag, "rel") === rel);
+          assert.equal(link && getAttribute(link, "href"), target && index + "/" + target, path);
+        }
+
+        const demos = [...main.matchAll(/(<figure\b[^>]*>)([\s\S]*?)<\/figure>/g)];
+        assert.deepEqual(demos.map(([, tag]) => getAttribute(tag, "id")), anchors, path);
+        for (const [, tag, demo] of demos) {
+          const anchor = getAttribute(tag, "id");
+          assert.ok(anchor && main.split('id="' + anchor + '"').length === 2, tag);
+          const legacy = getLegacyDestination({ index, topics: catalog[id].topics }, { hash: "#" + anchor, search: "" });
+          assert.equal(legacy, path + "#" + anchor);
+          assert.ok(demo.includes(locale === "pt" ? 'aria-label="Copiar link' : 'aria-label="Copy link'), anchor);
+        }
+
+        if (["capela/arquitetura", "ielb-plus/lotes", "int6/concorrencia"].includes(id + "/" + slug)) {
+          const summary = main.match(/<dl\b[^>]*>([\s\S]*?)<\/dl>/)?.[1];
+          assert.ok(summary && summary.includes(locale === "pt" ? "Decisão" : "Decision"), path);
+          assert.equal(summary.match(/<dd>/g)?.length, 3, path);
+        }
+      }
+    }
+  }
+});
+
+test("each project index and topic publishes its own localized static sharing image", async () => {
+  for (const { locale } of LOCALES) {
+    for (const page of PAGES.filter((path) => path.startsWith("Projects/"))) {
+      const path = "/" + locale + "/" + page;
       const html = await getHtml(path);
       const meta = html.match(/<meta\b[^>]*>/g) ?? [];
       const value = (key: string) => {
         const tag = meta.find((tag) => (getAttribute(tag, "property") ?? getAttribute(tag, "name")) === key);
         return getAttribute(tag ?? "", "content");
       };
-      const imagePath = `/share/${id}-${locale}.jpg`;
+      const imagePath = "/share/" + page.split("/").slice(1).join("-") + "-" + locale + ".jpg";
+      assert.equal(value("og:url"), SITE_ORIGIN + path);
       assert.equal(value("og:image"), SITE_ORIGIN + imagePath);
       assert.equal(value("twitter:image"), value("og:image"));
       assert.equal(value("twitter:card"), "summary_large_image");
-      assert.ok(value("og:image:alt")?.includes(locale === "pt" ? "Estudo de caso" : "Case study"));
+      assert.ok(value("og:image:alt")?.includes(value("og:title")?.split(" | ")[0] ?? "missing title"));
       const response = await requestPage(imagePath);
       assert.equal(response.status, 200);
       const image = await sharp(await response.arrayBuffer()).metadata();
       assert.deepEqual([image.format, image.width, image.height], ["jpeg", 1200, 630]);
-
-      const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
-      assert.ok(main, path);
-      const summary = main.match(/<dl\b[^>]*>([\s\S]*?)<\/dl>/)?.[1];
-      assert.ok(summary && summary.includes(locale === "pt" ? "Decisão" : "Decision"), path);
-      assert.equal(summary.match(/<dd>/g)?.length, 3, path);
-      assert.ok(main.includes(`href="/${locale}/Contact"`), path);
-      const demos = [...main.matchAll(/(<figure\b[^>]*>)([\s\S]*?)<\/figure>/g)];
-      assert.ok(demos.length, path);
-      for (const [, tag, demo] of demos) {
-        const anchor = getAttribute(tag, "id");
-        assert.ok(anchor && main.split(`id="${anchor}"`).length === 2, tag);
-        assert.ok(demo.includes(locale === "pt" ? 'aria-label="Copiar link' : 'aria-label="Copy link'), anchor);
-      }
     }
   }
 });
 
-test("INT6 links the localized catalog to the API language and concurrency diagrams", async () => {
+test("INT6 separates installation language from concurrent request contexts", async () => {
   for (const { locale } of LOCALES) {
-    const path = `/${locale}/Projects/int6`;
-    const catalog = await getHtml(`/${locale}/Projects`);
-    const card = catalog.match(/<article\b[^>]*data-project-id="int6"[\s\S]*?<\/article>/)?.[0];
-    assert.ok(card);
-    assert.ok(card.includes(`href="${path}"`));
-    assert.ok(card.includes('aria-haspopup="dialog"'));
-    const study = await getHtml(path);
-    const main = study.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
-    assert.ok(main);
-    assert.ok(main.includes(`href="/${locale}/Projects#professional"`));
-    assert.ok(main.includes('href="#idioma"'));
-    assert.ok(main.includes('id="idioma"'));
-    assert.ok(main.includes('id="concorrencia"'));
-    const labels = locale === "pt"
-      ? ["Um idioma por instalação", "Consultas", "Legado", "Idioma global", "Contextos isolados"]
-      : ["One language per installation", "Requests", "Legacy", "Global language", "Isolated contexts"];
-    for (const label of [...labels, "MongoDB", "AsyncLocalStorage", "Content-Language"]) {
-      assert.ok(main.includes(label), label);
-    }
-    assert.equal((main.match(/<figure\b/g) ?? []).length, 2);
-    assert.ok(main.includes('lang="pt-BR">Fluxo finalizado'));
-    assert.ok(main.includes('lang="es">Flujo finalizado'));
+    const path = "/" + locale + "/Projects/int6/";
+    const language = getMain(await getHtml(path + "idioma"));
+    const concurrency = getMain(await getHtml(path + "concorrencia"));
+    const labels = locale === "pt" ? ["Um idioma por instalação", "Consultas", "Legado"]
+      : ["One language per installation", "Requests", "Legacy"];
+    for (const label of [...labels, "MongoDB", "Content-Language"]) assert.ok(language.includes(label), label);
+    assert.ok(language.includes('lang="pt-BR">Fluxo finalizado'));
+    assert.ok(language.includes('lang="es">Flujo finalizado'));
+    const controls = locale === "pt" ? ["Idioma global", "Contextos isolados"] : ["Global language", "Isolated contexts"];
+    for (const label of [...controls, "AsyncLocalStorage"]) assert.ok(concurrency.includes(label), label);
   }
 });
 
-test("IELB+ links the catalog to PDF generation, batch imports and reading plans", async () => {
+test("IELB+ keeps PDF generation, batch imports and reading plans on their respective pages", async () => {
   for (const { locale } of LOCALES) {
-    const path = `/${locale}/Projects/ielb-plus`;
-    const catalog = await getHtml(`/${locale}/Projects`);
-    const card = catalog.match(/<article\b[^>]*data-project-id="ielb-plus"[\s\S]*?<\/article>/)?.[0];
-    assert.ok(card);
-    assert.ok(card.includes(`href="${path}"`));
-    assert.ok(card.includes('aria-haspopup="dialog"'));
-    const study = await getHtml(path);
-    const main = study.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
-    assert.ok(main);
-    const chapters = ["documentos", "arquitetura", "paginacao", "lotes", "planos"];
-    assert.deepEqual([...main.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id), chapters);
-    for (const id of chapters) assert.ok(main.includes(`href="#${id}"`));
-    assert.ok(main.split("</header>")[0].includes('href="#consultas"'));
-    assert.ok(main.includes('id="consultas"'));
-    assert.ok(card.includes(locale === "pt" ? "2.000" : "2,000"));
-    assert.ok(card.includes(locale === "pt" ? "20 consultas" : "20 MongoDB queries"));
-    assert.ok(main.includes(`href="/${locale}/Projects#professional"`));
+    const path = "/" + locale + "/Projects/ielb-plus/";
+    const documents = getMain(await getHtml(path + "documentos"));
+    const architecture = getMain(await getHtml(path + "arquitetura"));
+    const pagination = getMain(await getHtml(path + "paginacao"));
+    assert.ok(documents.includes(locale === "pt" ? "Congregação" : "Congregation"));
+    assert.ok(pagination.includes(locale === "pt" ? "Falas curtas" : "Short responses"));
+    assert.equal((pagination.match(/type="range"/g) ?? []).length, 1);
     const labels = locale === "pt"
-      ? ["Congregação", "Gerar PDF", "Abrir PDF", "Falha na renderização", "Falas curtas"]
-      : ["Congregation", "Generate PDF", "Open PDF", "Rendering failure", "Short responses"];
-    for (const label of [...labels, "NestJS", "AWS Lambda", "Chromium", "Amazon S3", "AWS CDK"]) {
-      assert.ok(main.includes(label), label);
+      ? ["Gerar PDF", "Abrir PDF", "Falha na renderização"]
+      : ["Generate PDF", "Open PDF", "Rendering failure"];
+    for (const label of [...labels, "AWS Lambda", "Chromium", "Amazon S3", "AWS CDK"]) {
+      assert.ok(architecture.includes(label), label);
     }
-    const imports = main.match(/<section\b[^>]*id="lotes"[\s\S]*?<\/section>/)?.[0];
-    assert.ok(imports);
+    const imports = getMain(await getHtml(path + "lotes"));
     assert.ok(imports.includes('id="retomada"'));
     const controls = locale === "pt"
       ? ["2.000", "Prévia", "Falha", "Retomada", "Conflito", "Sem confirmação"]
       : ["2,000", "Dry run", "Failure", "Resume", "Conflict", "Unconfirmed"];
-    for (const label of [...controls, "MongoDB", "CSV", "JSONL", "$in"]) assert.ok(imports.includes(label), label);
+    for (const label of [...controls, "NestJS", "MongoDB", "CSV", "JSONL", "$in"]) assert.ok(imports.includes(label), label);
     assert.ok(imports.includes('max="2000"'));
-    assert.equal((main.match(/type="range"/g) ?? []).length, 2);
+    assert.equal((imports.match(/type="range"/g) ?? []).length, 1);
 
-    const plans = main.match(/<section\b[^>]*id="planos"[\s\S]*?<\/section>/)?.[0];
-    assert.ok(plans);
+    const plans = getMain(await getHtml(path + "planos"));
     assert.ok(plans.includes('id="continuar"'));
     const planLabels = locale === "pt"
       ? ["Planos de leitura", "4 pedidos", "Reenvio", "Saída", "Retorno", "Falha", "Restaurar exemplo", "O descanso"]
@@ -469,24 +532,17 @@ test("IELB+ links the catalog to PDF generation, batch imports and reading plans
   }
 });
 
-test("Capela opens from the catalog with ordered chapters and direct access to the AWS design", async () => {
+test("Capela separates performance, AWS and reminder diagrams and preserves the original screens", async () => {
   for (const { locale } of LOCALES) {
-    const path = `/${locale}/Projects/capela`;
-    const catalog = await getHtml(`/${locale}/Projects`);
-    const card = catalog.match(/<article\b[^>]*data-project-id="capela"[\s\S]*?<\/article>/)?.[0];
-    assert.ok(card);
-    assert.ok(card.includes(`href="${path}"`));
-    assert.ok(card.includes('aria-haspopup="dialog"'));
-    const study = await getHtml(path);
-    const main = study.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
-    assert.ok(main);
-    assert.ok(main.includes(locale === "pt" ? "Performance e estabilidade mobile" : "Mobile performance and stability"));
-    const chapters = ["performance", "arquitetura", "plano", "paginas"];
-    assert.deepEqual([...main.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id), chapters);
-    for (const id of chapters) assert.ok(main.includes(`href="#${id}"`));
-    assert.ok(main.split("</header>")[0].includes('href="#arquitetura"'));
-    const architecture = main.match(/<section\b[^>]*id="arquitetura"[\s\S]*?<\/section>/)?.[0];
-    assert.ok(architecture);
+    const path = "/" + locale + "/Projects/capela";
+    const index = getMain(await getHtml(path));
+    const performance = getMain(await getHtml(path + "/performance"));
+    const architecture = getMain(await getHtml(path + "/arquitetura"));
+    const plan = getMain(await getHtml(path + "/plano"));
+    assert.ok(performance.includes(locale === "pt" ? "Performance e estabilidade mobile" : "Mobile performance and stability"));
+    assert.ok(performance.includes("/projects/capela-liturgy.webp"));
+    assert.ok(plan.includes("/projects/capela-life-plan.webp"));
+    for (const image of ["prayers", "novenas"]) assert.ok(index.includes("/projects/capela-" + image + ".webp"));
     for (const service of ["API Gateway", "AWS Lambda", "MongoDB Atlas", "Amazon SNS", "Amazon SQS", "EventBridge Scheduler", "AWS CDK"]) {
       assert.ok(architecture.includes(service), service);
     }
@@ -494,21 +550,16 @@ test("Capela opens from the catalog with ordered chapters and direct access to t
       ? ["Envio normal", "Prática concluída", "Falha persistente"]
       : ["Normal delivery", "Already completed", "Persistent failure"];
     for (const label of scenarios) assert.ok(architecture.includes(label), label);
-    assert.equal((main.match(/<figure\b/g) ?? []).length, 6);
-    assert.ok(main.includes(`href="/${locale}/Projects#professional"`));
-    for (const image of ["prayers", "novenas", "liturgy", "life-plan"]) {
-      assert.ok(main.includes(`/projects/capela-${image}.webp`), image);
-    }
   }
 });
 
 test("Capela links the editorial workflow to the current scheduled publishing design within AWS", async () => {
   for (const { locale } of LOCALES) {
-    const study = await getHtml(`/${locale}/Projects/capela`);
-    const aws = study.match(/<section\b[^>]*id="arquitetura"[\s\S]*?<\/section>/)?.[0];
-    const pages = study.match(/<section\b[^>]*id="paginas"[\s\S]*?<\/section>/)?.[0];
-    assert.ok(aws?.includes('href="#scheduled-update"'));
-    assert.ok(pages?.includes('href="#scheduled-update"'));
+    const path = "/" + locale + "/Projects/capela";
+    const aws = getMain(await getHtml(path + "/arquitetura"));
+    const pages = getMain(await getHtml(path + "/paginas"));
+    assert.ok(aws.includes('href="#scheduled-update"'));
+    assert.ok(pages.includes('href="' + path + '/arquitetura#scheduled-update"'));
     const flow = aws?.match(/id="scheduled-update"[\s\S]*?<figure\b([\s\S]*?)<\/figure>/)?.[1];
     assert.ok(flow);
     const [before, after, title] = locale === "pt"
@@ -596,7 +647,7 @@ test("experience pairs each Fleye contribution with its localized case study and
       const link = details.match(/<a\b[^>]*>/)?.[0];
       assert.ok(link, id);
       assert.equal(getAttribute(link, "href"), "/" + locale + "/Projects/" + id);
-      assert.ok(details.includes(locale === "pt" ? "Ver estudo de caso" : "Read case study"));
+      assert.ok(details.includes(locale === "pt" ? "Ver estudos de caso" : "View case studies"));
     }
   }
 });
@@ -895,6 +946,7 @@ test("missing pages and unsupported locales share the generic 404", async () => 
   const paths = [
     "/es/Home", "/en-US/Home", "/pt-BR/Home", "/EN", "/EN/unknown", "/en/home",
     "/en/unknown", "/pt/unknown/path", "/pt/NoSuchPage/", "/unknown", "/unknown/",
+    "/pt/Projects/capela/lotes", "/en/Projects/int6/arquitetura", "/pt/Projects/ielb-plus/unknown",
   ];
   for (const path of paths) await assertNotFound(path);
 

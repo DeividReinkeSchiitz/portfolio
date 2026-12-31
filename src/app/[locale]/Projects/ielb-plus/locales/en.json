@@ -1,6 +1,4 @@
 {
-  "back": "Back to projects",
-  "caseStudy": "Case study",
   "intro": "At Fleye, I built batch imports and reading plan enrollment for IELB+. The platform also generates PDF slides and leaflets for church services on AWS.",
   "invitation": "Want to talk about batch processing?",
   "summary": {
@@ -8,11 +6,10 @@
     "decision": "Before writing, I query MongoDB in batches of up to 100 names and compare saved templates with the CSV.",
     "tradeoff": "Recovery is manual. If a name matches but its contents differ, the importer stops before writing any new rows."
   },
-  "chapters": "In this study",
   "product": "IELB+ at Fleye",
-  "top": "Back to top",
   "documents": {
     "nav": "PDF versions",
+    "description": "How one order of service becomes four different documents.",
     "title": "One service, four versions",
     "lead": "The pastor needs to know when to start speaking. People watching the screen only need the cue to stand. How do you prepare both sets of instructions without maintaining duplicate orders of service?",
     "rule": "The team selects one audience and one format per export in the admin panel. The NestJS API orders the sections and removes pastor-only notes before sending the content to AWS. The same rule applies to the screen and the printed page.",
@@ -40,6 +37,7 @@
   },
   "architecture": {
     "nav": "AWS architecture",
+    "description": "The PDF’s journey from the admin panel through Chromium to S3.",
     "title": "From the admin panel to a PDF on AWS",
     "lead": "The API understands the rules of the service. To turn its content into pages, we need a browser with the right fonts and page dimensions. We isolated that step in a dedicated AWS Lambda function.",
     "diagram": {
@@ -78,7 +76,8 @@
     "wait": "The call is synchronous. The panel can open the PDF as soon as the API responds, but it has to wait for rendering and the S3 upload. Lambda has a 30-second execution limit to complete these steps."
   },
   "pagination": {
-    "nav": "Pagination",
+    "nav": "Slide pagination",
+    "description": "Where to break the text so the last response stays visible.",
     "title": "When the dialogue won’t fit",
     "lead": "Text flows across two columns on the A5 leaflet. On screen, each slide is 1,920 × 1,080 pixels. If a response extends beyond the usable space, the audience may miss the last line.",
     "lab": {
@@ -100,8 +99,8 @@
     "check": "Before printing the PDF, Chromium measures the rendered content. When it exceeds the slide height, the generator moves the last block to the start of the next slide to preserve reading order. If a single response is too long, the generator splits it into smaller parts."
   },
   "batches": {
-    "cta": "Simulate batch queries",
     "nav": "Batch imports",
+    "description": "How to resume a CSV import without duplicating templates.",
     "title": "Batch processing",
     "lead": "The same prayer can appear in many services. To help editors reuse it, I built a NestJS command that turns CSV rows into section templates. Before creating drafts, the importer needs to find out which templates already exist.",
     "lookups": {
@@ -179,6 +178,8 @@
     "result": "An operator restarts the import manually. The log helps diagnose the failure, while a fresh database comparison determines what to do. I check the author, content and other imported fields. Reordering categories still counts as a match. Changing a category creates a conflict."
   },
   "plans": {
+    "nav": "Reading plans",
+    "description": "How to prevent duplicate enrollments and resume reading.",
     "title": "Reading plans",
     "lead": "What happens if the app asks to start the same plan four times? I wrote an end-to-end test that sends four concurrent requests for a single reader. All four succeed, yet the database stores just one enrollment.",
     "participation": {

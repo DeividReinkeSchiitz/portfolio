@@ -30,7 +30,7 @@ export default function DemoTitle({ title }: { title: string }) {
   }
 
   return (
-    <h3 className="flex items-center gap-2">
+    <h2 className="flex items-center gap-2">
       {title}
       <button
         type="button"
@@ -42,6 +42,6 @@ export default function DemoTitle({ title }: { title: string }) {
         {copied ? <Check size={20} aria-hidden /> : <Link2 size={20} aria-hidden />}
         <span role="status" className="sr-only">{copied && t("projects.study.copied")}</span>
       </button>
-    </h3>
+    </h2>
   );
 }
