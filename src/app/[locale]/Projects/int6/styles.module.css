@@ -5,17 +5,7 @@
   --line: color-mix(in srgb, var(--ink) 28%, var(--paper));
 }
 
-.chapter { margin: 64px var(--inset) 0; scroll-margin-top: 120px; }
-.chapter h2 {
-  display: flex;
-  gap: 22px;
-  align-items: baseline;
-  font: 400 clamp(2.3rem, 4.25vw, 3.5rem)/1.1 var(--display);
-  letter-spacing: -.035em;
-  text-wrap: balance;
-}
-.chapter h2 span { font-size: .64em; color: var(--theme-page-accent); letter-spacing: normal; }
-.chapter h3 { font-size: clamp(1.4rem, 2.3vw, 1.875rem); line-height: 1.25; font-weight: 750; letter-spacing: -.025em; text-wrap: balance; }
+.chapter h2 { font-size: clamp(1.4rem, 2.3vw, 1.875rem); line-height: 1.25; font-weight: 750; letter-spacing: -.025em; text-wrap: balance; }
 .chapter > p, .notes p {
   max-width: 78ch;
   font-size: 1.1rem;
@@ -27,7 +17,6 @@
   overflow-wrap: anywhere;
 }
 .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
-.subheading { margin-top: 52px; scroll-margin-top: 112px; }
 
 .figure {
   margin: 32px 0;
@@ -42,8 +31,5 @@
 
 @media (max-width: 740px) {
   .chapter > p, .notes p { font-size: 1rem; }
-  .chapter { margin: 40px 0 0; scroll-margin-top: 104px; }
-  .chapter h2 { display: block; font-size: clamp(2rem, 7vw, 2.375rem); }
-  .chapter h2 span { display: block; margin-bottom: 8px; }
   .figure { margin: 24px 0; }
 }

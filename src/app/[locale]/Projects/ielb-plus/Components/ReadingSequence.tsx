@@ -2,6 +2,7 @@
 
 import { Check, RotateCcw } from "lucide-react";
 import { useState } from "react";
+import DemoTitle from "../../Components/CaseStudy/DemoTitle";
 import { BookArt } from "../../Components/CaseStudy/Artwork";
 import type content from "../locales/pt.json";
 import { getReadingProgress, initiallyPublished, readingOrder, type Reading } from "../readingPlan";
@@ -21,7 +22,7 @@ const ReadingSequence = ({ copy }: { copy: Sequence }) => {
   return (
     <figure id="sequencia" className={common.figure}>
       <figcaption>
-        <h3>{copy.title}</h3>
+        <DemoTitle title={copy.title} />
         <button type="button" className={common.action} onClick={() => setPublished(initiallyPublished)}>
           <RotateCcw size={17} aria-hidden />{copy.reset}
         </button>

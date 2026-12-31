@@ -1,13 +1,19 @@
 {
-  "back": "Voltar aos projetos",
-  "caseStudy": "Estudo de caso",
   "brand": "Provisionamento de fibra óptica",
   "coverAlt": "Tela de provisionamento da INT6 ao lado de um roteador Wi-Fi ilustrado e da mesma mensagem em português e inglês.",
   "intro": "Na Fleye, implementei a tradução do app da INT6 para técnicos de campo. Como manter as instruções de cada instalação no mesmo idioma enquanto a API atende vários técnicos ao mesmo tempo?",
-  "cta": "Simular duas instalações",
+  "invitation": "Vamos conversar sobre concorrência no Node.js?",
+  "summary": {
+    "problem": "Se a API usasse um idioma global, uma requisição poderia trocar o idioma da resposta de outra.",
+    "decision": "Salvei o idioma de cada instalação no MongoDB e isolei cada requisição com AsyncLocalStorage no Node.js.",
+    "tradeoff": "As instruções mantêm o mesmo idioma até o fim. Mudar a preferência só afeta novas instalações."
+  },
   "product": "Conhecer a INT6",
-  "top": "Voltar ao topo",
-  "title": "Um idioma por instalação",
+  "language": {
+    "nav": "Idioma da instalação",
+    "description": "Como a API escolhe e salva o idioma de cada instalação.",
+    "title": "Um idioma por instalação"
+  },
   "lead": "Duas consultas chegam em inglês. Uma recebe a resposta em português e a outra, em espanhol. As duas estão certas. O idioma de cada instalação foi definido quando ela começou.",
   "scope": "O app usa português e inglês. A API também tem um catálogo em espanhol, usado aqui para ilustrar o segundo fluxo.",
   "diagram": {
@@ -39,7 +45,11 @@
   "persistence": "Gravei o idioma como um campo imutável do fluxo no MongoDB. Isso mantém as instruções consistentes entre etapas. A contrapartida é que uma nova preferência de idioma só afeta instalações futuras.",
   "executionTitle": "Durante a execução",
   "execution": "No Node.js, usei AsyncLocalStorage para manter o idioma no contexto de cada requisição. Quando o servidor executa uma nova etapa, cria outro contexto com o idioma salvo no fluxo.",
-  "raceTitle": "Quando uma consulta termina antes da outra",
+  "concurrency": {
+    "nav": "Concorrência no Node.js",
+    "description": "Como o AsyncLocalStorage mantém o idioma de cada requisição.",
+    "title": "Quando uma consulta termina antes da outra"
+  },
   "raceLead": "A API configura o tradutor do fluxo B em espanhol. Enquanto B aguarda uma operação assíncrona, a API responde ao fluxo A em português. Qual idioma o tradutor usa quando B retoma a execução?",
   "race": {
     "title": "Ordem de execução",

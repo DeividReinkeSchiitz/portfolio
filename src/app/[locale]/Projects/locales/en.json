@@ -8,7 +8,9 @@
     },
     "learning": {
       "title": "Build to learn",
-      "description": "All projects below were built for learning and exploration, across web, mobile, backend and hardware."
+      "description": "Four highlights, from mobile apps to native C++ modules.",
+      "showMore": "Show more projects",
+      "showLess": "Hide other projects"
     }
   },
   "illustrations": {
@@ -21,8 +23,8 @@
   },
   "labels": {
     "details": "View details",
-    "caseStudy": "Read case study",
-    "caseStudyFor": "Read the {{name}} case study",
+    "caseStudy": "View case studies",
+    "caseStudyFor": "View case studies for {{name}}",
     "detailsFor": "View details for {{name}}",
     "close": "Close details",
     "escape": "Press Escape to close",
@@ -75,15 +77,15 @@
     },
     "portfolio": {
       "name": "Portfolio",
-      "tagline": "Personal developer portfolio with stunning animations",
-      "description": "My personal developer portfolio, designed to showcase my <span>projects</span> and the technologies I <span>specialize</span> in. Built with Next.js and deployed on Oracle Cloud, featuring smooth page transitions, responsive design, animated backgrounds with motion, and a carefully crafted UI that represents my work and personality as a developer.",
+      "tagline": "Bilingual portfolio with interactive case studies",
+      "description": "I built this portfolio with Next.js to explain engineering decisions through interactive examples. Each case study has its own URL in Portuguese and English.",
       "role": "Full-Stack Developer",
       "context": "",
       "fullDescription": "",
       "highlights": [
-        "Server-side rendered with Next.js for optimal performance and SEO",
-        "Custom animated background using Three.js and React Three Fiber",
-        "Framer Motion page transitions and micro-interactions throughout",
+        "Next.js prerenders the pages in both languages",
+        "A React component tracks the pointer and highlights the corresponding cell in a CSS background grid",
+        "Interactive diagrams illustrate how APIs handle concurrent requests and failures",
         "Self-hosted on Oracle Cloud with custom domain and CI/CD pipeline",
         "Fully responsive design from mobile to ultrawide displays"
       ],
@@ -200,7 +202,7 @@
     },
     "structured-c-code": {
       "name": "Structured C code",
-      "tagline": "",
+      "tagline": "Unix-style C project with data structures, libraries and tests.",
       "description": "Foundation is crucial. Creation of a well-structured C project that adheres to <span>Unix-style</span>. Logs, Test, error handler, bash scripts, bins, static and dynamic libraries, make files and <span>Data Structures</span>.",
       "role": "",
       "context": "",
@@ -233,7 +235,7 @@
     },
     "comportc": {
       "name": "Comportc",
-      "tagline": "",
+      "tagline": "Serial port monitor for testing communication with Arduino and ESP boards.",
       "description": "This software is built using <span>Electron</span> and a C++ library with Node.js native addons. It allows for reading and writing to a serial COM port, similar to the <span>Arduino IDE's</span> monitor, but it is not integrated. It is useful for testing software on ARM, Arduino, and ESP devices.",
       "role": "",
       "context": "",
@@ -263,7 +265,7 @@
     },
     "firebase-functions-template": {
       "name": "Firebase Functions Template",
-      "tagline": "",
+      "tagline": "Starter project for testing and deploying functions that handle Firebase events.",
       "description": "Firebase Functions template includes the necessary setup for writing, deploying, and testing <span>serverless functions</span>. It uses the Cloud Functions for Firebase SDK to handle events triggered by <span>Firebase services</span>.",
       "role": "",
       "context": "",
@@ -292,20 +294,17 @@
     },
     "postgres-nodejs-template": {
       "name": "Postgres Node.js Template",
-      "tagline": "",
-      "description": "This template provides a structure for a <span>Node.js application</span> that connects to a PostgreSQL database using the pg library. It includes basic <span>CRUD operations</span>, an environment configuration setup, and a lightweight structure for scalability.",
+      "tagline": "An Express and Sequelize API for creating and listing users in PostgreSQL.",
+      "description": "This learning project uses Express to handle requests and Sequelize to access PostgreSQL through the pg driver.",
       "role": "",
       "context": "",
-      "fullDescription": "A comprehensive Node.js template for PostgreSQL-based applications. Features Express server setup, database connection management, CRUD operations, and Sequelize ORM integration for scalable backend development.",
+      "fullDescription": "POST / creates a user. GET / lists the records using the same Sequelize model.",
       "highlights": [],
       "features": [
-        "PostgreSQL connection with pg library",
-        "Express.js server configuration",
-        "Sequelize ORM integration",
-        "Complete CRUD operation examples",
-        "Environment variable management",
-        "Database migration support",
-        "RESTful API structure"
+        "PostgreSQL connection through the pg driver",
+        "Express routes for creating and listing users",
+        "A Sequelize user model",
+        "Migration setup with the Sequelize CLI"
       ],
       "challenges": [
         "Designing efficient database schemas",
@@ -321,7 +320,7 @@
     },
     "window-npm-package": {
       "name": "Window NPM Package",
-      "tagline": "",
+      "tagline": "Native C++ module for controlling Windows desktop applications from Node.js.",
       "description": "An NPM package built with a <span>Node.js addon</span> written in C++ that integrates functionalities from the Windows API (windows.h). This package provides tools for advanced <span>Windows system manipulation</span>, including posting messages, writing values to memory, capturing screenshots, moving the mouse, setting windows to the foreground, and more.",
       "role": "",
       "context": "",
@@ -406,7 +405,7 @@
       "learnings": [],
       "stackDescriptions": [],
       "name": "IELB+",
-      "tagline": "I worked on the PDF generator that turns one order of service into four versions for slides and leaflets.",
+      "tagline": "In my importer test, I checked 2,000 distinct names for existing templates in 20 MongoDB queries.",
       "description": "At Fleye, I worked on IELB+, the official app of the Evangelical Lutheran Church of Brazil. A single order of service can become slides for projection or a printed leaflet."
     },
     "int6": {
@@ -478,5 +477,19 @@
     "React Native": "React Native",
     "Web Scraping": "Web Scraping",
     "Expo": "Expo"
+  },
+  "study": {
+    "index": "Case studies",
+    "previous": "Previous",
+    "next": "Next",
+    "back": "Back to projects",
+    "top": "Back to top",
+    "problem": "Challenge",
+    "decision": "Decision",
+    "tradeoff": "Trade-off",
+    "copy": "Copy link to the “{{title}}” demo",
+    "copied": "Link copied",
+    "manualCopy": "Copy the demo link",
+    "contact": "Get in touch"
   }
 }

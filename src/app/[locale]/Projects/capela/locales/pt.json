@@ -1,11 +1,15 @@
 {
-  "back": "Voltar aos projetos",
-  "caseStudy": "Estudo de caso",
   "intro": "No Capela, app de oração com mais de 350 mil usuários, reduzi em 64% os travamentos no iOS e implementei o reagendamento de lembretes na AWS.",
-  "chapters": "Neste estudo",
+  "invitation": "Vamos conversar sobre AWS e desempenho mobile?",
+  "summary": {
+    "problem": "Ao mudar o horário de uma série, a pessoa teria de esperar pelo reagendamento de cada lembrete.",
+    "decision": "Implementei o reagendamento em segundo plano. A Lambda relê a série antes de atualizar os horários.",
+    "tradeoff": "A API confirma a edição antes de concluir o reagendamento. Falhas persistentes vão para uma fila de análise."
+  },
   "role": "Participei da concepção do Capela na Fleye. Nos refinamentos, avaliei com a equipe quais recursos da nossa base de código podíamos aproveitar e quais precisávamos adaptar para a Minha Biblioteca Católica.",
   "performance": {
-    "nav": "Performance mobile",
+    "nav": "Desempenho no iOS",
+    "description": "Como investiguei engasgos e travamentos no iPhone.",
     "title": "Performance e estabilidade mobile",
     "lead": "Ao rolar a tela no iPhone, uma animação podia perder quadros ou o app podia parar de responder. Usei as ferramentas de profiling do Xcode para distinguir esses sintomas e investigar a rolagem no React Native.",
     "metrics": {
@@ -48,7 +52,7 @@
   },
   "architecture": {
     "nav": "Arquitetura AWS",
-    "cta": "Explorar a arquitetura AWS",
+    "description": "Como reagendar uma série de lembretes em segundo plano.",
     "title": "Arquitetura serverless na AWS",
     "intro": "No Capela, participei das decisões de arquitetura do Plano de Vida e implementei o reagendamento dos lembretes. O desafio era permitir que uma pessoa alterasse uma série inteira sem esperar pela atualização de cada agendamento.",
     "map": {
@@ -126,6 +130,7 @@
   },
   "pages": {
     "nav": "Páginas configuráveis",
+    "description": "Como publicar uma página sem atualizar o aplicativo.",
     "title": "Páginas que a equipe editorial pode mudar",
     "lead": "Como destacar uma novena ou preparar a página da Semana Santa sem depender de uma nova versão nas lojas? A base da Fleye já organizava o conteúdo em grupos. Ampliamos os formatos que os editores podiam combinar e reordenar.",
     "gridTitle": "Um formato novo, duas versões do app",
@@ -158,6 +163,7 @@
   },
   "plan": {
     "nav": "Plano de Vida",
+    "description": "Como silenciar o aviso de hoje e manter o de amanhã.",
     "title": "O lembrete de hoje e a rotina de amanhã",
     "lead": "Uma pessoa muda a oração da manhã das 7h para as 8h e, logo depois, marca a prática de hoje como feita. Amanhã ela quer o lembrete às 8h. Hoje, receber esse mesmo aviso seria um erro.",
     "seriesTitle": "Editar “esta e as próximas”",
@@ -192,6 +198,5 @@
     "scale": "de notificações do Plano de Vida enviadas por mês, segundo a Fleye.",
     "source": "Ler o relato técnico da Fleye"
   },
-  "product": "Conhecer o Capela",
-  "top": "Voltar ao início"
+  "product": "Conhecer o Capela"
 }

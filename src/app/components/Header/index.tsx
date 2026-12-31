@@ -30,7 +30,11 @@ const Header = ({ className, style }: HeaderProps) => {
   const locale = normalizeLocale(i18n.resolvedLanguage) ?? "pt";
   const items: NavigationItem[] = NAV_LINKS.map((link) => {
     const href = getLocalizedPath(link.href, locale);
-    return { href, label: t(link.labelKey), isActive: currentPath === href };
+    return {
+      href,
+      label: t(link.labelKey),
+      current: currentPath === href ? "page" : currentPath.startsWith(`${href}/`) ? "location" : undefined,
+    };
   });
 
   // Render

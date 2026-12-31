@@ -100,13 +100,16 @@ Confira se o processo está ativo e se o commit registrado no servidor correspon
 
 ```bash
 for locale in pt en; do
-  for page in Home Projects Projects/capela Projects/ielb-plus Projects/int6 Timeline Contact; do
+  for page in Home Projects Timeline Contact Projects/{capela,ielb-plus,int6} \
+    Projects/capela/{performance,arquitetura,plano,paginas} \
+    Projects/ielb-plus/{documentos,arquitetura,paginacao,lotes,planos} \
+    Projects/int6/{idioma,concorrencia}; do
     curl -fsS -o /dev/null -w '%{http_code} %{url_effective}\n' "https://schiitz.com/$locale/$page"
   done
 done
 ```
 
-Espere HTTP 200 nas 14 páginas. Para distinguir uma versão antiga em cache, compare o valor de `build/BUILD_ID` no servidor com o identificador presente no HTML publicado.
+Espere HTTP 200 nas 36 páginas. Para distinguir uma versão antiga em cache, compare o valor de `build/BUILD_ID` no servidor com o identificador presente no HTML publicado.
 
 Se a branch divergir ou houver mudanças locais no servidor, confira `git status` e preserve essas alterações. Se a instalação ou o build falhar, o procedimento interrompe o deploy antes do reinício. Como o build ocorre na pasta ativa, um erro pode deixar arquivos incompletos em disco. Corrija a causa e gere novamente o build antes de reiniciar.
 

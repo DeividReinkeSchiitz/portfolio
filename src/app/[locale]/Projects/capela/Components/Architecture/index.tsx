@@ -2,6 +2,7 @@
 
 import { TriangleAlert } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import DemoTitle from "../../../Components/CaseStudy/DemoTitle";
 import { DatabaseArt, LambdaArt } from "../../../Components/CaseStudy/Artwork";
 import {
   BellArt, CalendarArt, GatewayArt, PhoneArt, PublishArt, QueueArt,
@@ -47,7 +48,7 @@ const Architecture = ({ copy }: { copy: ArchitectureCopy }) => {
   return (
     <figure id="lembrete" className={styles.figure} data-scenario={scenario}>
       <figcaption>
-        <h3>{copy.title}</h3>
+        <DemoTitle title={copy.title} />
         <div role="group" aria-label={copy.label}>
           {scenarios.map((id) => (
             <button key={id} type="button" aria-pressed={id === scenario} onClick={() => setScenario(id)}>

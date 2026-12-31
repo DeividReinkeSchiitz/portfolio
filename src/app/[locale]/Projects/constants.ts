@@ -76,7 +76,7 @@ export const PROJECTS: readonly ProjectMetadata[] = [
       "/projects/ielb-plus-reader.webp",
       "/projects/ielb-plus.webp",
     ],
-    technologies: [{ name: "AWS Lambda" }, { name: "Chromium" }],
+    technologies: [{ name: "MongoDB" }, { name: "AWS Lambda" }, { name: "Chromium" }],
     links: [
       { kind: "appStore", url: "https://apps.apple.com/br/app/ielb/id6745822842" },
       { kind: "product", url: "https://fleye.com.br/our-stories/ielb" },
@@ -112,3 +112,5 @@ export const OTHER_PROJECT_IDS: Record<number, ProjectId> = {
 };
 
 export const PROJECT_SECTION_IDS: ProjectClassification[] = ["professional", "learning"];
+
+export const FEATURED_LEARNING_IDS = ["pill-dispenser", "qacademic", "comportc", "window-npm-package"];

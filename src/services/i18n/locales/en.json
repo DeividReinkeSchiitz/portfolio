@@ -46,16 +46,19 @@
       "description": "Professional contributions to Capela, IELB+, and INT6, alongside projects built to learn."
     },
     "Projects/capela": {
-      "title": "Capela · Case study",
-      "description": "Capela’s serverless architecture with NestJS, AWS Lambda, SNS, SQS and EventBridge Scheduler. Reminder rescheduling, configurable pages and iOS performance."
+      "title": "Capela · Case studies",
+      "description": "Capela’s serverless architecture with NestJS, AWS Lambda, SNS, SQS and EventBridge Scheduler. Reminder rescheduling, configurable pages and iOS performance.",
+      "coverTopic": "AWS reminders and iOS performance"
     },
     "Projects/ielb-plus": {
-      "title": "IELB+ · Case study",
-      "description": "Explore PDF generation on AWS and batch imports in IELB+. Simulate concurrent enrollments in MongoDB and see how readers resume a reading plan."
+      "title": "IELB+ · Case studies",
+      "description": "Explore PDF generation on AWS and batch imports in IELB+. Simulate concurrent enrollments in MongoDB and see how readers resume a reading plan.",
+      "coverTopic": "Batch imports and recovery after failures"
     },
     "Projects/int6": {
-      "title": "INT6 · Case study",
-      "description": "Explore how INT6’s provisioning API preserves each installation’s language. Compare concurrent requests with and without AsyncLocalStorage in Node.js."
+      "title": "INT6 · Case studies",
+      "description": "Explore how INT6’s provisioning API preserves each installation’s language. Compare concurrent requests with and without AsyncLocalStorage in Node.js.",
+      "coverTopic": "Language isolation in concurrent Node.js requests"
     },
     "Timeline": {
       "title": "Experience",

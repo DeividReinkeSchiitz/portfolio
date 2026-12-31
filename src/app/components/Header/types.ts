@@ -17,5 +17,5 @@ export interface NavLink {
 export interface NavigationItem {
   href: string;
   label: string;
-  isActive: boolean;
+  current?: "page" | "location";
 }

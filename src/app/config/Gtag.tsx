@@ -10,14 +10,14 @@ function Gtag() {
   const currentPath = usePathname();
 
   useEffect(() => {
-    ReactGA.initialize(TRACKING_ID);
+    ReactGA.initialize(TRACKING_ID, { gtagOptions: { send_page_view: false } });
   }, []);
 
   useEffect(() => {
     ReactGA.send({
       hitType: "pageview",
       page: currentPath,
-      title: "Home Page",
+      title: document.title,
     });
   }, [currentPath]);
 

@@ -37,29 +37,29 @@ const ProjectCard = ({ project, onOpenDetails }: ProjectCardProps) => {
       <>
         {previewImage && (
           <div
-            className="project-card-preview relative h-64 overflow-hidden rounded-t-xl border-b border-[var(--theme-border)]"
+            className="project-card-preview relative aspect-[4/3] max-h-64 w-full overflow-hidden rounded-t-xl border-b border-[var(--theme-border)]"
             style={previewStyle}
           >
             <ProjectImage
               src={previewImage}
               alt={project.imageDescriptions?.[previewImage] ?? t("projects.labels.imageAlt", { name: project.name })}
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              sizes="(min-width: 1120px) 254px, (min-width: 640px) 50vw, 100vw"
               crop={project.imageCrops?.[previewImage]}
             />
           </div>
         )}
-        <div className="flex flex-1 flex-col gap-4 p-6">
+        <div className="flex flex-1 flex-col gap-3 p-[clamp(16px,6cqw,24px)]">
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--theme-card-label)]">
             {t(`projects.classification.${project.classification}`)}
           </p>
           <div className="space-y-2">
-            <div className="flex items-center gap-4">
+            <div className="flex min-h-12 items-center gap-3">
               {project.icon && (
                 <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[var(--theme-inset)] ring-1 ring-black/10">
                   <ImageWithSkeleton src={project.icon} alt="" fill sizes="44px" className="object-contain p-0.5" />
                 </div>
               )}
-              <h3 className="min-w-0 break-words text-2xl font-bold leading-7">
+              <h3 className="min-w-0 break-words text-[clamp(1.25rem,8cqw,1.5rem)] font-bold leading-tight tracking-tight">
                 {project.name}
               </h3>
             </div>
@@ -68,20 +68,21 @@ const ProjectCard = ({ project, onOpenDetails }: ProjectCardProps) => {
           {project.role && (
             <p className="text-sm leading-5 text-[var(--theme-card-muted)]">{project.role}</p>
           )}
-          {project.technologies.length > 0 && (
-            <ul aria-label={t("projects.labels.technologies")} className="flex flex-wrap gap-2">
-              {project.technologies.slice(0, 3).map((technology) => (
-                <li
-                  key={technology.name}
-                  className="technology-tag rounded-lg px-2 py-1 text-xs leading-4 text-[var(--theme-card-muted)]"
-                  style={getTechnologyTagStyle(technology.name, technology.color)}
-                >
-                  {technology.name}
-                </li>
-              ))}
-            </ul>
-          )}
-          <div className="mt-auto grid gap-2">
+          <div className="mt-auto grid gap-4 pt-1">
+            {project.technologies.length > 0 && (
+              <ul aria-label={t("projects.labels.technologies")} className="flex flex-wrap gap-2">
+                {project.technologies.slice(0, 3).map((technology) => (
+                  <li
+                    key={technology.name}
+                    className="technology-tag rounded-lg px-2 py-1 text-xs leading-4 text-[var(--theme-card-muted)]"
+                    style={getTechnologyTagStyle(technology.name, technology.color)}
+                  >
+                    {technology.name}
+                  </li>
+                ))}
+              </ul>
+            )}
+
             <button
               id={getProjectDetailsButtonId(project.id)}
               type="button"
@@ -101,8 +102,8 @@ const ProjectCard = ({ project, onOpenDetails }: ProjectCardProps) => {
   return (
     <article data-project-id={project.id} className="portfolio-pressable flex min-w-0">
       <div
-        className={`portfolio-card portfolio-pressable-face relative flex min-w-0 flex-1 flex-col ${
-          project.caseStudy ? "overflow-hidden [container-type:inline-size] min-[512px]:max-md:flex-row" : ""
+        className={`portfolio-card portfolio-pressable-face relative flex min-w-0 flex-1 flex-col [container-type:inline-size] ${
+          project.caseStudy ? "overflow-hidden min-[512px]:max-md:flex-row" : ""
         }`}
       >
         {content}

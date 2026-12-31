@@ -1,13 +1,19 @@
 {
-  "back": "Back to projects",
-  "caseStudy": "Case study",
   "brand": "Fiber provisioning",
   "coverAlt": "INT6’s provisioning screen beside an illustrated Wi-Fi router and the same message in Portuguese and English.",
   "intro": "At Fleye, I localized INT6’s app for field technicians. How do you keep each installation’s instructions in the same language while the API serves several technicians at once?",
-  "cta": "Simulate two installations",
+  "invitation": "Want to talk about concurrency in Node.js?",
+  "summary": {
+    "problem": "With a global setting, one request could change the language of another request’s response.",
+    "decision": "I saved each installation’s language in MongoDB and isolated requests with AsyncLocalStorage in Node.js.",
+    "tradeoff": "Instructions stay in the same language throughout the installation. Preference changes apply only to new installations."
+  },
   "product": "Explore INT6",
-  "top": "Back to top",
-  "title": "One language per installation",
+  "language": {
+    "nav": "Installation language",
+    "description": "How the API chooses and saves a language for each installation.",
+    "title": "One language per installation"
+  },
   "lead": "Two requests arrive in English. One gets a reply in Portuguese, the other in Spanish. Both are correct. The API chose a language for each installation when it started.",
   "scope": "The app supports Portuguese and English. The API also has a Spanish catalog, used here to illustrate the second flow.",
   "diagram": {
@@ -39,7 +45,11 @@
   "persistence": "I stored the language in an immutable field on the flow in MongoDB. This keeps instructions consistent across steps. The trade-off is that a new language preference only affects future installations.",
   "executionTitle": "During execution",
   "execution": "In Node.js, I used AsyncLocalStorage to keep the language in each request’s context. When the server runs a new step, it creates a fresh context using the language saved on the flow.",
-  "raceTitle": "When one request finishes before the other",
+  "concurrency": {
+    "nav": "Concurrency in Node.js",
+    "description": "How AsyncLocalStorage keeps each request’s language separate.",
+    "title": "When one request finishes before the other"
+  },
   "raceLead": "The API loads Spanish for flow B and waits for an asynchronous operation. While it waits, it handles flow A in Portuguese. Which language does the API use when flow B resumes?",
   "race": {
     "title": "Execution order",

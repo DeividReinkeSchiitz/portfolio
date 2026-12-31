@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import DemoTitle from "../../../Components/CaseStudy/DemoTitle";
 import { BookArt, LambdaArt } from "../../../Components/CaseStudy/Artwork";
 import { LITURGY_RECORD_LIMITS } from "../../constants";
 import {
@@ -20,7 +21,7 @@ const Comparison = ({ id, labels, children, defaultSecond = true }: ComparisonPr
   return (
     <figure id={id} className={styles.diagram}>
       <figcaption>
-        <span>{labels.label}</span>
+        <DemoTitle title={labels.label} />
         <div role="group" aria-label={labels.label}>
           <button type="button" aria-pressed={!second} onClick={() => setSecond(false)}>{labels.first}</button>
           <button type="button" aria-pressed={second} onClick={() => setSecond(true)}>{labels.second}</button>
@@ -117,7 +118,7 @@ const HolyWeek = () => (
 );
 
 export const PagePreview = ({ copy }: { copy: PreviewCopy }) => (
-  <Comparison labels={copy}>
+  <Comparison id="previa-pagina" labels={copy}>
     {(current) => (
       <div className={styles.editor}>
         <div className={styles.workflow}>
@@ -155,7 +156,7 @@ export const PagePreview = ({ copy }: { copy: PreviewCopy }) => (
 );
 
 export const ScheduledUpdate = ({ copy }: { copy: PublicationCopy }) => (
-  <Comparison labels={copy}>
+  <Comparison id="publicacao" labels={copy}>
     {(after) => (
       <div className={styles.editor} aria-live="polite" aria-atomic="true">
         <ol className={styles.publishing}>

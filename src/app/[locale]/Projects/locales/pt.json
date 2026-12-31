@@ -8,7 +8,9 @@
     },
     "learning": {
       "title": "Projetos de aprendizado",
-      "description": "Todos os projetos abaixo foram feitos para aprendizado e exploração em web, mobile, backend e hardware."
+      "description": "Quatro projetos em destaque, de aplicativos móveis a módulos nativos em C++.",
+      "showMore": "Ver outros projetos",
+      "showLess": "Ocultar outros projetos"
     }
   },
   "illustrations": {
@@ -21,8 +23,8 @@
   },
   "labels": {
     "details": "Ver detalhes",
-    "caseStudy": "Ver estudo de caso",
-    "caseStudyFor": "Ver estudo de caso do {{name}}",
+    "caseStudy": "Ver estudos de caso",
+    "caseStudyFor": "Ver estudos de caso de {{name}}",
     "detailsFor": "Ver detalhes de {{name}}",
     "close": "Fechar detalhes",
     "escape": "Pressione Escape para fechar",
@@ -75,15 +77,15 @@
     },
     "portfolio": {
       "name": "Portfólio",
-      "tagline": "Portfólio pessoal de desenvolvedor com animações",
-      "description": "Meu portfólio pessoal de desenvolvedor, criado para apresentar meus <span>projetos</span> e as tecnologias em que me <span>especializo</span>. Construído com Next.js e hospedado na Oracle Cloud, com transições suaves entre páginas, design responsivo, fundos animados e uma interface cuidadosamente elaborada para representar meu trabalho e minha personalidade como desenvolvedor.",
+      "tagline": "Portfólio bilíngue com estudos de caso interativos",
+      "description": "Criei este portfólio com Next.js para explicar decisões de engenharia com exemplos interativos. Cada estudo de caso tem um endereço próprio em português e em inglês.",
       "role": "Desenvolvedor Full-Stack",
       "context": "",
       "fullDescription": "",
       "highlights": [
-        "Renderização no servidor com Next.js para desempenho e SEO",
-        "Fundo animado personalizado com Three.js e React Three Fiber",
-        "Transições entre páginas e microinterações com Framer Motion",
+        "O Next.js pré-renderiza as páginas nos dois idiomas",
+        "Um componente React acompanha o ponteiro e destaca a célula correspondente na grade de fundo em CSS",
+        "Diagramas interativos mostram como as APIs lidam com pedidos simultâneos e falhas",
         "Hospedagem própria na Oracle Cloud com domínio personalizado e pipeline de CI/CD",
         "Design totalmente responsivo, de celulares a telas ultrawide"
       ],
@@ -200,7 +202,7 @@
     },
     "structured-c-code": {
       "name": "Código C estruturado",
-      "tagline": "",
+      "tagline": "Estruturas de dados, bibliotecas e testes em C no estilo Unix.",
       "description": "A base é essencial. Criação de um projeto C bem estruturado seguindo o <span>estilo Unix</span>. Logs, testes, tratamento de erros, scripts Bash, executáveis, bibliotecas estáticas e dinâmicas, Makefiles e <span>estruturas de dados</span>.",
       "role": "",
       "context": "",
@@ -233,7 +235,7 @@
     },
     "comportc": {
       "name": "Comportc",
-      "tagline": "",
+      "tagline": "Monitor de porta serial para testar a comunicação com placas Arduino e ESP.",
       "description": "Este software usa <span>Electron</span> e uma biblioteca C++ com addons nativos do Node.js. Permite ler e escrever em uma porta serial COM, de forma semelhante ao monitor da <span>Arduino IDE</span>, mas sem estar integrado a ela. É útil para testar software em dispositivos ARM, Arduino e ESP.",
       "role": "",
       "context": "",
@@ -263,7 +265,7 @@
     },
     "firebase-functions-template": {
       "name": "Template de Firebase Functions",
-      "tagline": "",
+      "tagline": "Base para testar e publicar funções que respondem a eventos do Firebase.",
       "description": "Template de Firebase Functions com a configuração necessária para escrever, publicar e testar <span>funções serverless</span>. Usa o SDK Cloud Functions for Firebase para tratar eventos disparados por <span>serviços do Firebase</span>.",
       "role": "",
       "context": "",
@@ -292,20 +294,17 @@
     },
     "postgres-nodejs-template": {
       "name": "Template de Postgres e Node.js",
-      "tagline": "",
-      "description": "Este template oferece uma estrutura para uma <span>aplicação Node.js</span> conectada ao PostgreSQL com a biblioteca pg. Inclui <span>operações CRUD</span> básicas, configuração de ambiente e uma estrutura leve para escalabilidade.",
+      "tagline": "API com Express e Sequelize para cadastrar e listar usuários no PostgreSQL.",
+      "description": "Este projeto de aprendizado usa Express para receber requisições e Sequelize para acessar o PostgreSQL pelo driver pg.",
       "role": "",
       "context": "",
-      "fullDescription": "Um template Node.js abrangente para aplicações com PostgreSQL. Inclui configuração de servidor Express, gerenciamento de conexões, operações CRUD e integração com o ORM Sequelize para desenvolvimento de backend escalável.",
+      "fullDescription": "A rota POST / cadastra um usuário. A rota GET / consulta os registros pelo mesmo modelo do Sequelize.",
       "highlights": [],
       "features": [
-        "Conexão com PostgreSQL pela biblioteca pg",
-        "Configuração de servidor Express.js",
-        "Integração com o ORM Sequelize",
-        "Exemplos completos de operações CRUD",
-        "Gerenciamento de variáveis de ambiente",
-        "Suporte a migrações de banco de dados",
-        "Estrutura de API RESTful"
+        "Conexão com PostgreSQL pelo driver pg",
+        "Rotas do Express para cadastro e listagem",
+        "Modelo de usuário com Sequelize",
+        "Configuração de migrações com a CLI do Sequelize"
       ],
       "challenges": [
         "Projetar esquemas de banco de dados eficientes",
@@ -321,7 +320,7 @@
     },
     "window-npm-package": {
       "name": "Pacote NPM Window",
-      "tagline": "",
+      "tagline": "Módulo nativo em C++ para controlar janelas do Windows pelo Node.js.",
       "description": "Um pacote NPM com um <span>addon do Node.js</span> escrito em C++ que integra funções da API do Windows (windows.h). Fornece ferramentas para <span>manipulação avançada do Windows</span>, incluindo envio de mensagens, escrita de valores na memória, capturas de tela, movimentação do mouse, ativação de janelas e outros recursos.",
       "role": "",
       "context": "",
@@ -406,7 +405,7 @@
       "learnings": [],
       "stackDescriptions": [],
       "name": "IELB+",
-      "tagline": "Trabalhei no gerador de PDFs que produz quatro versões de uma liturgia, entre slides e folhetos.",
+      "tagline": "No teste de importação, verifiquei 2.000 nomes distintos em 20 consultas ao MongoDB para identificar modelos existentes.",
       "description": "Na Fleye, trabalhei no IELB+, aplicativo oficial da Igreja Evangélica Luterana do Brasil. Uma mesma liturgia pode virar slides para projeção ou um folheto para impressão."
     },
     "int6": {
@@ -478,5 +477,19 @@
     "React Native": "React Native",
     "Web Scraping": "Web Scraping",
     "Expo": "Expo"
+  },
+  "study": {
+    "index": "Estudos de caso",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "back": "Voltar aos projetos",
+    "top": "Voltar ao topo",
+    "problem": "Desafio",
+    "decision": "Decisão",
+    "tradeoff": "Consequência",
+    "copy": "Copiar link da demonstração “{{title}}”",
+    "copied": "Link copiado",
+    "manualCopy": "Copie o link da demonstração",
+    "contact": "Entrar em contato"
   }
 }

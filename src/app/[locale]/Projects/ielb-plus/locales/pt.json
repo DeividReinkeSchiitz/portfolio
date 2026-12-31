@@ -1,12 +1,15 @@
 {
-  "back": "Voltar aos projetos",
-  "caseStudy": "Estudo de caso",
   "intro": "Na Fleye, desenvolvi o importador em lotes e as regras de participação nos planos de leitura do IELB+. A plataforma também gera slides e folhetos de culto em PDF na AWS.",
-  "chapters": "Neste estudo",
+  "invitation": "Vamos conversar sobre processamento em lotes?",
+  "summary": {
+    "problem": "Se a conexão cair após uma gravação, repetir a importação pode duplicar um modelo.",
+    "decision": "Antes de gravar, consulto o MongoDB em lotes de até 100 nomes e comparo os modelos com o CSV.",
+    "tradeoff": "A retomada é manual. Se um nome já existir com outro conteúdo, o importador para antes de gravar novas linhas."
+  },
   "product": "IELB+ na Fleye",
-  "top": "Voltar ao topo",
   "documents": {
     "nav": "Versões do PDF",
+    "description": "Como uma liturgia vira quatro materiais para o culto.",
     "title": "Uma liturgia, quatro versões",
     "lead": "Quem conduz o culto precisa saber quando começar a falar. Quem acompanha a projeção só precisa ver a orientação para ficar em pé. Como preparar os dois materiais sem manter cópias da mesma liturgia?",
     "rule": "No painel, a equipe escolhe um público e um formato por exportação. A API em NestJS ordena as seções e retira as notas exclusivas do pastor antes de enviar o conteúdo para a AWS. A mesma regra vale para a tela e para o papel.",
@@ -34,7 +37,7 @@
   },
   "architecture": {
     "nav": "Arquitetura AWS",
-    "cta": "Explorar a arquitetura AWS",
+    "description": "O caminho do PDF entre o painel, o Chromium e o S3.",
     "title": "Do painel ao PDF na AWS",
     "lead": "A API conhece as regras da liturgia. Para transformar o conteúdo em páginas, precisamos de um navegador com as fontes e as medidas certas. Isolamos essa etapa em uma função AWS Lambda dedicada.",
     "diagram": {
@@ -73,7 +76,8 @@
     "wait": "A chamada é síncrona. O painel pode abrir o PDF assim que a API responde, mas precisa esperar pela renderização e pelo envio ao S3. A Lambda tem um limite de 30 segundos para concluir essas etapas."
   },
   "pagination": {
-    "nav": "Paginação",
+    "nav": "Paginação dos slides",
+    "description": "Onde dividir o texto para que a última fala apareça inteira.",
     "title": "Quando o diálogo não cabe",
     "lead": "No folheto A5, o texto flui em duas colunas. Na projeção, cada slide tem 1.920 × 1.080 pixels. Se uma fala ultrapassa a área útil, a última linha pode desaparecer na hora de projetar.",
     "lab": {
@@ -96,6 +100,7 @@
   },
   "batches": {
     "nav": "Importação em lotes",
+    "description": "Como retomar a leitura do CSV sem duplicar modelos.",
     "title": "Processamento em lotes",
     "lead": "Uma oração pode fazer parte de muitos cultos. Para que a equipe editorial pudesse reutilizá-la, desenvolvi um comando em NestJS que converte cada linha de um CSV em um modelo de seção. Antes de criar os rascunhos, o importador precisa descobrir quais modelos já existem.",
     "lookups": {
@@ -173,6 +178,8 @@
     "result": "A retomada é manual. O registro de progresso ajuda a investigar a falha, mas é a comparação com o banco que decide o que fazer. Confiro o autor, o conteúdo e os demais campos importados. Trocar a ordem das categorias mantém a correspondência. Mudar uma categoria gera conflito."
   },
   "plans": {
+    "nav": "Planos de leitura",
+    "description": "Como evitar inscrições duplicadas e retomar a leitura.",
     "title": "Planos de leitura",
     "lead": "O que acontece se o app pedir quatro vezes para iniciar o mesmo plano? Escrevi um teste de ponta a ponta que envia os quatro pedidos ao mesmo tempo para um único leitor. Todos recebem uma resposta de sucesso, mas apenas uma participação é criada.",
     "participation": {
