@@ -228,6 +228,21 @@ test("featured cases and mobile learning projects use local raster screenshots f
   }
 });
 
+test("Pill Dispenser and Qacademic render their dedicated covers in both locales", () => {
+  const ids = ["pill-dispenser", "qacademic"];
+  for (const locale of ["pt", "en"] as const) {
+    const html = renderToStaticMarkup(
+      <I18nProvider locale={locale}><ProjectCatalog projects={getLocalizedProjects(locale)} /></I18nProvider>,
+    );
+    for (const id of ids) {
+      const card = html.match(new RegExp(`<article[^>]*data-project-id="${id}"[^>]*>([\\s\\S]*?)<\\/article>`))?.[1];
+      assert.ok(card, id);
+      assert.ok(card.includes(encodeURIComponent(`/ifmt/${id}.webp`)), id);
+      assert.ok(!card.includes(encodeURIComponent(`/projects/${id}-1.webp`)), id);
+    }
+  }
+});
+
 test("professional cards pair the original screens and icons with localized case study summaries", () => {
   const covers = [
     { id: "capela", screen: "capela-life-plan", stack: "React Native · AWS Lambda" },
