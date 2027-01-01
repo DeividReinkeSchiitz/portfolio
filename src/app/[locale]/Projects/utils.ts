@@ -52,6 +52,7 @@ export const getProjectMetadata = (): ProjectMetadata[] => [
   ...LEARNING_MOBILE_PROJECTS.map((project): ProjectMetadata => ({
     id: project.id,
     classification: "learning",
+    cover: project.cover && getPublicAssetPath(project.cover),
     images: project.images.map(getPublicAssetPath),
     icon: getPublicAssetPath(project.icon),
     color: project.color,

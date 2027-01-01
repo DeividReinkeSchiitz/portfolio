@@ -27,6 +27,7 @@ export interface LearningWebsiteProject extends LearningApplication {
 }
 
 export interface LearningMobileProject extends LearningApplication {
+  cover?: string;
   images: string[];
 }
 

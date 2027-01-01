@@ -168,6 +168,7 @@ export const LEARNING_MOBILE_PROJECTS: LearningMobileProject[] = [
       "directly from their phones — replacing a clunky desktop-only portal with a fast, offline-capable " +
       "mobile experience.",
     icon: "qacademic_icon.svg",
+    cover: "/ifmt/qacademic.webp",
     images: ["/projects/qacademic-1.webp", "/projects/qacademic-2.webp", "/projects/qacademic-3.webp"],
     github: "https://github.com/DeividReinkeSchiitz/Qacademic",
     color: "#04B84F",
@@ -221,6 +222,7 @@ export const LEARNING_MOBILE_PROJECTS: LearningMobileProject[] = [
       " to schedule doses, send reminders and track dose history. I used the <span>ESP8266</span> and <span>ESP32</span>" +
       " in different versions of the physical dispenser.",
     icon: "pill_icon.svg",
+    cover: "/ifmt/pill-dispenser.webp",
     images: ["/projects/pill-dispenser-1.webp", "/projects/pill-dispenser-2.webp", "/projects/pill-dispenser-3.webp"],
     github: "https://github.com/DeividReinkeSchiitz/PillDispenser",
     color: "#2274A1",
